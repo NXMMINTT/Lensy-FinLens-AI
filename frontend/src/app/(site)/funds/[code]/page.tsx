@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { DataStatusBadge } from "@/components/finlens/app/DataStatusBadge";
 import { FundTabs } from "@/components/finlens/fund/FundTabs";
+import { NavValue } from "@/components/finlens/fund/NavValue";
 import { GlossaryTip } from "@/components/finlens/learn/GlossaryTip";
 import { WatchButton } from "@/components/finlens/watchlist/WatchButton";
 import { CommunityCard } from "@/components/finlens/CommunityCard";
@@ -22,6 +23,7 @@ import { fundLinks } from "@/lib/fundLinks";
 import { factsheetUrl, getFund, getVerifiedFunds } from "@/lib/funds";
 import { baht, docPct, pct } from "@/lib/money";
 import { REFERENCE_ACCESSED, referenceForFund, toRefCard } from "@/lib/reference";
+import { navText } from "@/lib/nav";
 import { riskAlerts, RISK_TOPIC_LABEL } from "@/lib/riskRules";
 import { pctToRate, type ReturnPeriod, type Sourced } from "@/lib/schema";
 
@@ -54,6 +56,11 @@ function Value<T>({ s, render, empty = NOT_IN_DOCS }: { s: Sourced<T>; render: (
       <b className="text-ink">{render(s.value)}</b>
     </span>
   );
+}
+
+/** One line of "which page each key figure came from": the value as text, with its source. */
+function pageRow<T>(k: string, s: Sourced<T>, show: (v: T) => string): { k: string; s: Sourced<T>; text: string } {
+  return { k, s, text: s.value === null ? "" : show(s.value) };
 }
 
 const SEGMENT_COLORS = ["bg-brand", "bg-sun", "bg-sky-deep"];
@@ -135,7 +142,9 @@ export default async function FundPage({ params }: Props) {
           <dt className="flex items-center gap-1 text-[12.5px] text-ink-muted md:text-[13.5px]">
             NAV <GlossaryTip id="nav" />
           </dt>
-          <dd className="m-0 text-[13px] text-ink-faint md:text-[14px]">ยังไม่ได้เชื่อมข้อมูล NAV</dd>
+          <dd className="m-0">
+            <NavValue nav={f.nav} navDate={f.navDate} size="lg" />
+          </dd>
         </div>
         <div className="flex flex-col gap-1 rounded-2xl border border-brand/25 bg-brand-soft p-3 md:p-4">
           <dt className="flex items-center gap-1 text-[12.5px] text-ink-muted md:text-[13.5px]">
@@ -182,6 +191,12 @@ export default async function FundPage({ params }: Props) {
                       )}
                     </li>
                     <li>
+                      นโยบายการลงทุน: {f.policy.value ? <b className="text-ink">{f.policy.value}</b> : <span className="text-ink-muted">{NOT_IN_DOCS}</span>}
+                    </li>
+                    <li>
+                      ตัวชี้วัด (Benchmark): {f.benchmarkName.value ? <b className="text-ink">{f.benchmarkName.value}</b> : <span className="text-ink-muted">{NOT_IN_DOCS}</span>}
+                    </li>
+                    <li>
                       {totalCostLabel(c.costIsEstimate)}: <b className="text-ink">{total === null ? NOT_FOUND : pct(total)}</b>
                       {total !== null && (
                         <>
@@ -212,6 +227,9 @@ export default async function FundPage({ params }: Props) {
                 <Card id="returns">
                   <h2 className="m-0 text-[20px] font-bold">ผลตอบแทนย้อนหลังตามที่เอกสารระบุ</h2>
                   <p className="m-0 mt-1 text-[14px] text-ink-muted">ผลการดำเนินงานในอดีตไม่ได้เป็นสิ่งยืนยันผลการดำเนินงานในอนาคต ใช้ดูอย่างเดียว ไม่ได้ใช้คำนวณหรือคาดการณ์</p>
+                  <p className="m-0 mt-1 text-[14px] text-ink-body">
+                    ตัวชี้วัด: {f.benchmarkName.value ? <b className="text-ink">{f.benchmarkName.value}</b> : <span className="text-ink-muted">{NOT_IN_DOCS}</span>}
+                  </p>
                   {f.pastReturns.length === 0 ? (
                     <p className="m-0 mt-3 text-ink-body">{NOT_FOUND}</p>
                   ) : (
@@ -487,11 +505,14 @@ export default async function FundPage({ params }: Props) {
                   <h3 className="m-0 mt-4 text-[16px] font-bold">ตัวเลขสำคัญมาจากหน้าไหน</h3>
                   <ul className="m-0 mt-2 flex list-none flex-col p-0 text-[14.5px]">
                     {[
-                      { k: "ค่าใช้จ่ายรวม (TER)", s: f.fees.ter, show: (v: number) => docPct(v) },
-                      { k: "ค่าใช้จ่ายของกองทุนหลัก", s: f.fees.masterFundExpense, show: (v: number) => docPct(v) },
-                      { k: "ค่าธรรมเนียมการขาย", s: f.fees.frontEnd, show: (v: number) => docPct(v) },
-                      { k: "ค่าธรรมเนียมการรับซื้อคืน", s: f.fees.backEnd, show: (v: number) => docPct(v) },
-                      { k: "ระดับความเสี่ยง", s: f.riskLevel, show: (v: number) => `${v}/8` },
+                      pageRow("ค่าใช้จ่ายรวม (TER)", f.fees.ter, docPct),
+                      pageRow("ค่าใช้จ่ายของกองทุนหลัก", f.fees.masterFundExpense, docPct),
+                      pageRow("ค่าธรรมเนียมการขาย", f.fees.frontEnd, docPct),
+                      pageRow("ค่าธรรมเนียมการรับซื้อคืน", f.fees.backEnd, docPct),
+                      pageRow("ระดับความเสี่ยง", f.riskLevel, (v) => `${v}/8`),
+                      pageRow("NAV ต่อหน่วย", f.nav, (v) => `${navText(v)}${f.navDate.value ? ` ณ ${thaiDate(f.navDate.value)}` : ""}`),
+                      pageRow("นโยบายการลงทุน", f.policy, (v) => v),
+                      pageRow("ตัวชี้วัด (Benchmark)", f.benchmarkName, (v) => v),
                     ]
                       .filter((r) => r.s.value !== null)
                       .map((r) => (
@@ -499,7 +520,7 @@ export default async function FundPage({ params }: Props) {
                           <span className="flex flex-wrap justify-between gap-2">
                             <span className="text-ink-body">{r.k}</span>
                             <b className="text-ink">
-                              {r.show(r.s.value!)} <span className="font-normal text-ink-muted">· {sourceRef(r.s.page, r.s.source)}</span>
+                              {r.text} <span className="font-normal text-ink-muted">· {sourceRef(r.s.page, r.s.source)}</span>
                             </b>
                           </span>
                           {r.s.quote && <q className="text-[13px] text-ink-muted">{r.s.quote}</q>}

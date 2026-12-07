@@ -53,6 +53,10 @@ export const FX_HEDGING = ["none", "partial", "discretionary", "full"] as const;
 export const RETURN_PERIODS = ["ytd", "3m", "6m", "1y", "3y", "5y", "10y", "sinceInception"] as const;
 export type ReturnPeriod = (typeof RETURN_PERIODS)[number];
 
+const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "use YYYY-MM-DD");
+/** Fields added after the first funds were written: files without them read as "not in the documents". */
+const EMPTY_FACTSHEET = () => ({ value: null, page: null, quote: null, source: "factsheet" as const });
+
 export const FundSchema = z.object({
   code: z.string().min(1),
 
@@ -63,7 +67,13 @@ export const FundSchema = z.object({
   isFeeder: sourced(z.boolean()),
   masterFundName: sourced(z.string().min(1)),
   riskLevel: sourced(z.number().int().min(1).max(8)),
-  asOfDate: sourced(z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "use YYYY-MM-DD")),
+  asOfDate: sourced(IsoDate),
+  /** Net asset value per unit (baht) and the date it is for. Always shown with its date (lib/nav.ts). */
+  nav: sourced(z.number().positive()).default(EMPTY_FACTSHEET),
+  navDate: sourced(IsoDate).default(EMPTY_FACTSHEET),
+  /** Investment policy and benchmark name as the factsheet words them. */
+  policy: sourced(z.string().min(1)).default(EMPTY_FACTSHEET),
+  benchmarkName: sourced(z.string().min(1)).default(EMPTY_FACTSHEET),
 
   // fees
   fees: z.object({
@@ -77,7 +87,7 @@ export const FundSchema = z.object({
     /** Whether the TER already includes the master fund's expenses (decides if they are added). */
     terIncludesMasterFund: sourced(z.boolean()),
     /** Money the Thai fund gets back from its master fund (rebate fee, % per year); subtracted from the total. */
-    rebate: sourced(Pct).default({ value: null, page: null, quote: null, source: "factsheet" }),
+    rebate: sourced(Pct).default(EMPTY_FACTSHEET),
   }),
 
   // risk

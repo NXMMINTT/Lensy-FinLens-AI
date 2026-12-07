@@ -15,13 +15,22 @@ const COLUMNS = [
   "fxHedging", "fxHedging_page", "asOfDate", "factsheetUrl", "notes", "dataSource",
 ] as const;
 
+/**
+ * Added later (NAV, policy, benchmark). Every column above must be in the file; these may be left
+ * out by an older sheet, which reads the same as empty cells ("ไม่พบในเอกสาร").
+ */
+export const OPTIONAL_COLUMNS = ["nav", "navDate", "policy", "policy_page", "benchmarkName", "benchmarkName_page"] as const;
+
+/** Every column of the team's sheet, in file order (data/funds/real/funds.example.csv). */
+export const ALL_COLUMNS = [...COLUMNS, ...OPTIONAL_COLUMNS] as const;
+
 /** Data that came through Settrade / the SEC rather than from reading the fund's own documents. */
 export function isSecSource(dataSource: string): boolean {
   return /settrade|ก\.ล\.ต\./i.test(dataSource);
 }
 
 function num(row: FundRow, col: string): number | null {
-  const raw = row[col];
+  const raw = (row[col] ?? "").trim();
   if (raw === "") return null;
   const n = Number(raw);
   if (!Number.isFinite(n)) throw new Error(`${row.fundCode}: ${col} is not a number: "${raw}"`);
@@ -47,8 +56,21 @@ export function fxHedgingOf(text: string): Fund["risk"]["fxHedging"]["value"] {
   return null;
 }
 
+function isoDate(row: FundRow, col: string): string | null {
+  const raw = (row[col] ?? "").trim();
+  if (raw === "") return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw) || Number.isNaN(Date.parse(raw))) throw new Error(`${row.fundCode}: ${col} must be YYYY-MM-DD (ค.ศ.): "${raw}"`);
+  return raw;
+}
+
+const text = (row: FundRow, col: string): string | null => (row[col] ?? "").trim() || null;
+
+/** Codes of the made-up row in funds.example.csv: never imported into the site. */
+export const EXAMPLE_CODE = /^EXAMPLE-/i;
+
 export function rowToFund(row: FundRow): Fund {
   for (const c of COLUMNS) if (!(c in row)) throw new Error(`funds.csv: missing column "${c}"`);
+  if (EXAMPLE_CODE.test(row.fundCode)) throw new Error(`${row.fundCode}: แถวตัวอย่างจาก funds.example.csv ห้ามนำเข้า ลบแถวนี้ก่อน`);
   const src: DocSource = isSecSource(row.dataSource) ? "sec" : "factsheet";
   const isFeeder = row.isFeeder === "" ? null : row.isFeeder.toLowerCase() === "true";
   const fxText = row.fxHedging;
@@ -68,6 +90,10 @@ export function rowToFund(row: FundRow): Fund {
     masterFundName: s(row.masterFundName || null, src),
     riskLevel: s(num(row, "riskLevel"), src),
     asOfDate: s(row.asOfDate || null, src),
+    nav: s(num(row, "nav"), src),
+    navDate: s(isoDate(row, "navDate"), src),
+    policy: s(text(row, "policy"), src, page(row, "policy_page")),
+    benchmarkName: s(text(row, "benchmarkName"), src, page(row, "benchmarkName_page")),
     fees: {
       frontEnd: s(num(row, "frontEndFee"), src, page(row, "frontEndFee_page")),
       backEnd: s(num(row, "backEndFee"), src, page(row, "backEndFee_page")),

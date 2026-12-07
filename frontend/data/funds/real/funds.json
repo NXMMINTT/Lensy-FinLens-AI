@@ -43,6 +43,30 @@
       "quote": null,
       "source": "factsheet"
     },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "benchmarkName": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
     "fees": {
       "frontEnd": {
         "value": 1,
@@ -215,6 +239,30 @@
     },
     "asOfDate": {
       "value": "2026-09-30",
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "benchmarkName": {
+      "value": null,
       "page": null,
       "quote": null,
       "source": "factsheet"
@@ -396,6 +444,30 @@
       "quote": null,
       "source": "factsheet"
     },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "benchmarkName": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
     "fees": {
       "frontEnd": {
         "value": 0.5,
@@ -566,6 +638,30 @@
     },
     "asOfDate": {
       "value": "2026-09-30",
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "benchmarkName": {
+      "value": null,
       "page": null,
       "quote": null,
       "source": "factsheet"
@@ -747,6 +843,30 @@
       "quote": null,
       "source": "sec"
     },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "benchmarkName": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
     "fees": {
       "frontEnd": {
         "value": 0.5,
@@ -919,6 +1039,30 @@
     },
     "asOfDate": {
       "value": "2026-09-30",
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "benchmarkName": {
+      "value": null,
       "page": null,
       "quote": null,
       "source": "factsheet"
@@ -1100,6 +1244,30 @@
       "quote": null,
       "source": "factsheet"
     },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "benchmarkName": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
     "fees": {
       "frontEnd": {
         "value": 1.5,
@@ -1273,6 +1441,30 @@
     },
     "asOfDate": {
       "value": "2026-11-05",
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "benchmarkName": {
+      "value": null,
       "page": null,
       "quote": null,
       "source": "sec"
@@ -1453,6 +1645,30 @@
       "quote": null,
       "source": "sec"
     },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "benchmarkName": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
     "fees": {
       "frontEnd": {
         "value": 1.61,
@@ -1621,6 +1837,30 @@
     },
     "asOfDate": {
       "value": "2026-09-30",
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "benchmarkName": {
+      "value": null,
       "page": null,
       "quote": null,
       "source": "factsheet"
@@ -1797,6 +2037,30 @@
       "quote": null,
       "source": "factsheet"
     },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "benchmarkName": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
     "fees": {
       "frontEnd": {
         "value": 1.5,
@@ -1969,6 +2233,30 @@
     },
     "asOfDate": {
       "value": "2026-09-30",
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "benchmarkName": {
+      "value": null,
       "page": null,
       "quote": null,
       "source": "factsheet"
@@ -2150,6 +2438,30 @@
       "quote": null,
       "source": "factsheet"
     },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "benchmarkName": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
     "fees": {
       "frontEnd": {
         "value": 1.5,
@@ -2319,6 +2631,30 @@
     },
     "asOfDate": {
       "value": "2026-09-30",
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "benchmarkName": {
+      "value": null,
       "page": null,
       "quote": null,
       "source": "factsheet"
@@ -2499,6 +2835,30 @@
       "quote": null,
       "source": "sec"
     },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "benchmarkName": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
     "fees": {
       "frontEnd": {
         "value": 0.54,
@@ -2671,6 +3031,30 @@
     },
     "asOfDate": {
       "value": "2026-09-30",
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "benchmarkName": {
+      "value": null,
       "page": null,
       "quote": null,
       "source": "factsheet"
@@ -2851,6 +3235,30 @@
       "quote": null,
       "source": "factsheet"
     },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "benchmarkName": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
     "fees": {
       "frontEnd": {
         "value": 0,
@@ -3019,6 +3427,30 @@
     },
     "asOfDate": {
       "value": "2026-11-05",
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "benchmarkName": {
+      "value": null,
       "page": null,
       "quote": null,
       "source": "sec"
@@ -3195,6 +3627,30 @@
       "quote": null,
       "source": "factsheet"
     },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
+    "benchmarkName": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "factsheet"
+    },
     "fees": {
       "frontEnd": {
         "value": 0,
@@ -3363,6 +3819,30 @@
     },
     "asOfDate": {
       "value": "2026-11-05",
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "nav": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "navDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "policy": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "source": "sec"
+    },
+    "benchmarkName": {
+      "value": null,
       "page": null,
       "quote": null,
       "source": "sec"

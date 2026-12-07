@@ -67,6 +67,10 @@ export type CompareFund = {
     masterFundName: Sourced<string>;
     riskLevel: Sourced<number>;
     pastReturns: Fund["pastReturns"];
+    policy: Sourced<string>;
+    benchmarkName: Sourced<string>;
+    nav: Sourced<number>;
+    navDate: Sourced<string>;
   };
 };
 
@@ -103,7 +107,16 @@ export function toCompareFund(f: Fund): CompareFund {
     frontEndRate: rate(f.fees.frontEnd),
     backEndRate: rate(f.fees.backEnd),
     status: fundDataStatus(f),
-    overview: { type: f.type, masterFundName: f.masterFundName, riskLevel: f.riskLevel, pastReturns: f.pastReturns },
+    overview: {
+      type: f.type,
+      masterFundName: f.masterFundName,
+      riskLevel: f.riskLevel,
+      pastReturns: f.pastReturns,
+      policy: f.policy,
+      benchmarkName: f.benchmarkName,
+      nav: f.nav,
+      navDate: f.navDate,
+    },
   };
 }
 

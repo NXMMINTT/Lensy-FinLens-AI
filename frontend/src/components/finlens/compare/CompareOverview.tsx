@@ -12,6 +12,7 @@ import { baht, docPct, pct } from "@/lib/money";
 import type { ReturnPeriod, Sourced } from "@/lib/schema";
 import { sourceRef } from "@/lib/sources";
 
+import { NavValue } from "../fund/NavValue";
 import { GlossaryTip } from "../learn/GlossaryTip";
 
 const AMOUNT_PRESETS = [10_000, 100_000, 500_000, 1_000_000];
@@ -20,8 +21,6 @@ const RETURN_ROWS: { period: ReturnPeriod; label: string }[] = [
   { period: "3y", label: "ผลตอบแทนย้อนหลัง 3 ปี (ต่อปี)" },
   { period: "5y", label: "ผลตอบแทนย้อนหลัง 5 ปี (ต่อปี)" },
 ];
-/** Not in the fund data yet: shown as a row so nobody reads the gap as "no policy". */
-const NOT_IMPORTED = "ยังไม่ได้นำเข้าจาก Factsheet";
 
 function Cell<T>({ s, render }: { s: Sourced<T>; render: (v: T) => React.ReactNode }) {
   if (s.value === null) return <span className="text-[13.5px] text-ink-faint">{NOT_IN_DOCS}</span>;
@@ -42,7 +41,7 @@ export function CompareOverview({ funds }: { funds: CompareFund[] }) {
 
   const rows: { label: React.ReactNode; cell: (f: CompareFund) => React.ReactNode }[] = [
     { label: "ประเภท", cell: (f) => <Cell s={f.overview.type} render={(v) => v} /> },
-    { label: "นโยบายการลงทุน", cell: () => <span className="text-[13.5px] text-ink-faint">{NOT_IMPORTED}</span> },
+    { label: "นโยบายการลงทุน", cell: (f) => <Cell s={f.overview.policy} render={(v) => <span className="text-[13.5px] leading-snug">{v}</span>} /> },
     { label: "กองทุนหลัก", cell: (f) => <Cell s={f.overview.masterFundName} render={(v) => v} /> },
     {
       label: (
@@ -60,6 +59,15 @@ export function CompareOverview({ funds }: { funds: CompareFund[] }) {
       ),
       cell: (f) => <Cell s={f.overview.riskLevel} render={(v) => <b>{v}/8</b>} />,
     },
+    {
+      label: (
+        <>
+          NAV ต่อหน่วย <GlossaryTip id="nav" />
+        </>
+      ),
+      cell: (f) => <NavValue nav={f.overview.nav} navDate={f.overview.navDate} />,
+    },
+    { label: "ตัวชี้วัด (Benchmark)", cell: (f) => <Cell s={f.overview.benchmarkName} render={(v) => <span className="text-[13.5px] leading-snug">{v}</span>} /> },
     ...returns.map((r) => ({
       label: (
         <>
