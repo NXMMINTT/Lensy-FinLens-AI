@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { csvField, entitlementsFor, NO_ACCESS, toCsv } from "./entitlement";
+import { csvField, entitlementsFor, memberPlansFor, NO_ACCESS, toCsv } from "./entitlement";
 import { SESSION_COOKIE, signSession } from "./session";
 
 const jar = vi.hoisted(() => ({ cookie: undefined as string | undefined }));
@@ -52,5 +52,27 @@ describe("GET /api/pro/export", () => {
     const body = (await res.text()).replace(BOM, "");
     expect(body.split("\r\n")[0]).toBe("code,name,type,ter_pct,total_cost_pct,estimate,risk_level,as_of,status,source");
     expect(body).toContain("KFUS-A");
+  });
+});
+
+describe("Premium and Enterprise members", () => {
+  const env = { FINLENS_PREMIUM_MEMBERS: "prem", FINLENS_ENTERPRISE_MEMBERS: " ent ,x" };
+  const s = (sub: string, demo = false) => ({ sub, demo, exp: 0 });
+
+  it("reads each plan from its own env list", () => {
+    expect(memberPlansFor(s("prem"), env)).toEqual({ premium: true, enterprise: false });
+    expect(memberPlansFor(s("ent"), env)).toEqual({ premium: false, enterprise: true });
+    expect(memberPlansFor(s("zzz"), env)).toEqual({ premium: false, enterprise: false });
+  });
+
+  it("Enterprise has at least Professional rights; Premium opens nothing until its rights are confirmed", () => {
+    expect(entitlementsFor(s("ent"), env).pro).toBe(true);
+    expect(entitlementsFor(s("prem"), env)).toEqual({ signedIn: true, pro: false, indicators: false });
+  });
+
+  it("no plan for signed-out or demo sessions", () => {
+    expect(memberPlansFor(null, env)).toEqual({ premium: false, enterprise: false });
+    expect(memberPlansFor(s("ent", true), env)).toEqual({ premium: false, enterprise: false });
+    expect(entitlementsFor(s("ent", true), env).pro).toBe(false);
   });
 });

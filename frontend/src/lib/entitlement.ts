@@ -5,6 +5,8 @@
  *
  *   FINLENS_PRO_MEMBERS=<hash>,<hash>         Professional (Export, Evidence Report)
  *   FINLENS_INDICATOR_MEMBERS=<hash>,<hash>   Trinity Indicators (once they are for sale)
+ *   FINLENS_PREMIUM_MEMBERS=<hash>,<hash>     Premium (its rights are not confirmed yet, so it opens nothing more)
+ *   FINLENS_ENTERPRISE_MEMBERS=<hash>,<hash>  Enterprise: at least everything Professional has, by contract
  *
  * Nothing on the page decides access; the API checks again on every request. A demo login never has
  * a paid plan.
@@ -24,8 +26,19 @@ export function entitlementsFor(session: Session | null, env: Record<string, str
   if (session.demo) return { signedIn: true, pro: false, indicators: false };
   return {
     signedIn: true,
-    pro: members(env.FINLENS_PRO_MEMBERS).has(session.sub),
+    pro: members(env.FINLENS_PRO_MEMBERS).has(session.sub) || members(env.FINLENS_ENTERPRISE_MEMBERS).has(session.sub),
     indicators: members(env.FINLENS_INDICATOR_MEMBERS).has(session.sub),
+  };
+}
+
+/** Which member plans a session holds (the account page lists them); rights still come from entitlementsFor. */
+export type MemberPlans = { premium: boolean; enterprise: boolean };
+
+export function memberPlansFor(session: Session | null, env: Record<string, string | undefined> = process.env): MemberPlans {
+  if (!session || session.demo) return { premium: false, enterprise: false };
+  return {
+    premium: members(env.FINLENS_PREMIUM_MEMBERS).has(session.sub),
+    enterprise: members(env.FINLENS_ENTERPRISE_MEMBERS).has(session.sub),
   };
 }
 

@@ -157,6 +157,8 @@ npm run build
 | `NEXT_PUBLIC_LINE_COMMUNITY_URL` | ลิงก์ LINE OpenChat ของ FinLens Community (การ์ดท้ายหน้ากอง) ไม่ใส่ = ไม่แสดงการ์ดบนเว็บจริง |
 | `FINLENS_PRO_MEMBERS` | ผู้มีสิทธิ Professional: LINE userId แบบ hash (ค่า `sub` ในคุกกี้ล็อกอิน) คั่นด้วยจุลภาค ไม่ตั้ง = ไม่มีใครมีสิทธิ |
 | `FINLENS_INDICATOR_MEMBERS` | ผู้มีสิทธิ Trinity Indicators แบบเดียวกัน (ใช้เมื่อเปิดจำหน่าย) |
+| `FINLENS_PREMIUM_MEMBERS` | ผู้มีแพ็กเกจ Premium แบบเดียวกัน แสดงในหน้าบัญชี สิทธิของ Premium ยังรอยืนยัน จึงยังไม่เปิดอะไรเพิ่ม |
+| `FINLENS_ENTERPRISE_MEMBERS` | ผู้มีแพ็กเกจ Enterprise แบบเดียวกัน ได้สิทธิอย่างน้อยเท่า Professional ส่วนที่เกินกว่านั้นตามสัญญา |
 
 ห้าม commit `.env.local`
 

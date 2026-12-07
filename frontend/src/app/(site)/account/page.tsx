@@ -7,7 +7,8 @@ import { AppShell } from "@/components/finlens/app/AppShell";
 import { PageHeader } from "@/components/finlens/app/PageHeader";
 import { EmptyState } from "@/components/finlens/app/States";
 import { thaiDate } from "@/lib/dataStatus";
-import { entitlementsFor } from "@/lib/entitlement";
+import { entitlementsFor, memberPlansFor } from "@/lib/entitlement";
+import { BY_CONTRACT, RIGHTS_PENDING } from "@/lib/plans";
 import { SESSION_COOKIE, verifySession } from "@/lib/session";
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export const dynamic = "force-dynamic";
 export default async function AccountPage() {
   const session = await verifySession((await cookies()).get(SESSION_COOKIE)?.value);
   const access = entitlementsFor(session);
+  const member = memberPlansFor(session);
 
   if (!session) {
     return (
@@ -37,7 +39,9 @@ export default async function AccountPage() {
 
   const plans = [
     { name: "Free", on: true, text: "เครื่องมือพื้นฐานทั้งหมด" },
-    { name: "Professional", on: access.pro, text: "Research Watchlist พร้อม Export" },
+    { name: "Premium", on: member.premium, text: RIGHTS_PENDING },
+    { name: "Professional", on: access.pro, text: member.enterprise ? "ได้จากแพ็กเกจ Enterprise · Research Watchlist พร้อม Export" : "Research Watchlist พร้อม Export" },
+    { name: "Enterprise", on: member.enterprise, text: `อย่างน้อยเท่า Professional ${BY_CONTRACT}` },
     { name: "Trinity Indicators", on: access.indicators, text: "เครื่องมือจากพาร์ตเนอร์ (เมื่อเปิดขาย)" },
   ];
 
