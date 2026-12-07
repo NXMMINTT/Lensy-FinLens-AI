@@ -28,6 +28,7 @@ import { LineIcon } from "@/components/ui/LineIcon";
 import { MORE_LINKS } from "@/lib/siteLinks";
 import { useTheme } from "@/lib/theme";
 
+import { AudienceSwitch } from "./app/AudienceSwitch";
 import { LensyFace } from "./Lensy";
 import { FinLensLogo } from "./Logo";
 
@@ -166,6 +167,8 @@ function MobileMenu({
             </span>
           </span>
         </div>
+
+        <AudienceSwitch className="inline-flex self-start" />
 
         {main && (
           <Link
@@ -308,6 +311,7 @@ export function LandingHeader({
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-1.5">
+          {(signedIn || inApp) && <AudienceSwitch className="hidden xl:inline-flex" />}
           <ThemeToggle display="hidden md:inline-flex" />
           {signedIn && (
             <button

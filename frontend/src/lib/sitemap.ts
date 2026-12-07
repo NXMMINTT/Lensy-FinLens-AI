@@ -90,3 +90,10 @@ export function pageFor(path: string): SitePage | undefined {
 export function statusOf(path: string): PageStatus | undefined {
   return pageFor(path)?.status;
 }
+
+/** Pages of the Business & Membership group: the Professional side of the one site. */
+const PRO_PAGES = SITEMAP.filter((g) => g.audience === "professional").flatMap((g) => g.pages.map((p) => p.href));
+
+export function isProfessionalPath(path: string): boolean {
+  return PRO_PAGES.some((h) => !h.includes("[") && (path === h || path.startsWith(`${h}/`)));
+}

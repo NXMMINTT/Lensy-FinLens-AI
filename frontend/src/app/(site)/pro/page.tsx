@@ -72,11 +72,11 @@ export default async function ProPage() {
         exportSlot={
           access.pro ? (
             // a file download from an API route, not a page: a plain link, never client-side navigation
-            <a href="/api/pro/export" download className="inline-flex min-h-[44px] items-center rounded-full bg-gold px-5 font-bold text-white no-underline hover:bg-gold-dark">
+            <a key="export" href="/api/pro/export" download className="inline-flex min-h-[44px] items-center rounded-full bg-gold px-5 font-bold text-white no-underline hover:bg-gold-dark">
               Export CSV
             </a>
           ) : (
-            <span className="flex flex-col items-end gap-1 text-right">
+            <span key="locked" className="flex flex-col items-end gap-1 text-right">
               <span className="rounded-full bg-gold-soft px-3 py-1.5 text-[13px] font-semibold text-gold-ink">🔒 Export สำหรับสมาชิก Professional</span>
               {!access.signedIn && (
                 <Link href="/login?next=/pro" className="text-[13px] font-semibold text-brand">

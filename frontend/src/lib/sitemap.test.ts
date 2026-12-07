@@ -4,7 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { MORE_LINKS } from "./siteLinks";
-import { ALL_PAGES, pageFor, SITEMAP, STATUS_LABEL, statusOf } from "./sitemap";
+import { ALL_PAGES, isProfessionalPath, pageFor, SITEMAP, STATUS_LABEL, statusOf } from "./sitemap";
 
 const APP = path.join(process.cwd(), "src", "app", "(site)");
 const pageFile = (href: string) => path.join(APP, ...href.split("/").filter(Boolean), "page.tsx");
@@ -38,5 +38,15 @@ describe("sitemap", () => {
 
   it("the older phone menu links stay reachable through the sitemap", () => {
     for (const l of MORE_LINKS) expect(pageFor(l.href), l.href).toBeDefined();
+  });
+});
+
+describe("Investor / Professional", () => {
+  it("the Professional side is the Business & Membership group; the rest is the investor side", () => {
+    expect(isProfessionalPath("/pro")).toBe(true);
+    expect(isProfessionalPath("/pricing")).toBe(true);
+    expect(isProfessionalPath("/funds")).toBe(false);
+    expect(isProfessionalPath("/compare")).toBe(false);
+    expect(isProfessionalPath("/project")).toBe(false);
   });
 });
