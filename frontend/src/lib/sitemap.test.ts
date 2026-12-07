@@ -52,12 +52,42 @@ describe("Investor / Professional", () => {
 });
 
 describe("loading, empty and error states", () => {
-  it("every page has a loading screen and an error screen with a way out", () => {
-    expect(fs.existsSync(path.join(APP, "loading.tsx"))).toBe(true);
+  it("every page has an error screen with a way out", () => {
     const err = fs.readFileSync(path.join(APP, "error.tsx"), "utf8");
     expect(err.startsWith('"use client"')).toBe(true);
     const states = fs.readFileSync(path.join(process.cwd(), "src", "components", "finlens", "app", "States.tsx"), "utf8");
     expect(states).toContain("ลองอีกครั้ง");
     expect(states).toContain('href="/menu"');
+  });
+});
+
+describe("a missing page answers 404, not 200", () => {
+  // every page.tsx under the site, by folder
+  const all = (fs.readdirSync(APP, { recursive: true }) as string[]).map(String);
+  const pages = all.filter((f) => path.basename(f) === "page.tsx");
+  const loadings = all.filter((f) => path.basename(f) === "loading.tsx");
+  const dirOf = (f: string) => path.dirname(f).split(path.sep).filter((x) => x !== ".");
+  const notFoundPages = pages.filter((f) => /notFound\(\)/.test(fs.readFileSync(path.join(APP, f), "utf8")));
+
+  it("no loading screen sits above a page that calls notFound() (it would send 200 before the 404)", () => {
+    expect(notFoundPages.length).toBeGreaterThan(5);
+    for (const l of loadings) {
+      const ld = dirOf(l);
+      for (const p of notFoundPages) {
+        const pd = dirOf(p);
+        expect(ld.every((seg, i) => pd[i] === seg), `${l} wraps ${p}`).toBe(false);
+      }
+    }
+  });
+
+  it("pages without such a page below them keep a loading screen", () => {
+    expect(loadings.length).toBeGreaterThan(10);
+    for (const l of loadings) expect(fs.readFileSync(path.join(APP, l), "utf8"), l).toContain("PageLoading");
+    for (const d of ["chat", "compare", "calculator", "pro", "account", "pricing", "watchlist"]) expect(loadings, d).toContain(path.join(d, "loading.tsx"));
+  });
+
+  it("an unknown news id is a 404 with its own message", () => {
+    expect(notFoundPages).toContain(path.join("news", "[id]", "page.tsx"));
+    expect(fs.readFileSync(path.join(APP, "news", "[id]", "not-found.tsx"), "utf8")).toContain("ไม่พบข่าวนี้");
   });
 });
