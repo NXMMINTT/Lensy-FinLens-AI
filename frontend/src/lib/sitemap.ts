@@ -30,6 +30,8 @@ export const SITEMAP: SiteGroup[] = [
       { href: "/compare", label: "เปรียบเทียบ", status: "working" },
       { href: "/calculator", label: "คำนวณเป็นบาท", status: "working" },
       { href: "/reference/[id]", label: "ข้อมูลอ้างอิงการลงทุน", status: "working", menu: false },
+      { href: "/stocks", label: "สำรวจตลาดหุ้น", status: "prototype" },
+      { href: "/stocks/[symbol]", label: "รายละเอียดหุ้น", status: "prototype", menu: false },
     ],
   },
   {

@@ -73,3 +73,23 @@ describe("stocks named in a question (for /api/ask)", () => {
     expect(classifyQuestion("ควรซื้อ PTT ไหม")).toBe("advice");
   });
 });
+
+describe("public stock pages (no market data source yet)", () => {
+  it("get the name, industry and sector only, never a figure", async () => {
+    const { stockProfiles } = await import("./stocks");
+    for (const p of stockProfiles()) expect(Object.keys(p).sort()).toEqual(["companyName", "industry", "sector", "symbol"]);
+  });
+
+  it("the stock page files never read the figures", async () => {
+    const fsm = await import("node:fs");
+    const pathm = await import("node:path");
+    const dir = pathm.join(process.cwd(), "src", "app", "(site)", "stocks");
+    const files = fsm.readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith(".tsx"));
+    expect(files.length).toBeGreaterThan(0);
+    for (const f of files) {
+      const src = fsm.readFileSync(pathm.join(dir, f), "utf8");
+      expect(src, f).not.toMatch(/getStocks|figures|closePrice|marketCap|asOfDate/);
+      expect(src, f).toContain("MARKET_NOT_CONNECTED");
+    }
+  });
+});
