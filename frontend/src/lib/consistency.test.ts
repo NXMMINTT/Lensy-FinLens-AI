@@ -35,3 +35,29 @@ describe("home page Trinity card matches /partners", () => {
     expect(card).not.toMatch(/href=\{TRINITY_URL\}|trinitythai\.com/);
   });
 });
+
+describe("the referral card on fund pages waits for Compliance", () => {
+  it("is off unless FINLENS_FUND_REFERRAL is exactly 'on'", async () => {
+    const { fundReferralEnabled } = await import("./flags");
+    expect(fundReferralEnabled({})).toBe(false);
+    for (const v of ["", "1", "true", "ON", "off"]) expect(fundReferralEnabled({ FINLENS_FUND_REFERRAL: v }), v).toBe(false);
+    expect(fundReferralEnabled({ FINLENS_FUND_REFERRAL: "on" })).toBe(true);
+  });
+
+  it("the fund page shows the card only behind the flag; the card's code stays, with the TODO", () => {
+    const page = src("app", "(site)", "funds", "[code]", "page.tsx");
+    expect(page).toMatch(/fundReferralEnabled\(\) && <FundReferralCard /);
+    expect(page.match(/<FundReferralCard /g)).toHaveLength(1);
+    expect(src("components", "finlens", "FundReferralCard.tsx")).toContain("export function FundReferralCard");
+    expect(src("lib", "flags.ts")).toMatch(/TODO: .*Compliance/);
+  });
+
+  it("Trust Center, Partner Disclosure, says the card is off until Compliance checks referral fees", async () => {
+    const { TRUST_SECTIONS } = await import("./trust");
+    const s = TRUST_SECTIONS.find((x) => x.id === "partner-disclosure")!;
+    const text = [...s.points, ...(s.pending ?? [])].join(" ");
+    expect(text).toContain("ค่าแนะนำการลงทุน");
+    expect(text).toContain("สมัครเพื่อลงทุน");
+    expect(text).toContain("ปิดการ์ด");
+  });
+});

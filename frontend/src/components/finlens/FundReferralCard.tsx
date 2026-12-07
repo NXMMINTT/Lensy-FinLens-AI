@@ -8,6 +8,9 @@ import { useEffect, useState } from "react";
  * stored on a server). The card says plainly that FinLens may be paid for sign-ups with the code and
  * that this is not a recommendation; whether a partner accepts the code, and any pay for it, needs
  * the team's legal check before it goes live (see README, known limits).
+ *
+ * Hidden behind the FINLENS_FUND_REFERRAL flag (lib/flags.ts), off by default.
+ * TODO: switch it on only after Compliance has checked investment referral fees (ค่าแนะนำการลงทุน).
  */
 export function FundReferralCard({ code, nameTh, factsheetUrl }: { code: string; nameTh: string; factsheetUrl: string | null }) {
   const [ref, setRef] = useState<string | null>(null);

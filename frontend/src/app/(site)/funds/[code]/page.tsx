@@ -20,6 +20,7 @@ import { fundDataStatus, thaiDate } from "@/lib/dataStatus";
 import { ESTIMATE_NOTE, MASTER_COST_NOTE, NOT_FOUND, NOT_IN_DOCS, REBATE_LABEL, totalCostLabel } from "@/lib/disclaimer";
 import { SOURCE_LABEL, sourceRef } from "@/lib/sources";
 import { fundLinks } from "@/lib/fundLinks";
+import { fundReferralEnabled } from "@/lib/flags";
 import { factsheetUrl, getFund, getVerifiedFunds } from "@/lib/funds";
 import { baht, docPct, pct } from "@/lib/money";
 import { REFERENCE_ACCESSED, referenceForFund, toRefCard } from "@/lib/reference";
@@ -550,7 +551,8 @@ export default async function FundPage({ params }: Props) {
       />
 
       {/* real funds only: the fund's Factsheet link with a referral code, then the free LINE community */}
-      {!f.meta.isSample && <FundReferralCard code={f.code} nameTh={f.nameTh.value ?? f.code} factsheetUrl={factsheetUrl(f)} />}
+      {/* the referral card waits for Compliance (lib/flags.ts); the Factsheet link is also in the facts above */}
+      {!f.meta.isSample && fundReferralEnabled() && <FundReferralCard code={f.code} nameTh={f.nameTh.value ?? f.code} factsheetUrl={factsheetUrl(f)} />}
       {!f.meta.isSample && <CommunityCard />}
     </AppShell>
   );
