@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { NEWS_FILTERS, type NewsFilter, type NewsItem } from "@/lib/news";
+import { NEWS_FILTERS, newsHref, type NewsFilter, type NewsItem } from "@/lib/news";
 
 import { useWatchlist } from "../watchlist/useWatchlist";
 
@@ -17,7 +17,9 @@ function NewsCard({ n }: { n: NewsItem }) {
         {KIND_LABEL[n.kind]}
         {n.subjects.length > 0 && ` · ${n.subjects.join(", ")}`}
       </span>
-      <b className="text-[18px] leading-snug text-ink">{n.title}</b>
+      <Link href={newsHref(n.id)} className="text-[18px] font-bold leading-snug text-ink no-underline hover:text-brand">
+        {n.title}
+      </Link>
       <p className="m-0 rounded-xl bg-brand-tint px-3 py-2 text-[14.5px] text-ink-body">
         <b className="text-ink">สิ่งที่ต้องรู้:</b> {n.whatToKnow}
       </p>

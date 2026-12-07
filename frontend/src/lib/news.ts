@@ -32,6 +32,13 @@ export type NewsItem = {
 /** No source is connected: an empty list, never sample items. */
 export const NEWS: NewsItem[] = [];
 
+/** One news item by id (the News Detail page); undefined while no source is connected. */
+export function newsById(id: string, items: NewsItem[] = NEWS): NewsItem | undefined {
+  return items.find((n) => n.id === id);
+}
+
+export const newsHref = (id: string) => `/news/${encodeURIComponent(id)}`;
+
 export const NEWS_NOT_CONNECTED =
   "ตอนนี้ FinLens ยังไม่ได้เชื่อมแหล่งข่าวค่ะ น้อง Lensy จึงยังตอบเรื่องข่าวล่าสุดไม่ได้ และจะไม่เดาข่าวให้ ระหว่างนี้ตรวจ Factsheet ฉบับล่าสุดจากเว็บไซต์ของ บลจ. ได้ที่หน้ากองทุน แท็บ \"ที่มา\" ค่ะ";
 

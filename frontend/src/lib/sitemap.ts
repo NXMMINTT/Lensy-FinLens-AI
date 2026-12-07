@@ -42,6 +42,7 @@ export const SITEMAP: SiteGroup[] = [
       { href: "/indicators", label: "Indicator Store", status: "prototype" },
       { href: "/indicators/[id]", label: "รายละเอียด Indicator", status: "prototype", menu: false },
       { href: "/news", label: "ข่าวสาร", status: "prototype" },
+      { href: "/news/[id]", label: "รายละเอียดข่าว", status: "prototype", menu: false },
       { href: "/watchlist", label: "Watchlist", status: "working" },
       { href: "/chat", label: "Lensy AI", status: "working" },
     ],
