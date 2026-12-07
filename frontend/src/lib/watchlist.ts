@@ -2,6 +2,9 @@
  * Watchlist (brief: ติดตามการลงทุน). Kept in this browser only (localStorage): no account, no
  * server copy, no personal data. Each followed fund keeps what it looked like when last seen, so the
  * watchlist page can say what changed in FinLens's own data since then. Browser-safe.
+ *
+ * TODO: move the watchlist to the backend, keyed by the hashed LINE id (lib/session.ts), so LINE and
+ * the website read the same list. Needs a database, PDPA consent and an updated /privacy page first.
  */
 export const WATCHLIST_KEY = "finlens:watchlist";
 export const WATCHLIST_MAX = 30;
