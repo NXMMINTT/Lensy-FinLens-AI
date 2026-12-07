@@ -91,9 +91,10 @@ export function CompareOverview({ funds }: { funds: CompareFund[] }) {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[560px] table-fixed border-collapse text-left text-[15px]">
+        {/* two funds fit a phone; three or four scroll sideways */}
+        <table className="w-full table-fixed border-collapse text-left text-[14px] sm:text-[15px]" style={{ minWidth: 90 + 118 * funds.length }}>
           <colgroup>
-            <col className="w-[28%]" />
+            <col className="w-[30%] sm:w-[28%]" />
             {funds.map((f) => (
               <col key={f.code} />
             ))}
@@ -116,11 +117,11 @@ export function CompareOverview({ funds }: { funds: CompareFund[] }) {
           <tbody>
             {rows.map((r, i) => (
               <tr key={i} className="border-b border-line-subtle last:border-0">
-                <th scope="row" className="p-2.5 align-top text-[14px] font-semibold text-ink-body">
+                <th scope="row" className="p-2 align-top text-[13px] font-semibold text-ink-body sm:p-2.5 sm:text-[14px]">
                   {r.label}
                 </th>
                 {funds.map((f) => (
-                  <td key={f.code} className="p-2.5 align-top text-ink">
+                  <td key={f.code} className="break-words p-2 align-top text-ink sm:p-2.5">
                     {r.cell(f)}
                   </td>
                 ))}

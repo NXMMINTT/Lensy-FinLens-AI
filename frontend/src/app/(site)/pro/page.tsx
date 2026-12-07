@@ -70,7 +70,6 @@ export default async function ProPage() {
         exportSlot={
           access.pro ? (
             // a file download from an API route, not a page: a plain link, never client-side navigation
-            // eslint-disable-next-line @next/next/no-html-link-for-pages
             <a href="/api/pro/export" download className="inline-flex min-h-[44px] items-center rounded-full bg-gold px-5 font-bold text-white no-underline hover:bg-gold-dark">
               Export CSV
             </a>

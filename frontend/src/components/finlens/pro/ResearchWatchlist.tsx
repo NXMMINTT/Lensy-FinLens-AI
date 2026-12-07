@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import { thaiDate } from "@/lib/dataStatus";
+
 export type ProRow = {
   code: string;
   nameTh: string;
@@ -99,7 +101,7 @@ export function ResearchWatchlist({ rows, exportSlot }: { rows: ProRow[]; export
                 </td>
                 <td className="p-3 font-semibold">{r.risk === null ? <span className="text-ink-faint">—</span> : `${r.risk}/8`}</td>
                 <td className="p-3 text-[13px] text-ink-muted">
-                  {r.asOf ?? "—"}
+                  {r.asOf ? thaiDate(r.asOf) : "—"}
                   <span className="block">{r.statusLabel}</span>
                 </td>
               </tr>
