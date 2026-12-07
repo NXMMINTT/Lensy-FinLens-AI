@@ -17,6 +17,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { parseCsv } from "./csv";
+import { entitlementsFor, memberPlansFor } from "./entitlement";
+import type { Session } from "./session";
 import { ACCESS_LEVELS, CATEGORIES, isTrinityRoom, ROOM_COLUMNS, ROOM_STATUSES, hasRights, type AccessLevel, type JoinRefusal, type PublicRoom, type RoomCategory, type RoomRights, type RoomStatus } from "./community";
 
 export const ROOMS_FILE = path.join(process.cwd(), "data", "community", "rooms.csv");
@@ -92,4 +94,10 @@ export function joinTarget(r: Room | undefined, rights: RoomRights, signedIn: bo
   if (r.access === "Partner" && !r.partnerApproved) return { ok: false, reason: "not-open" };
   if (!hasRights(r.access, rights)) return { ok: false, reason: signedIn ? "rights" : "signin" };
   return { ok: true, url };
+}
+
+/** The person's room rights, from the verified session and the member lists (lib/entitlement.ts). */
+export function roomRightsFor(session: Session | null, env: Record<string, string | undefined> = process.env): RoomRights {
+  const e = entitlementsFor(session, env);
+  return { premium: memberPlansFor(session, env).premium, professional: e.pro, partner: e.indicators };
 }
