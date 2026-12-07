@@ -5,7 +5,7 @@ import { Twinkle } from "@/components/decor/Twinkle";
 
 export const DECOR = {
   bright: "#54D110",
-  deep: "#1A7637",
+  deep: "#087653",
   mint: "#9FD8B0",
   pale: "#C9E6DF",
   white: "#FFFFFF",

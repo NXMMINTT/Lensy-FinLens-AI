@@ -6,6 +6,9 @@
 /** Rule 5: shown on every page and every LINE card. */
 export const DISCLAIMER = "ข้อมูลเพื่อความเข้าใจ ไม่ใช่คำแนะนำการลงทุน";
 
+/** The investment-risk line under every app page (linked to the full text on /privacy#risk). */
+export const RISK_NOTE = "การลงทุนมีความเสี่ยง ผู้ลงทุนควรทำความเข้าใจลักษณะสินค้า เงื่อนไขผลตอบแทน และความเสี่ยงก่อนตัดสินใจลงทุน ผลการดำเนินงานในอดีตไม่ได้เป็นสิ่งยืนยันผลการดำเนินงานในอนาคต";
+
 /** Rule 2: shown when a value is not in the source documents. */
 export const NOT_FOUND = "ไม่พบข้อมูลนี้ในเอกสาร";
 /** A fund figure the documents (or the imported sheet) leave empty, in tables and fund pages. */

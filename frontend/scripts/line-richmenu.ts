@@ -7,11 +7,14 @@
  *   │              │ เทียบกองทุน (banner)  │
  *   │  ค่าใช้จ่าย    ├──────────┬───────────┤
  *   │  (big tile)  │ ความเสี่ยง │  คำนวณ     │
- *   ├────────┬─────┴──┬───────┴─┬─────────┤
- *   │ ถามน้อง │ ดูทีละกอง│ คลังศัพท์ │ กลโกง    │
- *   └────────┴────────┴─────────┴─────────┘
+ *   ├──────┬──────┴─┬──────┴─┬──────┬───────┤
+ *   │ถามน้อง│ดูทีละกอง│คลังศัพท์│ กลโกง │Community│
+ *   └──────┴────────┴────────┴──────┴───────┘
  * Chat buttons send the words the bot understands (lib/line/bot.ts MENU). Web buttons open the page
  * in LINE (LIFF, or the site URL); without either they fall back to a chat word.
+ * Community (brief V3 §6): the same Lensy AI account keeps its menu and gains a button that opens the
+ * Community Hub on the site (/community), where the rooms, rules and LINE OpenChat links are. The
+ * rooms themselves are not managed through the Messaging API.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -53,11 +56,11 @@ const BIG: Box = { x: 40, y: 40, w: 1190, h: 1110 };
 const BANNER: Box = { x: 1270, y: 40, w: 1190, h: 520 };
 const RISK: Box = { x: 1270, y: 600, w: 575, h: 550 };
 const CALC: Box = { x: 1885, y: 600, w: 575, h: 550 };
-// bottom row: 4 equal buttons
+// bottom row: 5 equal buttons
 const ROW_Y = 1215;
 const ROW_H = 420;
-const ROW_W = 580;
-const ROW_GAP = (W - 80 - ROW_W * 4) / 3;
+const ROW_W = 460;
+const ROW_GAP = (W - 80 - ROW_W * 5) / 4;
 const row = (i: number): Box => ({ x: Math.round(40 + i * (ROW_W + ROW_GAP)), y: ROW_Y, w: ROW_W, h: ROW_H });
 
 const BOTTOM = [
@@ -65,6 +68,7 @@ const BOTTOM = [
   { label: "ดูทีละกอง", pose: "lensy-laptop.png", action: { kind: "web", path: "/explain", fallback: MENU.fees, label: "ดูทีละกอง" } as Action },
   { label: "คลังศัพท์", pose: "lensy-book.png", action: { kind: "web", path: "/glossary", fallback: MENU.ask, label: "คลังศัพท์" } as Action },
   { label: "กลโกงต้องระวัง", pose: "lensy-shocked.png", action: { kind: "web", path: "/red-flags", fallback: MENU.risks, label: "กลโกงต้องระวัง" } as Action },
+  { label: "Community", pose: "lensy-heart.png", action: { kind: "web", path: "/community", fallback: MENU.ask, label: "Community" } as Action },
 ];
 
 const AREAS: Area[] = [
@@ -119,7 +123,7 @@ function background(): string {
     `<rect x="0" y="${ROW_Y - 40}" width="${W}" height="6" fill="${C.line}"/>`,
     ...BOTTOM.flatMap((b, i) => {
       const r = row(i);
-      return [card(r, C.card, 48), t(r.x + r.w / 2, r.y + r.h - 50, b.label, b.label.length > 10 ? 54 : 60, C.ink, { bold: true, anchor: "middle" })];
+      return [card(r, C.card, 48), t(r.x + r.w / 2, r.y + r.h - 50, b.label, b.label.length > 10 ? 50 : 58, C.ink, { bold: true, anchor: "middle" })];
     }),
   ];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
@@ -146,7 +150,7 @@ async function buildImage(): Promise<Buffer> {
     pose("lensy-chart.png", 320, CALC.x + (CALC.w - 320) / 2, CALC.y + 30),
     ...BOTTOM.map((b, i) => {
       const r = row(i);
-      return pose(b.pose, 250, r.x + (r.w - 250) / 2, r.y + 22);
+      return pose(b.pose, 240, r.x + (r.w - 240) / 2, r.y + 26);
     }),
   ]);
   // JPEG keeps the file well under the 1 MB limit for rich menu images

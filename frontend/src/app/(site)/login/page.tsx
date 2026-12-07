@@ -24,7 +24,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="bg-dots flex min-h-svh items-center justify-center bg-brand-tint px-4 py-8 text-ink md:py-12">
-      <div className="grid w-full max-w-[960px] overflow-hidden rounded-[32px] border border-line bg-surface shadow-[0_24px_60px_rgba(20,46,34,.12)] md:grid-cols-[1.05fr_1fr]">
+      <div className="grid w-full max-w-[960px] overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_60px_rgba(20,46,34,.12)] md:grid-cols-[1.05fr_1fr]">
         {/* brand side */}
         <section
           aria-label="FinLens AI ทำอะไรได้บ้าง"

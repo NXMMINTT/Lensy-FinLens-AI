@@ -77,3 +77,20 @@ export function getStocks(file = STOCKS_FILE): Stock[] {
 export function stockAsOfDates(stocks: Stock[]): string[] {
   return [...new Set(stocks.map((s) => s.asOfDate))].sort().reverse();
 }
+
+/**
+ * What the public stock pages may show (brief V2: no market data source yet). Name, industry and
+ * sector only: never a price or any other market figure from stocks.csv, which is Settrade data copied
+ * by the team for Lensy's explanations (README TODO: data licence). No SETSMART data, ever.
+ */
+export type StockProfile = { symbol: string; companyName: string; industry: string; sector: string };
+
+export const MARKET_NOT_CONNECTED = "ยังไม่ได้เชื่อมข้อมูลตลาด";
+
+export function stockProfiles(): StockProfile[] {
+  return getStocks().map(({ symbol, companyName, industry, sector }) => ({ symbol, companyName, industry, sector }));
+}
+
+export function stockProfile(symbol: string): StockProfile | undefined {
+  return stockProfiles().find((s) => s.symbol.toUpperCase() === symbol.toUpperCase());
+}

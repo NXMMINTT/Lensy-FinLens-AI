@@ -61,7 +61,7 @@ export function ScrollSteps({
     <div ref={outer} className="w-full lg:h-[220vh]">
       <div className="relative isolate flex flex-wrap items-center justify-center gap-12 px-5 py-14 md:px-6 lg:sticky lg:top-[66px] lg:h-[calc(100svh-66px)] lg:flex-nowrap lg:py-0">
         {backdrop}
-        <div className="relative flex min-w-0 flex-[0_1_460px] flex-col gap-3.5 rounded-[28px] border border-line bg-surface p-7 shadow-[0_12px_32px_rgba(20,46,34,.08)]">
+        <div className="relative flex min-w-0 flex-[0_1_460px] flex-col gap-3.5 rounded-2xl border border-line bg-surface p-7 shadow-[0_12px_32px_rgba(20,46,34,.08)]">
           <span className="text-lg font-bold text-brand">{`${current + 1}/${steps.length}`}</span>
           {head}
           <ol className="m-0 flex list-none flex-col gap-3 p-0">
@@ -73,7 +73,7 @@ export function ScrollSteps({
                     type="button"
                     aria-pressed={on}
                     onClick={() => pick(i)}
-                    className={`flex w-full cursor-pointer gap-3.5 rounded-[18px] border p-4 text-left font-[inherit] text-ink transition-colors hover:border-brand/40 ${
+                    className={`flex w-full cursor-pointer gap-3.5 rounded-2xl border p-4 text-left font-[inherit] text-ink transition-colors hover:border-brand/40 ${
                       on ? "border-brand/40 bg-brand-soft" : "border-line bg-surface"
                     }`}
                   >

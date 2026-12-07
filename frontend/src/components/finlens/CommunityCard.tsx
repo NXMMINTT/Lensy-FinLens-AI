@@ -1,21 +1,30 @@
+import Link from "next/link";
+
+import { ROOM_STATUS_LABEL, roomHref } from "@/lib/community";
+import { publicRooms } from "@/lib/communityRooms";
+
 import { Lensy } from "./Lensy";
 
-/** LINE OpenChat of FinLens Community; the card stays hidden on the live site until it is set. */
-const COMMUNITY_URL = process.env.NEXT_PUBLIC_LINE_COMMUNITY_URL?.trim() || "";
+/** The fund pages lead to Fund Club (brief V3 §3: หน้ากองทุน → เข้าร่วม Fund Club). */
+const ROOM_ID = "fund-club";
 
 /**
  * A free LINE community for people interested in the same kind of investment: to learn and swap
  * experience, never buy/sell calls. No referral code, no "special rights", no promised returns
  * (the wording follows the team's legal notes: advice and solicitation need a licence).
+ *
+ * It leads to the room's card on the Community Hub, where the rules come first and the server hands
+ * out the LINE link (brief V3). It used to open NEXT_PUBLIC_LINE_COMMUNITY_URL, which put the link in
+ * the browser's code; the room's link now lives in data/community/rooms.csv. Server component.
  */
 export function CommunityCard() {
-  // in development the card shows without a link, so its look can be checked before the room exists
-  if (!COMMUNITY_URL && process.env.NODE_ENV === "production") return null;
+  const room = publicRooms().find((r) => r.id === ROOM_ID);
+  if (!room) return null;
 
   return (
     <section
       aria-labelledby="community-title"
-      className="relative overflow-hidden rounded-[24px] border border-brand/15 bg-gradient-to-br from-brand-soft via-brand-tint to-surface px-6 py-7 md:px-9 md:py-8"
+      className="relative overflow-hidden rounded-2xl border border-brand/15 bg-gradient-to-br from-brand-soft via-brand-tint to-surface px-6 py-7 md:px-9 md:py-8"
     >
       <div className="relative flex max-w-[600px] flex-col gap-3">
         <span className="text-[13px] font-bold uppercase tracking-wider text-brand">FinLens Community</span>
@@ -25,22 +34,17 @@ export function CommunityCard() {
         <p className="m-0 text-[16px] leading-relaxed text-ink-body">
           พบปะและแลกเปลี่ยนประสบการณ์กับผู้ที่สนใจกองทุนหรือแนวทางการลงทุนคล้ายกัน พูดคุยเรื่องความเสี่ยง ค่าธรรมเนียม และข้อมูลที่ตรวจสอบได้ ในชุมชนฟรีของ FinLens AI
         </p>
-        {COMMUNITY_URL ? (
-          <a
-            href={COMMUNITY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 inline-flex min-h-[52px] items-center justify-center gap-2.5 self-stretch rounded-full bg-linegreen px-7 font-bold text-white no-underline shadow-[0_10px_24px_rgba(6,199,85,.3)] hover:bg-[#05B34C] sm:self-start"
-          >
-            <LineBubble />
-            เข้าร่วมชุมชนฟรีผ่าน LINE
-          </a>
-        ) : (
-          <span className="mt-1 inline-flex min-h-[52px] items-center justify-center gap-2.5 self-stretch rounded-full bg-linegreen/50 px-7 font-bold text-white sm:self-start">
-            <LineBubble />
-            เข้าร่วมชุมชนฟรีผ่าน LINE
-          </span>
-        )}
+        <span className="text-[14px] font-semibold text-ink-body">
+          {room.name} · {ROOM_STATUS_LABEL[room.status]}
+        </span>
+        {/* the rules and scope come before the LINE room (brief V2 §5), so the card leads to them first */}
+        <Link
+          href={roomHref(room.id)}
+          className="mt-1 inline-flex min-h-[52px] items-center justify-center gap-2.5 self-stretch rounded-full bg-linegreen px-7 font-bold text-white no-underline shadow-[0_10px_24px_rgba(6,199,85,.3)] hover:bg-[#05B34C] sm:self-start"
+        >
+          <LineBubble />
+          เข้าร่วม {room.name}
+        </Link>
         <p className="m-0 text-[13.5px] leading-relaxed text-ink-muted">
           ชุมชนนี้มีไว้เพื่อการศึกษาและแลกเปลี่ยนความคิดเห็น ไม่ให้คำแนะนำการลงทุนเฉพาะบุคคล ไม่รับบริหารเงินลงทุน และไม่รับประกันผลตอบแทน
         </p>

@@ -6,16 +6,16 @@
    .force-light keeps a block in light colors even in dark mode (e.g. the phone mockups on the landing page). */
 :root,
 html.dark .force-light {
-  --page: 255 255 255;
-  --page-fg: 22 44 33;
+  --page: 244 247 245;
+  --page-fg: 21 59 49;
   --surface: 255 255 255;
-  --brand-fg: 26 118 55;
-  --brand-soft: 228 243 233;
+  --brand-fg: 8 118 83;
+  --brand-soft: 231 245 237;
   --brand-tint: 246 250 247;
   --sky: 238 247 244;
   --sky-deep: 201 230 223;
   --sky-line: 170 214 203;
-  --ink: 22 44 33;
+  --ink: 21 59 49;
   --ink-body: 60 84 70;
   --ink-muted: 80 104 90;
   --ink-faint: 130 150 138;
@@ -23,6 +23,8 @@ html.dark .force-light {
   --line-subtle: 241 247 243;
   --sun-soft: 255 244 209;
   --sun-ink: 122 82 0;
+  --gold-soft: 248 241 228;
+  --gold-ink: 122 85 30;
   --income: 18 128 79;
   --expense: 180 35 24;
   --success-soft: 230 247 238;
@@ -52,6 +54,8 @@ html.dark {
   --line-subtle: 45 66 55;
   --sun-soft: 66 32 6;
   --sun-ink: 251 191 36;
+  --gold-soft: 52 40 20;
+  --gold-ink: 230 190 120;
   --income: 74 222 128;
   --expense: 248 113 113;
   --success-soft: 21 54 45;
@@ -65,6 +69,12 @@ html.dark {
 .force-light {
   color-scheme: light;
   color: rgb(var(--page-fg));
+}
+
+/* Brief V2 type: Inter for Latin and numbers, Noto Sans Thai for Thai (Inter has no Thai glyphs). */
+html {
+  --font-sans: var(--font-latin), var(--font-thai);
+  --font-heading: var(--font-latin), var(--font-thai);
 }
 
 h1, h2, h3, h4 {

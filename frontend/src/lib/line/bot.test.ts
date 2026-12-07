@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { EXAMPLE_QUESTIONS, moneyAnswer, refusal, type AskResponse } from "../ask";
@@ -134,5 +137,19 @@ describe("flex cards", () => {
   it("uses no emoji (cards look the same on every phone)", () => {
     const s = json([...welcome(funds), ...funds.map(fundCard)]);
     expect(s).not.toMatch(/[\u{1F300}-\u{1FAFF}]/u);
+  });
+});
+
+describe("rich menu: the Community button (brief V3 §6)", () => {
+  const script = fs.readFileSync(path.join(process.cwd(), "scripts", "line-richmenu.ts"), "utf8");
+
+  it("keeps every earlier button and adds one that opens the Community Hub on the site", () => {
+    for (const p of ['path: "/compare"', 'path: "/calculator"', 'path: "/explain"', 'path: "/glossary"', 'path: "/red-flags"', "MENU.ask", "MENU.fees", "MENU.risks"]) expect(script, p).toContain(p);
+    expect(script).toMatch(/label: "Community".*path: "\/community"/);
+    expect(script).toContain("ROW_W * 5");
+  });
+
+  it("changes nothing on LINE unless run with --apply by a person", () => {
+    expect(script).toMatch(/if \(!process\.argv\.includes\("--apply"\)\)[\s\S]*return;/);
   });
 });

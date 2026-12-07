@@ -1,6 +1,8 @@
 import type { Config } from "tailwindcss";
 
-// FinLens AI palette (mascot sheet swatches): #1A7637 · #54D110 · #D1F08F · #C9E6DF · #F7F5F7
+// FinLens 2.0 design system: Forest Green #103B2E (header / hero) · Primary Green #087653 (main buttons)
+// · Soft Mint #E7F5ED (key figures) · Cloud #F4F7F5 (page) · Muted Gold #B38135 (Professional) · Dark Ink #153B31 (text).
+// Mascot accents kept: #54D110.
 // Colors that change in dark mode read a CSS variable set in globals.css (:root = light, html.dark = dark),
 // so every utility — including opacity variants like bg-brand-soft/60 — switches together.
 const themed = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
@@ -13,10 +15,14 @@ const config: Config = {
       colors: {
         // Card / panel background. Use bg-white only for things that must stay white (logo tiles).
         surface: themed("surface"),
-        navy: "#0F3D2A",
+        navy: "#103B2E",
+        // page background (Cloud in light mode)
+        cloud: themed("page"),
+        // Professional services
+        gold: { DEFAULT: "#B38135", dark: "#8F6629", soft: themed("gold-soft"), ink: themed("gold-ink") },
         brand: {
-          DEFAULT: "#1A7637",
-          dark: "#135C2A",
+          DEFAULT: "#087653",
+          dark: "#065E42",
           light: "#54D110",
           soft: themed("brand-soft"),
           tint: themed("brand-tint"),

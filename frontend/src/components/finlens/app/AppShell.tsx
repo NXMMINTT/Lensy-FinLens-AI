@@ -1,5 +1,8 @@
 import { cookies } from "next/headers";
 
+import Link from "next/link";
+
+import { DISCLAIMER, RISK_NOTE } from "@/lib/disclaimer";
 import { SESSION_COOKIE, verifySession } from "@/lib/session";
 
 import { LandingHeader } from "../LandingHeader";
@@ -14,8 +17,21 @@ export async function AppShell({ children }: { children: React.ReactNode; sample
   return (
     <div className="overflow-x-clip text-ink">
       <LandingHeader signedIn={signedIn} inApp />
-      <main className="min-h-[70svh] bg-surface pb-24 md:pb-0">
-        <div className="mx-auto flex max-w-[1100px] flex-col gap-6 px-4 py-8 md:px-6 md:py-10">{children}</div>
+      <main className="min-h-[70svh] bg-cloud pb-24 md:pb-0">
+        <div className="mx-auto flex max-w-[1100px] flex-col gap-6 px-4 py-8 md:px-6 md:py-10">
+          {children}
+          {/* every app page, phones included: not advice, the investment risk, the PDPA page and the Trust Center */}
+          <p className="m-0 border-t border-line pt-4 text-[12.5px] leading-relaxed text-ink-muted">
+            {DISCLAIMER} · {RISK_NOTE} ·{" "}
+            <Link href="/privacy#risk" className="font-semibold text-ink-body underline-offset-2 hover:underline">
+              ข้อกำหนด ความเสี่ยง และความเป็นส่วนตัว (PDPA)
+            </Link>{" "}
+            ·{" "}
+            <Link href="/trust" className="font-semibold text-ink-body underline-offset-2 hover:underline">
+              Trust Center
+            </Link>
+          </p>
+        </div>
       </main>
       {/* phones: no footer inside the app (the tab bar is the way around; ☰ links the privacy page) */}
       <div className="hidden md:block">

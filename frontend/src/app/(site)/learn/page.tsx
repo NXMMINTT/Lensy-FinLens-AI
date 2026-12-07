@@ -8,6 +8,7 @@ import { Lensy } from "@/components/finlens/Lensy";
 import { GENERAL_NOTE } from "@/lib/ask";
 import { chapterTitle, LEARN } from "@/lib/learn";
 
+import { StatusBadge } from "@/components/finlens/app/StatusBadge";
 export const metadata: Metadata = {
   title: "คำถามที่ควรรู้ก่อนลงทุน | FinLens AI",
   description:
@@ -25,6 +26,7 @@ export default function LearnPage() {
           <header className="flex items-center justify-between gap-6">
             <div className="flex flex-col gap-3">
               <span className="text-[14px] font-bold tracking-wide text-brand">ความรู้ก่อนลงทุน</span>
+              <StatusBadge className="self-start" />
               <h1 className="m-0 text-[32px] font-bold leading-tight md:text-[42px]">คำถามที่ควรรู้ก่อนลงทุน</h1>
               <p className="m-0 text-[17px] leading-relaxed text-ink-body">
                 อ่านเรียงตามบท หรือเลือกเฉพาะบทที่สงสัย แต่ละบทตอบคำถามที่คนมักถามก่อนตัดสินใจลงทุน ด้วยภาษาง่าย ๆ

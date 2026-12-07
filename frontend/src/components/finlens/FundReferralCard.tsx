@@ -42,7 +42,7 @@ export function FundReferralCard({ code, nameTh, factsheetUrl }: { code: string;
   }
 
   return (
-    <section aria-labelledby="referral-title" className="flex flex-col gap-4 rounded-[24px] border border-line bg-surface px-6 py-6 md:px-8">
+    <section aria-labelledby="referral-title" className="flex flex-col gap-4 rounded-2xl border border-line bg-surface px-6 py-6 md:px-8">
       <div className="flex flex-col gap-1">
         <span className="text-[13px] font-bold uppercase tracking-wider text-brand">สมัครเพื่อลงทุน</span>
         <h2 id="referral-title" className="m-0 text-[20px] font-bold leading-snug text-ink">

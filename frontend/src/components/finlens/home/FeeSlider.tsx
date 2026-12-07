@@ -26,7 +26,7 @@ export function FeeSlider() {
 
   return (
     <section id="try" aria-labelledby="slider-title" className="scroll-mt-20 px-5 py-16 md:px-6">
-      <div className="mx-auto grid max-w-[1100px] items-center gap-10 rounded-[28px] border border-line bg-surface p-6 shadow-[0_10px_30px_rgba(20,46,34,.06)] md:p-10 lg:grid-cols-[1fr_1.15fr]">
+      <div className="mx-auto grid max-w-[1100px] items-center gap-10 rounded-2xl border border-line bg-surface p-6 shadow-[0_10px_30px_rgba(20,46,34,.06)] md:p-10 lg:grid-cols-[1fr_1.15fr]">
         <div className="flex flex-col gap-4">
           <span className="self-start rounded-md bg-brand-soft px-2.5 py-1 text-[14px] font-bold text-brand">ลองเลื่อนดู</span>
           <h2 id="slider-title" className="m-0 text-[30px] font-bold leading-snug md:text-[36px]">
@@ -54,7 +54,7 @@ export function FeeSlider() {
               step={10_000}
               value={amount}
               onChange={(e) => setAmount(Number(e.target.value))}
-              className="h-2 w-full cursor-pointer accent-[#1A7637]"
+              className="h-2 w-full cursor-pointer accent-[#087653]"
             />
           </label>
           <label className="flex flex-col gap-1.5">
@@ -69,7 +69,7 @@ export function FeeSlider() {
               step={1}
               value={years}
               onChange={(e) => setYears(Number(e.target.value))}
-              className="h-2 w-full cursor-pointer accent-[#1A7637]"
+              className="h-2 w-full cursor-pointer accent-[#087653]"
             />
           </label>
 

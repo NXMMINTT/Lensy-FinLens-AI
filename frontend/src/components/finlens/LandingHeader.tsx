@@ -25,8 +25,10 @@ import { useEffect, useState } from "react";
 
 import { LINE_ADD_FRIEND_URL } from "@/components/brand/LineAddFriendButton";
 import { LineIcon } from "@/components/ui/LineIcon";
+import { MORE_LINKS } from "@/lib/siteLinks";
 import { useTheme } from "@/lib/theme";
 
+import { AudienceSwitch } from "./app/AudienceSwitch";
 import { LensyFace } from "./Lensy";
 import { FinLensLogo } from "./Logo";
 
@@ -166,6 +168,8 @@ function MobileMenu({
           </span>
         </div>
 
+        <AudienceSwitch className="inline-flex self-start" />
+
         {main && (
           <Link
             href={main.href}
@@ -200,6 +204,25 @@ function MobileMenu({
             );
           })}
         </ul>
+
+        <ul className="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="หน้าอื่น ๆ">
+          {MORE_LINKS.map((n) => (
+            <li key={n.href}>
+              <Link
+                href={n.href}
+                onClick={onClose}
+                aria-current={current(n.href)}
+                className="inline-flex min-h-[44px] items-center rounded-full border border-line px-3.5 text-[14px] font-semibold text-ink-body no-underline hover:border-brand hover:text-brand aria-[current=page]:border-brand aria-[current=page]:text-brand"
+              >
+                {n.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <Link href="/menu" onClick={onClose} className="self-start text-[14.5px] font-bold text-brand underline-offset-4 hover:underline">
+          ดูเมนูทั้งหมด พร้อมสถานะของแต่ละหน้า →
+        </Link>
 
         {/* theme and sign in / out sit at the bottom of the screen */}
         <div className="mt-auto flex flex-col gap-3 pt-2">
@@ -281,13 +304,14 @@ export function LandingHeader({
               key={n.href}
               href={n.href}
               aria-current={current(n.href)}
-              className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full px-3.5 font-medium text-ink-body no-underline hover:bg-brand-soft hover:text-brand aria-[current=page]:bg-brand-soft aria-[current=page]:font-bold aria-[current=page]:text-brand"
+              className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3.5 font-medium text-ink-body no-underline hover:bg-brand-soft hover:text-brand aria-[current=page]:bg-brand-soft aria-[current=page]:font-bold aria-[current=page]:text-brand"
             >
               {n.label}
             </Link>
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-1.5">
+          {(signedIn || inApp) && <AudienceSwitch className="hidden xl:inline-flex" />}
           <ThemeToggle display="hidden md:inline-flex" />
           {signedIn && (
             <button

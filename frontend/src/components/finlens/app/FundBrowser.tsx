@@ -11,6 +11,8 @@ import { refAnchor, type RefCardData } from "@/lib/referenceShared";
 import { Icon } from "../Icon";
 import { RefCard } from "../reference/RefCard";
 import { SampleBadge } from "../SampleBadge";
+import { thaiDate } from "@/lib/dataStatus";
+
 import { DataStatusBadge } from "./DataStatusBadge";
 import { IconRail, type RailItem } from "./IconRail";
 
@@ -20,7 +22,7 @@ export type BrowserCategory = { num: number; title: string };
 function FundCard({ f }: { f: FundSummary }) {
   const hiddenCost = f.masterCostElsewhere || f.hiddenInProspectus;
   return (
-    <li className="group relative flex flex-col overflow-hidden rounded-[22px] border border-line bg-surface transition hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_14px_30px_-18px_rgba(20,46,34,.45)]">
+    <li className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_14px_30px_-18px_rgba(20,46,34,.45)]">
       <div className="flex flex-col gap-2 px-5 pb-4 pt-5">
         <span className="flex items-center justify-between gap-2">
           <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-[12px] font-bold tracking-wide text-brand">
@@ -45,6 +47,7 @@ function FundCard({ f }: { f: FundSummary }) {
         <span className="truncate text-[13px] text-ink-muted">
           {f.amc ?? " "}
         </span>
+        {f.asOfDate && !f.isSample && <span className="text-[12px] text-ink-faint">ข้อมูล ณ {thaiDate(f.asOfDate)}</span>}
         {!f.isSample && f.status.kind !== "verified" && (
           <DataStatusBadge status={f.status} chipOnly />
         )}

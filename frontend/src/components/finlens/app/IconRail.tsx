@@ -1,12 +1,13 @@
 import Link from "next/link";
 
-import { ArrowLeftRight, Bitcoin, ChartColumn, ChartPie, Gem, Globe, PiggyBank, Scale, ScrollText, TrendingUp, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, Bitcoin, SlidersHorizontal, ChartColumn, ChartPie, Gem, Globe, PiggyBank, Scale, ScrollText, TrendingUp, Wallet, type LucideIcon } from "lucide-react";
 
 import { GROUP_SHORT } from "@/lib/referenceShared";
 
 /** One Lucide icon per menu item: "funds" and each reference group number. */
 const ICONS: Record<string, LucideIcon> = {
   funds: PiggyBank,
+  xray: SlidersHorizontal,
   "1": Wallet,
   "2": ScrollText,
   "3": TrendingUp,
@@ -37,7 +38,7 @@ export function IconRail({ items, active, onSelect, label }: { items: RailItem[]
           {items.map((it) => {
             const on = it.key === active;
             const Icon = ICONS[it.key] ?? PiggyBank;
-            const cls = `group flex h-full w-full items-center gap-3.5 rounded-[20px] border p-4 text-left no-underline transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+            const cls = `group flex h-full w-full items-center gap-3.5 rounded-2xl border p-4 text-left no-underline transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
               on ? "border-brand bg-brand-soft" : "border-line bg-surface hover:border-brand/50 hover:bg-brand-tint"
             }`;
             const body = (

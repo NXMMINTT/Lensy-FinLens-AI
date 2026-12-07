@@ -14,6 +14,7 @@ import { pctToRate, sourcedEntries, type DocSource, type Fund, type Sourced } fr
 import { SOURCE_LABEL } from "./sources";
 import { DEFAULT_ANNUAL_RETURN, MAX_YEARS, MIN_YEARS, trueCost } from "./trueCost";
 import { MAX_COMPARE_FUNDS } from "./limits";
+import { NAV_STALE_DAYS, NAV_STALE_LABEL, navAgeDays } from "./nav";
 
 /** page is null when the figure's source gives none (e.g. SEC data): the source is named instead. */
 export type AskRef = { code: string; nameTh: string; page: number | null; source: DocSource; quote: string };
@@ -238,6 +239,10 @@ const KEY_LABEL: Record<string, string> = {
   masterFundName: "ชื่อกองทุนหลัก",
   riskLevel: "ระดับความเสี่ยง (1–8)",
   asOfDate: "ข้อมูล ณ วันที่",
+  nav: "NAV ต่อหน่วย (บาท) จากตารางของทีม ไม่ใช่ราคาเรียลไทม์ ต้องบอกวันที่ของ NAV ทุกครั้ง",
+  navDate: "วันที่ของ NAV",
+  policy: "นโยบายการลงทุน",
+  benchmarkName: "ตัวชี้วัด (Benchmark)",
   "fees.frontEnd": "ค่าธรรมเนียมการขาย / ค่าซื้อ (% ต่อครั้ง)",
   "fees.backEnd": "ค่าธรรมเนียมการรับซื้อคืน / ค่าขายคืน (% ต่อครั้ง)",
   "fees.switching": "ค่าธรรมเนียมการสับเปลี่ยน (% ต่อครั้ง)",
@@ -454,6 +459,29 @@ export function stockFacts(s: { symbol: string; companyName: string; industry: s
   for (const [key, label] of STOCK_LABEL) lines.push(`- ${label} = ${s.figures[key]?.raw ?? "ไม่พบในเอกสาร"}`);
   if (s.lastXD) lines.push(`- วัน XD ล่าสุด = ${s.lastXD}`);
   return { text: lines.join("\n"), note: `ตัวเลขหุ้น ${s.symbol} จาก Settrade ข้อมูล ณ ${date} ใช้อธิบายความหมาย ไม่ใช่คำแนะนำ` };
+}
+
+/**
+ * The line every stock answer ends with (web and LINE, brief V2 rule): the date and source of the
+ * figures, that they are not today's price, and the NAV rule's stale label when they are more than
+ * NAV_STALE_DAYS old. e.g. "ข้อมูลหุ้น PTT ณ 5 พ.ย. 2569 จาก Settrade ไม่ใช่ราคาปัจจุบัน".
+ */
+export function stockSourceLine(stocks: { symbol: string; asOfDate: string }[], today: string): string {
+  const byDate = new Map<string, string[]>();
+  for (const s of stocks) byDate.set(s.asOfDate, [...(byDate.get(s.asOfDate) ?? []), s.symbol]);
+  const parts = [...byDate].map(([date, symbols]) => `ข้อมูลหุ้น ${symbols.join(", ")} ณ ${thaiDateText(date)} จาก Settrade ไม่ใช่ราคาปัจจุบัน`);
+  const stale = stocks.some((s) => navAgeDays(s.asOfDate, today) > NAV_STALE_DAYS);
+  return `${parts.join(" · ")}${stale ? ` · ${NAV_STALE_LABEL}` : ""}`;
+}
+
+/** Answers that carry no stock figure (refused or replaced), so they need no source line. */
+const NO_FIGURE_ANSWERS = [STOCK_NO_JUDGEMENT, NOT_IN_FACTS];
+
+/** Adds the stock source line to an answer the stock figures went into, unless it carries no figure. */
+export function withStockSource(res: AskResponse, stocks: { symbol: string; asOfDate: string }[], today: string): AskResponse {
+  if (stocks.length === 0 || res.kind !== "ai" || NO_FIGURE_ANSWERS.includes(res.answer) || res.answer.startsWith(NOT_FOUND)) return res;
+  const line = stockSourceLine(stocks, today);
+  return res.answer.includes(line) ? res : { ...res, answer: `${res.answer}\n\n${line}` };
 }
 
 /** "2026-11-05" -> "5 พ.ย. 2569" */

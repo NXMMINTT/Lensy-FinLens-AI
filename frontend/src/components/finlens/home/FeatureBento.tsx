@@ -17,7 +17,7 @@ import { Lensy, LensyFace, type LensyPose } from "../Lensy";
 
 function Card({ title, text, href, children }: { title: string; text: string; href: string; children: React.ReactNode }) {
   return (
-    <article className="relative flex flex-col overflow-hidden rounded-[24px] border border-line bg-brand-tint">
+    <article className="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-brand-tint">
       <div className="flex flex-col gap-1.5 px-6 pt-6">
         <h3 className="m-0 text-[21px] font-bold leading-snug">
           <Link href={href} className="text-ink no-underline after:absolute after:inset-0 hover:text-brand">
@@ -61,7 +61,7 @@ function CompareScene() {
       {[A, B].map((f, i) => (
         <Sheet key={f.code} label={f.code} className={`h-[150px] w-[34%] ${i === 0 ? "left-[30%]" : "left-[63%]"}`}>
           <span className="text-[12px] leading-tight">ค่าใช้จ่ายระหว่างถือ</span>
-          <b className="text-[18px] leading-none text-[#1A7637]">{f.masterFundExpense ? "2 ชั้น" : "1 ชั้น"}</b>
+          <b className="text-[18px] leading-none text-[#087653]">{f.masterFundExpense ? "2 ชั้น" : "1 ชั้น"}</b>
           <span className="text-[10px] leading-snug text-[#7A8C81]">
             {sourceRef(f.ter.page, f.ter.source)}
             {f.masterFundExpense && ` + ${sourceRef(f.masterFundExpense.page, f.masterFundExpense.source)}`}
@@ -92,11 +92,11 @@ function MoneyScene() {
           <b>{HOME_CALC.years} ปี</b>
         </span>
         <span className="h-2 rounded-full bg-[#EEF2EF]">
-          <span className="block h-full w-[62%] rounded-full bg-[#1A7637]" />
+          <span className="block h-full w-[62%] rounded-full bg-[#087653]" />
         </span>
         <span className="text-[10px] text-[#7A8C81]">สมมติผลตอบแทน {pct(HOME_CALC.annualReturn, 0)} ต่อปี ไม่ใช่การคาดการณ์</span>
       </Sheet>
-      <Note className="right-4 top-2 bg-[#1A7637] text-white">เสียค่าธรรมเนียม {baht(r.feeCost)}</Note>
+      <Note className="right-4 top-2 bg-[#087653] text-white">เสียค่าธรรมเนียม {baht(r.feeCost)}</Note>
       <Peek pose="coins" className="left-1" />
     </>
   );

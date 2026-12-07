@@ -11,7 +11,7 @@ import { LensyFace } from "../Lensy";
 export function LearnCard({ wide = false }: { wide?: boolean }) {
   return (
     <div
-      className={`flex gap-4 rounded-[20px] bg-gradient-to-br from-brand-soft to-surface p-5 ${
+      className={`flex gap-4 rounded-2xl bg-gradient-to-br from-brand-soft to-surface p-5 ${
         wide ? "flex-col md:flex-row md:items-center md:gap-6" : "flex-col gap-3"
       }`}
     >

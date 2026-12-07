@@ -1,5 +1,6 @@
 import { Briefcase, Info } from "lucide-react";
 import Image from "next/image";
+import { SITEMAP } from "@/lib/sitemap";
 import Link from "next/link";
 import { LineAddFriendButton } from "@/components/brand/LineAddFriendButton";
 import { GLOSSARY } from "@/lib/glossary";
@@ -131,7 +132,7 @@ export function HowItWorks() {
         </h2>
         <ol className="m-0 grid list-none gap-5 p-0 md:grid-cols-3">
           {steps.map((s) => (
-            <li key={s.no} className="relative flex flex-col gap-3 rounded-[24px] border border-line bg-surface p-6">
+            <li key={s.no} className="relative flex flex-col gap-3 rounded-2xl border border-line bg-surface p-6">
               <span className="font-heading text-[44px] font-bold leading-none text-brand/25">0{s.no}</span>
               <h3 className="m-0 text-[22px] font-bold">{s.title}</h3>
               <p className="m-0 text-ink-body">{s.text}</p>
@@ -220,7 +221,7 @@ const TRINITY_URL = "https://www.trinitythai.com";
 function ProfessionalCard() {
   return (
     <article aria-labelledby="pro-title" className="w-full max-w-[820px] drop-shadow-[0_18px_30px_rgba(20,46,34,.12)]">
-      <div className="relative grid overflow-hidden rounded-[24px] border border-sun/30 bg-surface md:grid-cols-[1.05fr_0.95fr]">
+      <div className="relative grid overflow-hidden rounded-2xl border border-sun/30 bg-surface md:grid-cols-[1.05fr_0.95fr]">
         {/* left: what it is, and the way to the partner */}
         <div className="relative flex flex-col gap-4 bg-gradient-to-br from-sun-soft via-sun-soft/50 to-surface px-7 pb-7 pt-8 md:px-9">
           <div className="flex items-center justify-between gap-3">
@@ -307,6 +308,9 @@ export function PricingTable() {
         </div>
 
         <ProfessionalCard />
+        <Link href="/pricing" className="-mt-4 text-[15px] font-bold text-brand underline-offset-4 hover:underline">
+          ดูแพ็กเกจทั้งหมดและเปรียบเทียบสิทธิ →
+        </Link>
       </div>
     </section>
   );
@@ -333,7 +337,7 @@ export function MeaningSection() {
           {group.terms.map((t, i) => {
             const [label, growth] = t.tip?.startsWith("การเติบโตโดยรวม:") ? ["การเติบโตโดยรวม", t.tip.slice("การเติบโตโดยรวม:".length).trim()] : ["ควรรู้", t.tip];
             return (
-              <article key={t.id} className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-5 shadow-[0_6px_20px_rgba(20,46,34,.05)]">
+              <article key={t.id} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5 shadow-[0_6px_20px_rgba(20,46,34,.05)]">
                 <div className="flex items-start gap-3">
                   <span aria-hidden="true" className="font-heading text-[28px] font-bold leading-none text-brand/30">
                     {String(i + 1).padStart(2, "0")}
@@ -413,7 +417,7 @@ export function FaqAccordion() {
 export function StartCta() {
   return (
     <section aria-label="เริ่มใช้งาน" className="px-5 pb-16 pt-10 md:px-6 md:pt-24">
-      <div className="relative mx-auto max-w-[1100px] overflow-hidden rounded-[32px] md:overflow-visible border border-brand/15 bg-gradient-to-br from-brand-soft via-brand-tint to-surface px-7 py-10 md:px-14 md:py-12">
+      <div className="relative mx-auto max-w-[1100px] overflow-hidden rounded-2xl md:overflow-visible border border-brand/15 bg-gradient-to-br from-brand-soft via-brand-tint to-surface px-7 py-10 md:px-14 md:py-12">
         <div className="relative flex max-w-[560px] flex-col gap-3">
           <h2 className="m-0 text-[28px] font-bold leading-snug md:text-[38px]">
             ลังเลระหว่าง 2 กอง?
@@ -449,13 +453,42 @@ export function LandingFooter() {
             <span className="whitespace-nowrap">ที่ทำให้เห็นค่าใช้จ่ายที่มองไม่เห็น</span>
           </p>
         </div>
-        <Link
-          href="/privacy"
-          className="inline-flex min-h-[40px] items-center self-start rounded-full border border-line px-4 text-[14px] font-semibold text-ink-body no-underline transition hover:border-brand hover:text-brand md:self-auto"
-        >
-          ความเป็นส่วนตัว
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/trust"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-line px-4 text-[14px] font-semibold text-ink-body no-underline transition hover:border-brand hover:text-brand"
+          >
+            Trust Center
+          </Link>
+          <Link
+            href="/privacy"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-line px-4 text-[14px] font-semibold text-ink-body no-underline transition hover:border-brand hover:text-brand"
+          >
+            ความเป็นส่วนตัว
+          </Link>
+        </div>
       </div>
+      {/* every page by the brief's sitemap groups */}
+      <nav aria-label="ทุกหน้า" className="mx-auto grid max-w-[1200px] grid-cols-2 gap-x-6 gap-y-5 px-5 pb-6 text-[14px] md:grid-cols-5 md:px-6">
+        {SITEMAP.map((g) => (
+          <div key={g.id} className="flex flex-col gap-1.5">
+            <b className="text-[13px] text-ink">{g.title}</b>
+            {g.pages
+              .filter((p) => p.menu !== false)
+              .map((p) => (
+                <Link key={p.href} href={p.href} className="text-ink-body no-underline hover:text-brand">
+                  {p.label}
+                </Link>
+              ))}
+          </div>
+        ))}
+      </nav>
+      <p className="mx-auto max-w-[1200px] px-5 pb-5 text-[13px] text-ink-muted md:px-6">
+        บางหน้ายังเป็นต้นแบบ ดูสถานะของทุกหน้าได้ที่{" "}
+        <Link href="/menu" className="font-semibold text-brand">
+          เมนูทั้งหมด
+        </Link>
+      </p>
       <div className="border-t border-line-subtle">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4 text-[13px] text-ink-faint md:px-6">
           <span>© 2026 FinLens AI</span>
