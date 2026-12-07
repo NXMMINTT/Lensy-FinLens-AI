@@ -6,6 +6,7 @@ import { LineAddFriendButton } from "@/components/brand/LineAddFriendButton";
 import { GLOSSARY } from "@/lib/glossary";
 import { LearnCard } from "./learn/LearnCard";
 import { homeFunds } from "@/lib/homeFunds";
+import { PARTNER_PENDING } from "@/lib/partners";
 import { SOURCE_LABEL, sourceRef } from "@/lib/sources";
 
 import { AnswerCard } from "./chat";
@@ -216,7 +217,12 @@ const PRO_POINTS = [
   "เชื่อมต่อผู้เชี่ยวชาญเพื่อประเมินความเหมาะสม",
   "มีผู้ให้บริการที่ตรวจสอบข้อมูลได้",
 ];
-const TRINITY_URL = "https://www.trinitythai.com";
+/**
+ * Trinity's own site. Not linked from the home page while the partnership is unconfirmed: the card
+ * leads to /partners, which shows the same status ("รอพาร์ตเนอร์ยืนยัน"). Link it again only once
+ * Trinity has confirmed the role and the legal terms are checked.
+ */
+export const TRINITY_URL = "https://www.trinitythai.com";
 
 function ProfessionalCard() {
   return (
@@ -241,19 +247,19 @@ function ProfessionalCard() {
           </p>
 
           <div className="mt-auto flex flex-col gap-4 pt-2">
-            <a
-              href={TRINITY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/partners"
               className="group inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full bg-[#E8C766] px-7 text-[17px] font-bold text-[#2B2410] no-underline shadow-[0_8px_20px_rgba(201,160,60,.35)] transition hover:-translate-y-0.5 hover:brightness-105 md:self-start"
             >
-              ค้นหาผู้เชี่ยวชาญจาก Trinity
-            </a>
+              ดูความร่วมมือกับ Trinity
+            </Link>
             <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface/80 px-4 py-3">
               <Image src="/brand/trinity-logo.png" alt="โลโก้ Trinity" width={44} height={44} className="h-11 w-11 shrink-0 rounded-lg object-contain" />
               <span className="flex min-w-0 flex-col leading-tight">
                 <span className="text-[15px] font-bold tracking-wide text-ink">TRINITY SECURITIES</span>
-                <span className="text-[13px] text-ink-muted">Anchor Partner · Professional Portfolio Management</span>
+                <span className="text-[13px] text-ink-muted">
+                  <span className="rounded-full bg-gold-soft px-2 py-0.5 font-bold text-gold-ink">{PARTNER_PENDING}</span> · Professional Portfolio Management
+                </span>
               </span>
             </div>
           </div>
