@@ -23,7 +23,7 @@ import { ACCESS_LEVELS, CATEGORIES, isTrinityRoom, ROOM_COLUMNS, ROOM_STATUSES, 
 
 export const ROOMS_FILE = path.join(process.cwd(), "data", "community", "rooms.csv");
 
-export type Room = PublicRoom & { inviteUrl: string | null };
+export type Room = Omit<PublicRoom, "ready"> & { inviteUrl: string | null };
 
 const oneOf = <T extends string>(list: readonly T[], v: string, what: string, id: string): T => {
   if (!(list as readonly string[]).includes(v)) throw new Error(`rooms.csv ${id}: ${what} "${v}" is not one of ${list.join(", ")}`);
@@ -62,14 +62,15 @@ export function getRooms(file = ROOMS_FILE): Room[] {
   return rooms;
 }
 
-/** The room without its link, safe to put in a page. */
-export function toPublic(r: Room): PublicRoom {
+/** The room without its link, safe to put in a page: only whether it can be joined at all. */
+export function toPublic(r: Room, env: Record<string, string | undefined> = process.env): PublicRoom {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { inviteUrl, ...pub } = r;
-  return pub;
+  const all = { premium: true, professional: true, partner: true };
+  return { ...pub, ready: joinTarget(r, all, true, env).ok };
 }
 
-export const publicRooms = (rooms: Room[] = getRooms()): PublicRoom[] => rooms.map(toPublic);
+export const publicRooms = (rooms: Room[] = getRooms(), env: Record<string, string | undefined> = process.env): PublicRoom[] => rooms.map((r) => toPublic(r, env));
 
 export const inviteEnvName = (id: string) => `COMMUNITY_INVITE_${id.toUpperCase().replace(/-/g, "_")}`;
 

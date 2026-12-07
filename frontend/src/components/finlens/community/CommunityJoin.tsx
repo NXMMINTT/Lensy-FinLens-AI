@@ -5,11 +5,10 @@ import { useState } from "react";
 import { COMMUNITY_RULES, COMMUNITY_SCOPE, COMPLIANCE_DRAFT } from "@/lib/legal";
 
 /**
- * The rules and scope come before the join link (brief V2 §5). The tick only opens the link on this
- * screen: nothing is saved, sent or remembered.
+ * The rules and scope, with the tick that has to come before any join button (brief V2 §5). The
+ * tick only works on this screen: nothing is saved, sent or remembered.
  */
-export function CommunityJoin({ url }: { url: string }) {
-  const [agreed, setAgreed] = useState(false);
+export function CommunityRules({ agreed, onAgree }: { agreed: boolean; onAgree: (v: boolean) => void }) {
   return (
     <section id="join" aria-labelledby="rules-title" className="flex scroll-mt-24 flex-col gap-3 rounded-2xl border border-line bg-surface p-5 md:p-6">
       <span className="flex flex-wrap items-center gap-2">
@@ -25,9 +24,20 @@ export function CommunityJoin({ url }: { url: string }) {
       </ol>
       <p className="m-0 rounded-xl bg-brand-tint px-3 py-2 text-[14px] text-ink-body">{COMMUNITY_SCOPE}</p>
       <label className="flex min-h-[44px] cursor-pointer items-center gap-3 text-[15px] font-semibold text-ink">
-        <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="h-5 w-5 accent-[#087653]" />
+        <input type="checkbox" checked={agreed} onChange={(e) => onAgree(e.target.checked)} className="h-5 w-5 accent-[#087653]" />
         อ่านกติกาแล้ว และจะทำตาม
       </label>
+      <p className="m-0 text-[12.5px] text-ink-muted">การติ๊กนี้ไม่ได้บันทึกหรือส่งข้อมูลใดของคุณ</p>
+    </section>
+  );
+}
+
+/** One room by its link: the rules, the tick, then the join button. */
+export function CommunityJoin({ url }: { url: string }) {
+  const [agreed, setAgreed] = useState(false);
+  return (
+    <div className="flex flex-col gap-3">
+      <CommunityRules agreed={agreed} onAgree={setAgreed} />
       {url && agreed ? (
         <a
           href={url}
@@ -42,7 +52,6 @@ export function CommunityJoin({ url }: { url: string }) {
           {url ? "ติ๊กยอมรับกติกาก่อนเข้าร่วม" : "ชุมชนยังไม่เปิด จะประกาศผ่าน LINE ของน้อง Lensy"}
         </span>
       )}
-      <p className="m-0 text-[12.5px] text-ink-muted">การติ๊กนี้ไม่ได้บันทึกหรือส่งข้อมูลใดของคุณ</p>
-    </section>
+    </div>
   );
 }

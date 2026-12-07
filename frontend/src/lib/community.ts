@@ -49,6 +49,8 @@ export type PublicRoom = {
   moderator: string | null;
   rulesVersion: string;
   partnerApproved: boolean;
+  /** the room is open and the server holds its link; the link itself stays on the server */
+  ready: boolean;
 };
 
 /** What the person holds, decided on the server from the session (lib/entitlement.ts). */

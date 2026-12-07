@@ -14,6 +14,7 @@ export function PageHeader({
   text,
   pose,
   badge,
+  art,
 }: {
   label: string;
   title: string;
@@ -22,6 +23,8 @@ export function PageHeader({
   text: string;
   pose: LensyPose;
   badge?: React.ReactNode;
+  /** a picture in Lensy's place, for a page whose brief asks for its own (shown from sm up, like Lensy) */
+  art?: React.ReactNode;
 }) {
   return (
     <header className="force-light flex items-center justify-between gap-6 rounded-2xl bg-gradient-to-br from-navy to-brand-dark px-5 py-5 text-white sm:rounded-2xl sm:px-6 sm:py-7 md:px-10 md:py-8">
@@ -36,7 +39,7 @@ export function PageHeader({
         </h1>
         <p className="m-0 max-w-[720px] text-[14.5px] leading-relaxed text-white/90 sm:text-[16px]">{text}</p>
       </div>
-      <Lensy pose={pose} size={130} className="hidden shrink-0 sm:block" />
+      {art ? <span className="hidden shrink-0 sm:block">{art}</span> : <Lensy pose={pose} size={130} className="hidden shrink-0 sm:block" />}
     </header>
   );
 }

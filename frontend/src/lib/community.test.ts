@@ -76,7 +76,16 @@ describe("rooms.csv (brief V3 §8)", () => {
   });
 
   it("the rooms sent to a page carry no link", () => {
-    for (const r of publicRooms()) expect(Object.keys(r)).not.toContain("inviteUrl");
+    for (const r of publicRooms()) {
+      expect(Object.keys(r)).not.toContain("inviteUrl");
+      expect(JSON.stringify(r)).not.toMatch(/line\.me/);
+      expect(r.ready, r.id).toBe(false);
+    }
+    // a free room with a link and open status is ready; the page still gets no link
+    const open = rowToRoom(row({ invite_url: "https://line.me/ti/g2/x" }));
+    const [pub] = publicRooms([open], {});
+    expect(pub.ready).toBe(true);
+    expect(JSON.stringify(pub)).not.toContain("line.me");
   });
 });
 
@@ -119,5 +128,23 @@ describe("rights and filters", () => {
     expect(filterRooms(rooms, "free").map((r) => r.id)).toEqual(["market-room", "indicator-lab", "fund-club"]);
     expect(filterRooms(rooms, "member").map((r) => r.id)).toEqual(["premium-room", "professional-room"]);
     expect(filterRooms(rooms, "partner").every(isTrinityRoom)).toBe(true);
+  });
+});
+
+describe("the Community Hub page (brief V3 §4)", () => {
+  const src = (...p: string[]) => fs.readFileSync(path.join(process.cwd(), "src", ...p), "utf8");
+  const page = src("app", "(site)", "community", "page.tsx");
+  const browser = src("components", "finlens", "community", "RoomBrowser.tsx");
+
+  it("has the brief's wording, the room list, and the private-AI box", () => {
+    for (const t of ["FINLENS COMMUNITY", "ลงทุนไม่จำเป็นต้อง", "เรียนรู้คนเดียว", "พบเพื่อนที่สนใจเรื่องเดียวกัน แชร์ประสบการณ์ และเรียนรู้การใช้เครื่องมือไปด้วยกัน", "ต้องการถาม AI แบบส่วนตัว?", "CommunityPeople"]) expect(page, t).toContain(t);
+    for (const t of ["ค้นหาชุมชนของคุณ", "ห้องทั้งหมดเป็นชื่อที่เสนอให้ทีมสร้าง ยังไม่มีลิงก์เข้าร่วมจริง", "รอเปิด", "แผนต่อยอด"]) expect(browser, t).toContain(t);
+  });
+
+  it("gets the rooms without links, and joins only through the server after the rules are ticked", () => {
+    expect(page).toContain("publicRooms()");
+    expect(page).not.toMatch(/NEXT_PUBLIC_LINE_COMMUNITY_URL|getRooms/);
+    expect(browser).toContain("joinHref(room.id)");
+    expect(browser).toMatch(/if \(!agreed\)/);
   });
 });
