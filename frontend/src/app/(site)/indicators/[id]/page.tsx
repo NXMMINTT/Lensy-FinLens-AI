@@ -6,6 +6,7 @@ import { AppShell } from "@/components/finlens/app/AppShell";
 import { LayoutChart } from "@/components/finlens/indicators/LayoutChart";
 import { DETAIL_ROWS, indicator, INDICATORS, PENDING, STATUS_LABEL } from "@/lib/indicators";
 
+import { StatusBadge } from "@/components/finlens/app/StatusBadge";
 type Props = { params: Promise<{ id: string }> };
 
 export function generateStaticParams() {
@@ -36,6 +37,7 @@ export default async function IndicatorPage({ params }: Props) {
 
       <header className="flex flex-col gap-2 rounded-2xl bg-navy p-6 text-white md:p-8">
         <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-[#E3C48F]">Partner Collection · {i.partner}</span>
+        <StatusBadge className="self-start" />
         <h1 className="m-0 text-[30px] font-bold leading-tight md:text-[40px]">{i.name}</h1>
         <span className="self-start rounded-full bg-white/15 px-3 py-1 text-[13.5px] font-bold">สถานะ: {STATUS_LABEL[i.status]}</span>
       </header>

@@ -8,6 +8,7 @@ import { MiniMarkdown } from "@/components/finlens/learn/MiniMarkdown";
 import { GENERAL_NOTE } from "@/lib/ask";
 import { chapterTitle, LEARN, learnGroup } from "@/lib/learn";
 
+import { StatusBadge } from "@/components/finlens/app/StatusBadge";
 type Props = { params: Promise<{ id: string }> };
 
 export function generateStaticParams() {
@@ -42,6 +43,7 @@ export default async function LearnChapterPage({ params }: Props) {
             <span className="text-[14px] font-bold tracking-wide text-brand">
               บทที่ {i + 1} จาก {LEARN.length}
             </span>
+            <StatusBadge className="self-start" />
             <h1 className="m-0 text-[32px] font-bold leading-tight md:text-[42px]">{chapterTitle(g)}</h1>
             {g.intro && <MiniMarkdown text={g.intro} className="gap-3 text-[17px] leading-relaxed" />}
           </header>

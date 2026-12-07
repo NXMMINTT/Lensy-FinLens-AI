@@ -12,6 +12,7 @@ import { entitlementsFor } from "@/lib/entitlement";
 import { annualCostIsEstimate, getVerifiedFunds, totalAnnualCostRate } from "@/lib/funds";
 import { SESSION_COOKIE, verifySession } from "@/lib/session";
 
+import { StatusBadge } from "@/components/finlens/app/StatusBadge";
 export const metadata: Metadata = {
   title: "Professional Desk | FinLens AI",
   description: "หน้าจอสำหรับ IC, Research Analyst และ Wealth Manager ต้นทุนกองทุน ความเสี่ยง และหลักฐานจากเอกสาร ข้อมูลเพื่อความเข้าใจ ไม่ใช่คำแนะนำการลงทุน",
@@ -48,6 +49,7 @@ export default async function ProPage() {
     <AppShell>
       <header className="flex flex-col gap-2 rounded-2xl bg-navy p-6 text-white md:p-9">
         <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-[#E3C48F]">Professional Workspace</span>
+        <StatusBadge className="self-start" />
         <h1 className="m-0 text-[30px] font-bold leading-tight md:text-[40px]">Professional Desk</h1>
         <p className="m-0 opacity-90">สำหรับ IC, Research Analyst และ Wealth Manager</p>
         <span className="mt-1 h-1 w-16 rounded-full bg-gold" aria-hidden="true" />

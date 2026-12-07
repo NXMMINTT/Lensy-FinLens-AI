@@ -217,6 +217,10 @@ function MobileMenu({
           ))}
         </ul>
 
+        <Link href="/menu" onClick={onClose} className="self-start text-[14.5px] font-bold text-brand underline-offset-4 hover:underline">
+          ดูเมนูทั้งหมด พร้อมสถานะของแต่ละหน้า →
+        </Link>
+
         {/* theme and sign in / out sit at the bottom of the screen */}
         <div className="mt-auto flex flex-col gap-3 pt-2">
           <ThemeSwitch />

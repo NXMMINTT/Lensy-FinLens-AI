@@ -27,6 +27,7 @@ import { navText } from "@/lib/nav";
 import { riskAlerts, RISK_TOPIC_LABEL } from "@/lib/riskRules";
 import { pctToRate, type ReturnPeriod, type Sourced } from "@/lib/schema";
 
+import { StatusBadge } from "@/components/finlens/app/StatusBadge";
 type Props = { params: Promise<{ code: string }> };
 
 export function generateStaticParams() {
@@ -104,6 +105,7 @@ export default async function FundPage({ params }: Props) {
             {f.isFeeder.value && <span className="rounded-md bg-sky px-1.5 py-0.5 text-[11px] font-semibold text-ink-body">Feeder Fund</span>}
             {f.meta.isSample && <SampleBadge />}
           </div>
+          <StatusBadge className="self-start" />
           <h1 className="m-0 text-[28px] font-bold leading-tight md:text-[36px]">{name}</h1>
           <p className="m-0 text-ink-body">{[f.amc.value, f.type.value].filter(Boolean).join(" · ")}</p>
           {f.masterFundName.value && (

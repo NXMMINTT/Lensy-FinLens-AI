@@ -5,6 +5,7 @@ import { LandingFooter } from "@/components/finlens/LandingSections";
 import { Lensy } from "@/components/finlens/Lensy";
 import { DISCLAIMER, RISK_NOTE } from "@/lib/disclaimer";
 
+import { StatusBadge } from "@/components/finlens/app/StatusBadge";
 export const metadata: Metadata = {
   title: "ความเป็นส่วนตัว | FinLens AI",
   description: "FinLens AI เก็บอะไร ไม่เก็บอะไร และส่งอะไรไปประมวลผลที่ Google Gemini ข้อมูลเพื่อความเข้าใจ ไม่ใช่คำแนะนำการลงทุน",
@@ -59,6 +60,7 @@ export default function PrivacyPage() {
           <header className="flex flex-wrap items-center justify-between gap-6">
             <div className="flex max-w-[600px] flex-col gap-3">
               <span className="self-start rounded-md bg-brand-soft px-2.5 py-1 text-[14px] font-bold text-brand">ความเป็นส่วนตัว</span>
+              <StatusBadge className="self-start" />
               <h1 className="m-0 text-[30px] font-bold leading-tight md:text-[38px]">
                 เก็บเท่าที่จำเป็น <span className="marker-green">และบอกตรง ๆ</span>
               </h1>

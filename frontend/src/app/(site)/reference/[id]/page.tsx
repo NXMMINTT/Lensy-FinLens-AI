@@ -10,6 +10,7 @@ import { RefStatusBadge } from "@/components/finlens/reference/RefCard";
 import { Linked, SourceList } from "@/components/finlens/reference/RefItem";
 import { FIGURES_HELD_BACK, REFERENCE, REFERENCE_ACCESSED, refCategory, refFromSlug, refHref, refSlug, shownFacts, shownNote } from "@/lib/reference";
 
+import { StatusBadge } from "@/components/finlens/app/StatusBadge";
 type Props = { params: Promise<{ id: string }> };
 
 export function generateStaticParams() {
@@ -49,6 +50,7 @@ export default async function ReferencePage({ params }: Props) {
               หมวด {cat.num} {cat.title}
             </span>
           </div>
+          <StatusBadge className="self-start" />
           <h1 className="m-0 text-[28px] font-bold leading-tight md:text-[36px]">{item.title}</h1>
           {item.what && (
             <p className="m-0 text-ink-body">

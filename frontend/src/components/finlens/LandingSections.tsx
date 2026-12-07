@@ -1,6 +1,6 @@
 import { Briefcase, Info } from "lucide-react";
 import Image from "next/image";
-import { MORE_LINKS } from "@/lib/siteLinks";
+import { SITEMAP } from "@/lib/sitemap";
 import Link from "next/link";
 import { LineAddFriendButton } from "@/components/brand/LineAddFriendButton";
 import { GLOSSARY } from "@/lib/glossary";
@@ -457,13 +457,27 @@ export function LandingFooter() {
           ความเป็นส่วนตัว
         </Link>
       </div>
-      <nav aria-label="หน้าอื่น ๆ" className="mx-auto flex max-w-[1200px] flex-wrap gap-x-5 gap-y-2 px-5 pb-5 text-[14px] md:px-6">
-        {MORE_LINKS.map((n) => (
-          <Link key={n.href} href={n.href} className="font-semibold text-ink-body no-underline hover:text-brand">
-            {n.label}
-          </Link>
+      {/* every page by the brief's sitemap groups */}
+      <nav aria-label="ทุกหน้า" className="mx-auto grid max-w-[1200px] grid-cols-2 gap-x-6 gap-y-5 px-5 pb-6 text-[14px] md:grid-cols-5 md:px-6">
+        {SITEMAP.map((g) => (
+          <div key={g.id} className="flex flex-col gap-1.5">
+            <b className="text-[13px] text-ink">{g.title}</b>
+            {g.pages
+              .filter((p) => p.menu !== false)
+              .map((p) => (
+                <Link key={p.href} href={p.href} className="text-ink-body no-underline hover:text-brand">
+                  {p.label}
+                </Link>
+              ))}
+          </div>
         ))}
       </nav>
+      <p className="mx-auto max-w-[1200px] px-5 pb-5 text-[13px] text-ink-muted md:px-6">
+        บางหน้ายังเป็นต้นแบบ ดูสถานะของทุกหน้าได้ที่{" "}
+        <Link href="/menu" className="font-semibold text-brand">
+          เมนูทั้งหมด
+        </Link>
+      </p>
       <div className="border-t border-line-subtle">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4 text-[13px] text-ink-faint md:px-6">
           <span>© 2026 FinLens AI</span>
