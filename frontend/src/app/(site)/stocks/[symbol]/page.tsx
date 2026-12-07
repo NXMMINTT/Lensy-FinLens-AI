@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { CommunityEntry } from "@/components/finlens/community/CommunityEntry";
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { StatusBadge } from "@/components/finlens/app/StatusBadge";
 import { FundTabs } from "@/components/finlens/fund/FundTabs";
@@ -150,6 +151,7 @@ export default async function StockPage({ params }: Props) {
           },
         ]}
       />
+      <CommunityEntry roomId="market-room" title="พูดคุยกับนักลงทุนใน Market Room" text="แลกเปลี่ยนวิธีอ่านข้อมูลหุ้นกับสมาชิก ไม่ใช่ห้องส่งสัญญาณซื้อขาย" />
     </AppShell>
   );
 }

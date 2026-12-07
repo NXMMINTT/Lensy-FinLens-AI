@@ -6,6 +6,8 @@ import { LogoutButton } from "@/components/finlens/account/LogoutButton";
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { PageHeader } from "@/components/finlens/app/PageHeader";
 import { EmptyState } from "@/components/finlens/app/States";
+import { ACCESS_LABEL, hasRights, isTrinityRoom, ROOM_STATUS_LABEL, roomHref } from "@/lib/community";
+import { publicRooms, roomRightsFor } from "@/lib/communityRooms";
 import { thaiDate } from "@/lib/dataStatus";
 import { entitlementsFor, memberPlansFor } from "@/lib/entitlement";
 import { BY_CONTRACT, RIGHTS_PENDING } from "@/lib/plans";
@@ -27,6 +29,9 @@ export default async function AccountPage() {
   const session = await verifySession((await cookies()).get(SESSION_COOKIE)?.value);
   const access = entitlementsFor(session);
   const member = memberPlansFor(session);
+  // the rooms this person's rights reach (brief V3 §3: Account → ห้องที่ผู้ใช้มีสิทธิเข้าร่วม); Trinity rooms are an idea only
+  const rights = roomRightsFor(session);
+  const myRooms = publicRooms().filter((r) => !isTrinityRoom(r) && hasRights(r.access, rights));
 
   if (!session) {
     return (
@@ -68,6 +73,26 @@ export default async function AccountPage() {
         <Link href="/pricing" className="self-start font-semibold text-brand">
           ดูแพ็กเกจและเปรียบเทียบสิทธิ →
         </Link>
+      </section>
+
+      <section aria-labelledby="rooms-title" className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5 md:p-6">
+        <h2 id="rooms-title" className="m-0 text-[20px] font-bold">
+          ห้อง Community ที่คุณมีสิทธิเข้าร่วม
+        </h2>
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+          {myRooms.map((r) => (
+            <li key={r.id}>
+              <Link href={roomHref(r.id)} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line px-4 py-3 text-ink no-underline hover:border-brand">
+                <span className="flex flex-col">
+                  <b>{r.name}</b>
+                  <span className="text-[13.5px] text-ink-muted">{ACCESS_LABEL[r.access]}</span>
+                </span>
+                <span className="text-[14px] font-bold text-ink-body">{ROOM_STATUS_LABEL[r.status]}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="m-0 text-[13.5px] text-ink-muted">ลิงก์เข้าห้องส่งจากเซิร์ฟเวอร์หลังตรวจสิทธิ ไม่ได้อยู่ในหน้านี้</p>
       </section>
 
       <section aria-labelledby="line-title" className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5 md:p-6">

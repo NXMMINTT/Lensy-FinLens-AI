@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { CommunityEntry } from "@/components/finlens/community/CommunityEntry";
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { DisclosureBox } from "@/components/finlens/app/DisclosureBox";
 import { PageHeader } from "@/components/finlens/app/PageHeader";
@@ -54,6 +55,7 @@ export default function PartnersPage() {
       ))}
 
       <p className="m-0 text-[13.5px] text-ink-muted">FinLens เปิดเผยความสัมพันธ์และผลประโยชน์กับพาร์ตเนอร์ทุกราย การแสดงผลิตภัณฑ์ของพาร์ตเนอร์ไม่ใช่คำแนะนำการลงทุน</p>
+      <CommunityEntry roomId="trinity-indicator-club" title="ห้องเฉพาะลูกค้า Trinity" text="เปิดได้เมื่อ Trinity อนุมัติเท่านั้น ตอนนี้แสดงเป็นแนวคิด ยังไม่มีห้องและไม่มีสัญญาณซื้อขาย" />
     </AppShell>
   );
 }

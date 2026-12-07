@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { CommunityEntry } from "@/components/finlens/community/CommunityEntry";
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { StatusBadge } from "@/components/finlens/app/StatusBadge";
 import { SubjectLinks } from "@/components/finlens/news/NewsFeed";
@@ -80,6 +81,7 @@ export default async function NewsDetailPage({ params }: Props) {
           </Link>
         </span>
       </article>
+      <CommunityEntry roomId="market-room" title="แลกเปลี่ยนความคิดเห็นเกี่ยวกับข่าว" text="คุยเรื่องข่าวกับสมาชิกใน Market Room ด้วยข้อมูลที่บอกที่มาและวันที่" />
     </AppShell>
   );
 }

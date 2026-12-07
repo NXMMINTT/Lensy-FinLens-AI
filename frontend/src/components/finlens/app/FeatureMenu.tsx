@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { BookOpen, ChartCandlestick, Newspaper, ShieldAlert, SpellCheck } from "lucide-react";
+import { BookOpen, ChartCandlestick, Newspaper, ShieldAlert, SpellCheck, Users } from "lucide-react";
 
 import { LearnCard } from "../learn/LearnCard";
 import { Lensy, type LensyPose } from "../Lensy";
@@ -21,6 +21,8 @@ const LEARN_LINKS = [
   { title: "ความเสี่ยง", text: "ความผันผวนและปัจจัยเสี่ยง", href: "/academy#risk", Icon: ShieldAlert },
   { title: "คำศัพท์", text: "NAV, TER และศัพท์อื่น ๆ", href: "/glossary", Icon: SpellCheck },
   { title: "บทความ", text: "เรียนรู้แล้วลองใช้เครื่องมือ", href: "/academy#articles", Icon: Newspaper },
+  // brief V3 §3: Community sits under learning
+  { title: "Community", text: "ห้องคุยกับนักลงทุนบน LINE", href: "/community", Icon: Users },
 ];
 
 /** Tools that were on this menu before: kept, as smaller links under the learning row. */
@@ -77,7 +79,7 @@ export function FeatureMenu() {
             FinLens Academy →
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
           {LEARN_LINKS.map(({ title, text, href, Icon }) => (
             <Link key={href} href={href} className={`${CARD} flex items-center gap-3 border-line bg-surface px-3 py-3`}>
               <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">

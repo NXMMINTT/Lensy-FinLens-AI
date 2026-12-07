@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { LineAddFriendButton, LINE_ADD_FRIEND_URL } from "@/components/brand/LineAddFriendButton";
+import { CommunityEntry } from "@/components/finlens/community/CommunityEntry";
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { PageHeader } from "@/components/finlens/app/PageHeader";
 import { EmptyState } from "@/components/finlens/app/States";
@@ -85,6 +86,7 @@ export default function LivePage() {
       </section>
 
       <p className="m-0 text-[13.5px] text-ink-muted">Live มีไว้เพื่อการศึกษา ไม่ให้คำแนะนำการลงทุนเฉพาะบุคคล ไม่ชักชวนซื้อขาย และไม่รับประกันผลตอบแทน</p>
+      <CommunityEntry roomId="market-room" title="พูดคุยก่อนและหลังรายการ" text="ถามต่อจาก Live และแลกเปลี่ยนกับสมาชิกใน Market Room" />
     </AppShell>
   );
 }

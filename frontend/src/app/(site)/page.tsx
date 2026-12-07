@@ -1,3 +1,4 @@
+import { CommunityEntry } from "@/components/finlens/community/CommunityEntry";
 import { FeatureBento } from "@/components/finlens/home/FeatureBento";
 import { FeeSlider } from "@/components/finlens/home/FeeSlider";
 import { LineDemo } from "@/components/finlens/home/LineDemo";
@@ -32,6 +33,12 @@ export default function HomePage() {
         <HowItWorks />
         <PricingTable />
         <FaqAccordion />
+        {/* brief V3 §3: an invitation to the investors' community, leading to the hub */}
+        <section aria-label="ชุมชนนักลงทุน" className="px-5 pt-6 md:px-6">
+          <div className="mx-auto max-w-[1100px]">
+            <CommunityEntry title="ลงทุนไม่จำเป็นต้องเรียนรู้คนเดียว" text="เข้าร่วมชุมชนนักลงทุน FinLens บน LINE OpenChat แยกห้องตามความสนใจ หุ้น กองทุน และ Indicator" />
+          </div>
+        </section>
         <MeaningSection />
         <StartCta />
       </main>

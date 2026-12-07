@@ -166,3 +166,51 @@ describe("before joining: the rules, the scam warnings and 'not advice' (brief V
     }
   });
 });
+
+describe("ways into Community from the other pages (brief V3 §3)", () => {
+  const src = (...p: string[]) => fs.readFileSync(path.join(process.cwd(), "src", ...p), "utf8");
+  const site = (...p: string[]) => src("app", "(site)", ...p, "page.tsx");
+
+  it("each page leads to its room's card on the hub, never straight to LINE", () => {
+    const entries: [string, string][] = [
+      [site("stocks", "[symbol]"), 'roomId="market-room"'],
+      [site("indicators", "[id]"), 'roomId="indicator-lab"'],
+      [site("news", "[id]"), 'roomId="market-room"'],
+      [site("live"), 'roomId="market-room"'],
+      [site("partners"), 'roomId="trinity-indicator-club"'],
+    ];
+    for (const [text, room] of entries) expect(text, room).toContain(`<CommunityEntry ${room}`);
+    expect(site()).toContain("<CommunityEntry ");
+    const entry = src("components", "finlens", "community", "CommunityEntry.tsx");
+    expect(entry).toContain("roomHref(room.id)");
+    expect(entry).not.toMatch(/joinHref|line\.me/);
+    for (const id of ["market-room", "indicator-lab", "trinity-indicator-club", "fund-club"]) expect(publicRooms().some((r) => r.id === id), id).toBe(true);
+  });
+
+  it("the fund page card leads to Fund Club, no longer through a link in the browser's code", () => {
+    const card = src("components", "finlens", "CommunityCard.tsx");
+    expect(card).toContain('ROOM_ID = "fund-club"');
+    expect(card).toContain("roomHref(room.id)");
+    expect(card).not.toMatch(/process\.env\.NEXT_PUBLIC_LINE_COMMUNITY_URL/);
+    expect(site("funds", "[code]")).toContain("<CommunityCard />");
+  });
+
+  it("the menu lists Community under learning", () => {
+    const menu = src("components", "finlens", "app", "FeatureMenu.tsx");
+    const learn = menu.slice(menu.indexOf("const LEARN_LINKS"), menu.indexOf("const MORE"));
+    expect(learn).toContain('href: "/community"');
+  });
+
+  it("the account page lists the rooms the person's rights reach, worked out on the server", async () => {
+    const account = site("account");
+    expect(account).toContain("roomRightsFor(session)");
+    expect(account).toMatch(/!isTrinityRoom\(r\) && hasRights\(r\.access, rights\)/);
+    const { roomRightsFor } = await import("./communityRooms");
+    const env = { FINLENS_PREMIUM_MEMBERS: "p", FINLENS_PRO_MEMBERS: "x", FINLENS_INDICATOR_MEMBERS: "i" };
+    expect(roomRightsFor(null, env)).toEqual(NO_RIGHTS);
+    expect(roomRightsFor({ sub: "p", demo: false, exp: 0 }, env)).toEqual({ premium: true, professional: false, partner: false });
+    expect(roomRightsFor({ sub: "x", demo: false, exp: 0 }, env)).toEqual({ premium: false, professional: true, partner: false });
+    expect(roomRightsFor({ sub: "i", demo: false, exp: 0 }, env)).toEqual({ premium: false, professional: false, partner: true });
+    expect(roomRightsFor({ sub: "p", demo: true, exp: 0 }, env)).toEqual(NO_RIGHTS);
+  });
+});

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { CommunityEntry } from "@/components/finlens/community/CommunityEntry";
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { DisclosureBox } from "@/components/finlens/app/DisclosureBox";
 import { LayoutChart } from "@/components/finlens/indicators/LayoutChart";
@@ -84,6 +85,7 @@ export default async function IndicatorPage({ params }: Props) {
       </div>
 
       <p className="m-0 text-[13.5px] text-ink-muted">Indicator ใช้ข้อมูลราคาในอดีต ไม่รับประกันผลในอนาคต และไม่ใช่คำแนะนำการลงทุน</p>
+      <CommunityEntry roomId="indicator-lab" title="เข้าห้อง Indicator Lab" text="เรียนรู้วิธีใช้ Indicator ถามตอบ และดูสูตรกับข้อมูลต้นทางไปด้วยกัน" />
     </AppShell>
   );
 }
