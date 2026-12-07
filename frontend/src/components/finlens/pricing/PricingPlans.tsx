@@ -40,6 +40,7 @@ export function PricingPlans() {
             </button>
           ))}
         </div>
+        {billing === "yearly" && <p className="m-0 text-[13.5px] text-ink-muted">ราคารายปีของแพ็กเกจที่เสียเงินยังไม่ได้กำหนด จึงแสดงว่ารอยืนยัน</p>}
       </div>
 
       <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">

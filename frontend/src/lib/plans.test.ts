@@ -43,3 +43,16 @@ describe("brief V2 membership plans", () => {
     expect(priceText(t, "monthly")).toBe(PRICE_PENDING);
   });
 });
+
+describe("monthly / yearly", () => {
+  it("the brief gives no yearly price: every paid plan reads 'รอยืนยัน' yearly, Free stays free", async () => {
+    const { MEMBER_PLANS, memberPriceText } = await import("./plans");
+    expect(MEMBER_PLANS.map((p) => memberPriceText(p, "yearly"))).toEqual(["ฟรี", PRICE_PENDING, PRICE_PENDING, PRICE_PENDING]);
+  });
+
+  it("formats a yearly price once one is set, keeping Enterprise's '+'", async () => {
+    const { MEMBER_PLANS, memberPriceText } = await import("./plans");
+    const ent = MEMBER_PLANS.find((p) => p.id === "enterprise")!;
+    expect(memberPriceText({ ...ent, yearly: 500000 }, "yearly")).toBe("฿500,000+ / ปี");
+  });
+});
