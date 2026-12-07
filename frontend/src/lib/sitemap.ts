@@ -72,6 +72,7 @@ export const SITEMAP: SiteGroup[] = [
       { href: "/pricing", label: "Pricing", status: "prototype" },
       { href: "/signup", label: "สมัครสมาชิก", status: "prototype" },
       { href: "/checkout", label: "Checkout", status: "prototype", menu: false },
+      { href: "/account", label: "บัญชีสมาชิก", status: "working" },
       { href: "/partners", label: "Trinity & Partners", status: "roadmap" },
       { href: "/login", label: "เข้าสู่ระบบด้วย LINE", status: "working", menu: false },
     ],
