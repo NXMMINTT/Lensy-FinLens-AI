@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { pickInitialCodes, toCompareFund } from "./compare";
-import { fundLinks } from "./fundLinks";
+import { assetHref, assetId, fundLinks, resolveAsset, stockLinks } from "./fundLinks";
 import { getFund, getVerifiedFunds } from "./funds";
 
 const all = getVerifiedFunds();
@@ -27,5 +27,32 @@ describe("fund links (Fund ID across pages)", () => {
       expect(new URL(href, "https://x.test").searchParams.get("fund")).toBe("K-US500X-A(A)");
     }
     expect(fundLinks.page("KFUS-A", "sources")).toBe("/funds/KFUS-A#sources");
+  });
+});
+
+describe("Asset ID (funds and stocks)", () => {
+  const funds = ["KFUS-A", "K-US500X-A(A)"];
+  const stocks = ["PTT", "AOT"];
+
+  it("resolves a fund code, a stock symbol or an Asset ID, any case", () => {
+    expect(resolveAsset("kfus-a", funds, stocks)).toEqual({ kind: "fund", id: "KFUS-A" });
+    expect(resolveAsset("ptt", funds, stocks)).toEqual({ kind: "stock", id: "PTT" });
+    expect(resolveAsset("fund:K-US500X-A(A)", funds, stocks)).toEqual({ kind: "fund", id: "K-US500X-A(A)" });
+    expect(resolveAsset("stock:AOT", funds, stocks)).toEqual({ kind: "stock", id: "AOT" });
+  });
+
+  it("gives no asset for anything unknown, never a guess", () => {
+    expect(resolveAsset("XYZ", funds, stocks)).toBeNull();
+    expect(resolveAsset("stock:KFUS-A", funds, stocks)).toBeNull();
+    expect(resolveAsset("bond:PTT", funds, stocks)).toBeNull();
+  });
+
+  it("an Asset ID round-trips and links the asset's page", () => {
+    for (const a of [resolveAsset("PTT", funds, stocks)!, resolveAsset("K-US500X-A(A)", funds, stocks)!]) {
+      expect(resolveAsset(assetId(a), funds, stocks)).toEqual(a);
+    }
+    expect(assetHref({ kind: "stock", id: "PTT" })).toBe("/stocks/PTT");
+    expect(assetHref({ kind: "fund", id: "KFUS-A" })).toBe("/funds/KFUS-A");
+    expect(stockLinks.page("ptt", "evidence")).toBe("/stocks/PTT#evidence");
   });
 });

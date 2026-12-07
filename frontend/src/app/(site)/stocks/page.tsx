@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { PageHeader } from "@/components/finlens/app/PageHeader";
 import { EmptyState } from "@/components/finlens/app/States";
+import { stockLinks } from "@/lib/fundLinks";
 import { MARKET_NOT_CONNECTED, stockProfiles } from "@/lib/stocks";
 
 export const metadata: Metadata = {
@@ -41,7 +42,7 @@ export default function StocksPage() {
                 .map((s) => (
                   <li key={s.symbol}>
                     <Link
-                      href={`/stocks/${encodeURIComponent(s.symbol)}`}
+                      href={stockLinks.page(s.symbol)}
                       className="flex min-h-[64px] flex-col justify-center rounded-2xl border border-line bg-surface px-4 py-3 text-ink no-underline hover:border-brand"
                     >
                       <b>{s.symbol}</b>
