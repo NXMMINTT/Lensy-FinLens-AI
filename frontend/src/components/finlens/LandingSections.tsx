@@ -308,6 +308,9 @@ export function PricingTable() {
         </div>
 
         <ProfessionalCard />
+        <Link href="/pricing" className="-mt-4 text-[15px] font-bold text-brand underline-offset-4 hover:underline">
+          ดูแพ็กเกจทั้งหมดและเปรียบเทียบสิทธิ →
+        </Link>
       </div>
     </section>
   );

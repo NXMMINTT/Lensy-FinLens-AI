@@ -21,3 +21,25 @@ describe("plans", () => {
     expect(priceText({ ...PLANS[1], monthly: 990, yearly: 9900 }, "yearly")).toBe("฿9,900 / ปี");
   });
 });
+
+describe("brief V2 membership plans", () => {
+  it("are the four plans of the brief, in its order, with its monthly prices", async () => {
+    const { MEMBER_PLANS, memberPriceText } = await import("./plans");
+    expect(MEMBER_PLANS.map((p) => p.name)).toEqual(["Free", "Premium", "Professional", "Enterprise"]);
+    expect(MEMBER_PLANS.map((p) => memberPriceText(p, "monthly"))).toEqual(["ฟรี", "฿2,490 / เดือน", "฿4,990 / เดือน", "฿49,000+ / เดือน"]);
+  });
+
+  it("assume no rights for Premium, and the comparison has a cell for every plan", async () => {
+    const { MEMBER_PLANS, RIGHTS } = await import("./plans");
+    expect(MEMBER_PLANS.find((p) => p.id === "premium")!.features).toBeNull();
+    for (const r of RIGHTS) {
+      expect(Object.keys(r.cells).sort(), r.label).toEqual(["enterprise", "free", "premium", "professional"]);
+      expect(r.cells.premium, r.label).toBeNull();
+    }
+  });
+
+  it("keep Trinity Indicators apart, priced by Trinity", () => {
+    const t = PLANS.find((p) => p.id === "indicator")!;
+    expect(priceText(t, "monthly")).toBe(PRICE_PENDING);
+  });
+});
