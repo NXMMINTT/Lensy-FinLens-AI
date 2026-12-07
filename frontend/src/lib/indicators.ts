@@ -51,3 +51,12 @@ export const DETAIL_ROWS: { key: keyof Indicator; label: string }[] = [
   { key: "priceYearly", label: "ราคารายปี" },
   { key: "license", label: "เงื่อนไขสิทธิ" },
 ];
+
+/**
+ * Trinity rights check (brief V2 §7): an indicator may be offered (trial or sale) only once Trinity has
+ * confirmed in writing who owns it, the licence FinLens sells under, and its price; using it still
+ * needs the server's `indicators` right (lib/entitlement.ts). Until then the buttons stay off.
+ */
+export function canOffer(i: Indicator): boolean {
+  return i.status !== "not-for-sale" && i.owner !== null && i.license !== null && i.priceMonthly !== null;
+}

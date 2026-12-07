@@ -6,7 +6,7 @@ import { AppShell } from "@/components/finlens/app/AppShell";
 import { DisclosureBox } from "@/components/finlens/app/DisclosureBox";
 import { LayoutChart } from "@/components/finlens/indicators/LayoutChart";
 import { indicatorDisclosure } from "@/lib/disclosures";
-import { DETAIL_ROWS, indicator, INDICATORS, PENDING, STATUS_LABEL } from "@/lib/indicators";
+import { canOffer, DETAIL_ROWS, indicator, INDICATORS, PENDING, STATUS_LABEL } from "@/lib/indicators";
 
 import { StatusBadge } from "@/components/finlens/app/StatusBadge";
 type Props = { params: Promise<{ id: string }> };
@@ -27,6 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function IndicatorPage({ params }: Props) {
   const i = indicator((await params).id);
   if (!i) notFound();
+  // off until Trinity confirms owner, licence and price (and then only with the server's indicators right)
+  const offer = canOffer(i);
 
   return (
     <AppShell>
@@ -51,10 +53,10 @@ export default async function IndicatorPage({ params }: Props) {
           <h2 className="m-0 text-[18px] font-bold">กราฟตัวอย่าง</h2>
           <LayoutChart />
           <div className="flex flex-wrap gap-2">
-            <button type="button" disabled className="inline-flex min-h-[44px] items-center rounded-full bg-brand px-5 font-bold text-white opacity-50">
+            <button type="button" disabled={!offer} className="inline-flex min-h-[44px] items-center rounded-full bg-brand px-5 font-bold text-white disabled:opacity-50">
               ทดลองใช้
             </button>
-            <button type="button" disabled className="inline-flex min-h-[44px] items-center rounded-full border-2 border-brand px-5 font-bold text-brand opacity-50">
+            <button type="button" disabled={!offer} className="inline-flex min-h-[44px] items-center rounded-full border-2 border-brand px-5 font-bold text-brand disabled:opacity-50">
               ซื้อสิทธิใช้งาน
             </button>
           </div>
