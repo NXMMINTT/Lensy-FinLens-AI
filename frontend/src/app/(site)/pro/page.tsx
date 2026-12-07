@@ -22,7 +22,7 @@ const MENU = [
   { title: "Research Assistant", text: "ถาม Lensy พร้อมเลขหน้าเอกสาร", href: "/chat", Icon: FileSearch },
   { title: "Fund Cost Analytics", text: "ต้นทุนทุกชั้นเทียบหลายกอง", href: "/compare", Icon: Sigma },
   { title: "Advanced Indicator", text: "เครื่องมือวิเคราะห์จากพาร์ตเนอร์", href: "/indicators", Icon: ChartCandlestick },
-  { title: "Evidence Report", text: "ที่มาของตัวเลขทุกตัว แยกตามกอง", href: "#evidence", Icon: BookCheck },
+  { title: "Evidence Report", text: "ที่มาของตัวเลขทุกตัว แยกตามกอง พิมพ์ได้", href: "/pro/report", Icon: BookCheck },
 ];
 
 /** Professional Desk (brief 09): gold marks the professional service. */
@@ -93,8 +93,11 @@ export default async function ProPage() {
         <h2 id="evidence-title" className="m-0 text-[20px] font-bold">
           ที่มาของตัวเลขทุกตัว
         </h2>
+        <Link href="/pro/report" className="inline-flex min-h-[44px] items-center self-start rounded-full bg-gold px-5 font-bold text-white no-underline hover:bg-gold-dark">
+          เปิด Evidence Report
+        </Link>
         <p className="m-0 text-ink-body">
-          ดูแหล่งข้อมูล ลิงก์ Factsheet สถานะ วันที่ และเลขหน้าของตัวเลขสำคัญได้ที่หน้ากองทุน แท็บ &quot;ที่มา&quot; (FinLens X-Ray) รายงานแบบดาวน์โหลด (Export CSV พร้อมแหล่งข้อมูลและสถานะ) {access.pro ? "เปิดให้คุณแล้ว" : "เปิดให้สมาชิก Professional"}
+          รายงานรวมค่า เลขหน้า เอกสาร วันที่ และสถานะของตัวเลขสำคัญทุกกอง พิมพ์หรือบันทึกเป็น PDF ได้ · ดูแหล่งข้อมูล ลิงก์ Factsheet สถานะ วันที่ และเลขหน้าของตัวเลขสำคัญได้ที่หน้ากองทุน แท็บ &quot;ที่มา&quot; (FinLens X-Ray) รายงานแบบดาวน์โหลด (Export CSV พร้อมแหล่งข้อมูลและสถานะ) {access.pro ? "เปิดให้คุณแล้ว" : "เปิดให้สมาชิก Professional"}
         </p>
       </section>
 
