@@ -1,0 +1,62 @@
+import Link from "next/link";
+
+import { Lensy, type LensyPose } from "../Lensy";
+
+/**
+ * The three page states the brief asks for, in one look across the site (brief V2 checklist 13):
+ * loading (data on its way), empty (nothing to show yet, and why) and error (something broke, try
+ * again). Each says what happened in plain Thai and where to go next.
+ */
+export function EmptyState({ title, text, pose = "question", action }: { title: string; text?: string; pose?: LensyPose; action?: { href: string; label: string } }) {
+  return (
+    <div role="status" className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-line bg-surface px-5 py-8 text-center">
+      <Lensy pose={pose} size={88} />
+      <b className="text-[17px] text-ink">{title}</b>
+      {text && <p className="m-0 max-w-[520px] text-[14.5px] text-ink-muted">{text}</p>}
+      {action && (
+        <Link href={action.href} className="mt-1 inline-flex min-h-[44px] items-center rounded-full border border-brand px-5 font-bold text-brand no-underline hover:bg-brand-soft">
+          {action.label}
+        </Link>
+      )}
+    </div>
+  );
+}
+
+export function LoadingState({ text = "กำลังโหลดข้อมูล" }: { text?: string }) {
+  return (
+    <div role="status" aria-live="polite" className="flex flex-col gap-4">
+      <span className="flex items-center gap-2 text-[15px] font-semibold text-ink-muted">
+        <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-brand border-t-transparent" />
+        {text}
+      </span>
+      <div aria-hidden="true" className="h-[150px] animate-pulse rounded-2xl bg-line-subtle" />
+      <div aria-hidden="true" className="grid grid-cols-3 gap-3">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="h-[88px] animate-pulse rounded-2xl bg-line-subtle" />
+        ))}
+      </div>
+      <div aria-hidden="true" className="h-[220px] animate-pulse rounded-2xl bg-line-subtle" />
+    </div>
+  );
+}
+
+export function ErrorState({ onRetry, detail }: { onRetry?: () => void; detail?: string }) {
+  return (
+    <div role="alert" className="flex flex-col items-center gap-2 rounded-2xl border border-danger-line bg-danger-soft px-5 py-8 text-center">
+      <Lensy pose="question" size={88} />
+      <b className="text-[17px] text-danger-ink">โหลดหน้านี้ไม่สำเร็จ</b>
+      <p className="m-0 max-w-[520px] text-[14.5px] text-ink-body">ระบบขัดข้องชั่วคราว ข้อมูลของคุณไม่ได้หายไปไหน ลองโหลดใหม่อีกครั้ง หรือกลับไปหน้าเมนู</p>
+      {detail && <code className="text-[12px] text-ink-muted">รหัสอ้างอิง: {detail}</code>}
+      <div className="mt-1 flex flex-wrap justify-center gap-2">
+        {onRetry && (
+          <button type="button" onClick={onRetry} className="inline-flex min-h-[44px] items-center rounded-full bg-brand px-5 font-bold text-white hover:bg-brand-dark">
+            ลองอีกครั้ง
+          </button>
+        )}
+        <Link href="/menu" className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-surface px-5 font-bold text-ink-body no-underline hover:border-brand">
+          ไปหน้าเมนู
+        </Link>
+      </div>
+    </div>
+  );
+}

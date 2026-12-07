@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { EmptyState, LoadingState } from "../app/States";
 
 import { thaiDate } from "@/lib/dataStatus";
 import { changesSince, type WatchFund } from "@/lib/watchlist";
@@ -20,16 +21,15 @@ export function WatchlistView({ funds }: { funds: WatchFund[] }) {
   const rows = items.map((i) => ({ item: i, fund: byCode.get(i.code) })).filter((r): r is { item: typeof r.item; fund: WatchFund } => Boolean(r.fund));
   const changed = rows.filter((r) => changesSince(r.item.seen, r.fund, thaiDate).length > 0);
 
-  if (!ready) return <p className="m-0 text-ink-muted">กำลังโหลดรายการที่ติดตาม…</p>;
+  if (!ready) return <LoadingState text="กำลังโหลดรายการที่ติดตาม" />;
   if (rows.length === 0)
     return (
-      <div className="flex flex-col items-start gap-3 rounded-2xl border border-line bg-surface p-6">
-        <b className="text-[18px]">ยังไม่ได้ติดตามกองไหน</b>
-        <p className="m-0 text-ink-body">เปิดหน้ากองทุนแล้วกด &quot;ติดตามกองนี้&quot; กองนั้นจะมาอยู่ที่นี่ และจะบอกเมื่อข้อมูลของกองเปลี่ยน</p>
-        <Link href="/explain" className="inline-flex min-h-[44px] items-center rounded-full bg-brand px-5 font-bold text-white no-underline hover:bg-brand-dark">
-          เลือกกองทุน
-        </Link>
-      </div>
+      <EmptyState
+        title="ยังไม่ได้ติดตามกองไหน"
+        text='เปิดหน้ากองทุนแล้วกด "ติดตามกองนี้" กองนั้นจะมาอยู่ที่นี่ และจะบอกเมื่อข้อมูลของกองเปลี่ยน'
+        pose="magnifier"
+        action={{ href: "/explain", label: "เลือกกองทุน" }}
+      />
     );
 
   return (

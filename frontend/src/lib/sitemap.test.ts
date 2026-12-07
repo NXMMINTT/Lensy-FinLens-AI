@@ -50,3 +50,14 @@ describe("Investor / Professional", () => {
     expect(isProfessionalPath("/project")).toBe(false);
   });
 });
+
+describe("loading, empty and error states", () => {
+  it("every page has a loading screen and an error screen with a way out", () => {
+    expect(fs.existsSync(path.join(APP, "loading.tsx"))).toBe(true);
+    const err = fs.readFileSync(path.join(APP, "error.tsx"), "utf8");
+    expect(err.startsWith('"use client"')).toBe(true);
+    const states = fs.readFileSync(path.join(process.cwd(), "src", "components", "finlens", "app", "States.tsx"), "utf8");
+    expect(states).toContain("ลองอีกครั้ง");
+    expect(states).toContain('href="/menu"');
+  });
+});

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { PageHeader } from "@/components/finlens/app/PageHeader";
+import { EmptyState } from "@/components/finlens/app/States";
 import { MARKET_NOT_CONNECTED, stockProfiles } from "@/lib/stocks";
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default function StocksPage() {
       </p>
 
       {stocks.length === 0 ? (
-        <p className="m-0 rounded-2xl border border-line bg-surface p-5 text-ink-muted">ยังไม่มีรายชื่อหุ้นในระบบ</p>
+        <EmptyState title="ยังไม่มีรายชื่อหุ้นในระบบ" text={MARKET_NOT_CONNECTED} pose="chart" />
       ) : (
         industries.map((ind) => (
           <section key={ind} aria-labelledby={`ind-${ind}`} className="flex flex-col gap-2">
