@@ -70,6 +70,7 @@ export const SITEMAP: SiteGroup[] = [
       { href: "/pro", label: "Professional", status: "working" },
       { href: "/pro/report", label: "Evidence Report", status: "working" },
       { href: "/pricing", label: "Pricing", status: "prototype" },
+      { href: "/partners", label: "Trinity & Partners", status: "roadmap" },
       { href: "/login", label: "เข้าสู่ระบบด้วย LINE", status: "working", menu: false },
     ],
   },
