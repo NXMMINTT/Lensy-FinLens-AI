@@ -1,12 +1,13 @@
 import Link from "next/link";
 
-import { ArrowLeftRight, Bitcoin, ChartColumn, ChartPie, Gem, Globe, PiggyBank, Scale, ScrollText, TrendingUp, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, Bitcoin, SlidersHorizontal, ChartColumn, ChartPie, Gem, Globe, PiggyBank, Scale, ScrollText, TrendingUp, Wallet, type LucideIcon } from "lucide-react";
 
 import { GROUP_SHORT } from "@/lib/referenceShared";
 
 /** One Lucide icon per menu item: "funds" and each reference group number. */
 const ICONS: Record<string, LucideIcon> = {
   funds: PiggyBank,
+  xray: SlidersHorizontal,
   "1": Wallet,
   "2": ScrollText,
   "3": TrendingUp,

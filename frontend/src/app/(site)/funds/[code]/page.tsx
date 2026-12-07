@@ -361,6 +361,9 @@ export default async function FundPage({ params }: Props) {
                   <Link href={`/calculator?funds=${encodeURIComponent(f.code)}`} className="mt-3 inline-block font-bold text-brand underline-offset-4 hover:underline">
                     ดูเป็นเงินบาทตามจำนวนปี →
                   </Link>
+            <Link href={`/calculator?cat=xray&fund=${encodeURIComponent(f.code)}`} className="mt-3 ml-4 inline-block font-bold text-brand underline-offset-4 hover:underline">
+              ลองปรับสมมติฐานเอง (Fee X-Ray) →
+            </Link>
                 </Card>
               </>
             ),

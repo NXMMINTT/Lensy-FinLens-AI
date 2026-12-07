@@ -16,6 +16,7 @@ import { SampleBadge } from "../SampleBadge";
 import { Icon } from "../Icon";
 import { Lensy } from "../Lensy";
 import { CompareOverview } from "./CompareOverview";
+import { feeBreakdown } from "@/lib/feeBreakdown";
 import { CostChart, SERIES_COLORS, type ChartRow, type ChartSeries } from "./CostChart";
 import { searchFunds } from "@/lib/fundSearch";
 import { MAX_COMPARE_FUNDS } from "@/lib/limits";
@@ -384,6 +385,24 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
                     <div className="text-[13px] text-ink-muted">เสียค่าธรรมเนียมและค่าใช้จ่ายรวม</div>
                     <div className="font-heading text-[30px] font-bold leading-tight text-ink">{baht(x.r.feeCost)}</div>
                   </div>
+                  {(() => {
+                    const b = feeBreakdown(
+                      { principal, years, annualReturn, frontEnd: x.fund.frontEndRate ?? 0, backEnd: x.fund.backEndRate ?? 0, annualCost: x.fund.annualCostRate! },
+                      x.r,
+                    );
+                    return (
+                      <ul className="m-0 flex list-none flex-col gap-0.5 p-0 text-[13px] text-ink-muted">
+                        <li className="flex justify-between gap-2">
+                          <span>ค่าธรรมเนียมที่ถูกหักจริง</span>
+                          <span className="text-ink-body">{baht(b.paid)}</span>
+                        </li>
+                        <li className="flex justify-between gap-2">
+                          <span>ผลตอบแทนที่เสียไปจากการทบต้น</span>
+                          <span className="text-ink-body">{baht(b.lostGrowth)}</span>
+                        </li>
+                      </ul>
+                    );
+                  })()}
                   <div className="flex justify-between gap-2 border-t border-line pt-2 text-[14px] text-ink-body">
                     <span>เหลือเงินเมื่อขาย</span>
                     <b className="text-ink">{baht(x.r.end)}</b>
