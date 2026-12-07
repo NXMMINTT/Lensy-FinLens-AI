@@ -1,0 +1,123 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import { ACCESS_LEVELS, filterRooms, FIRST_ROOMS, hasRights, isTrinityRoom, NO_RIGHTS, ROOM_COLUMNS, ROOM_FILTERS } from "./community";
+import { getRooms, inviteUrlFor, publicRooms, ROOMS_FILE, rowToRoom } from "./communityRooms";
+import { COMMUNITY_RULES_VERSION } from "./legal";
+
+const header = () => fs.readFileSync(ROOMS_FILE, "utf8").replace(/^﻿/, "").split(/\r?\n/)[0].split(",");
+const row = (over: Record<string, string> = {}) => ({
+  ...Object.fromEntries(ROOM_COLUMNS.map((c) => [c, ""])),
+  room_id: "test-room",
+  room_name: "Test",
+  description: "d",
+  access_level: "Free",
+  room_status: "open",
+  rules_version: COMMUNITY_RULES_VERSION,
+  partner_approved: "false",
+  ...over,
+});
+
+describe("rooms.csv (brief V3 §8)", () => {
+  const rooms = getRooms();
+
+  it("has exactly the brief's fields, as columns", () => {
+    expect(header()).toEqual([...ROOM_COLUMNS]);
+  });
+
+  it("lists the brief's rooms, plus the Premium and Professional cards waiting for their names", () => {
+    expect(rooms.map((r) => r.name)).toEqual([
+      "Market Room",
+      "FinLens Indicator Lab",
+      "Fund Club",
+      "ห้อง Premium",
+      "ห้อง Professional",
+      "Trinity Signal Room",
+      "Trinity Indicator Club",
+    ]);
+    expect(new Set(rooms.map((r) => r.access))).toEqual(new Set(ACCESS_LEVELS));
+  });
+
+  it("has no real link yet, so no room is open: Market Room and Indicator Lab wait, the rest are later plans", () => {
+    for (const r of rooms) {
+      expect(r.inviteUrl, r.id).toBeNull();
+      expect(r.status, r.id).not.toBe("open");
+      expect(inviteUrlFor(r, {}), r.id).toBeNull();
+    }
+    const waiting = rooms.filter((r) => r.status === "pending").map((r) => r.id);
+    expect(waiting).toEqual([...FIRST_ROOMS]);
+  });
+
+  it("Trinity rooms are an idea only: closed, not approved, no link, nothing about signals for sale", () => {
+    const trinity = rooms.filter(isTrinityRoom);
+    expect(trinity.map((r) => r.id)).toEqual(["trinity-signal-room", "trinity-indicator-club"]);
+    for (const r of trinity) {
+      expect(r.status).toBe("closed");
+      expect(r.access).toBe("Partner");
+      expect(r.partnerApproved).toBe(false);
+      // even a link set by mistake in the env is not used
+      expect(inviteUrlFor(r, { [`COMMUNITY_INVITE_${r.id.toUpperCase().replace(/-/g, "_")}`]: "https://line.me/ti/g2/x" })).toBeNull();
+    }
+    expect(trinity[0].description).toContain("ยังไม่เปิดให้บริการสัญญาณซื้อขาย");
+  });
+
+  it("shows no member counts and no made-up figures; every room names the current rules", () => {
+    const raw = fs.readFileSync(ROOMS_FILE, "utf8");
+    expect(raw).not.toMatch(/สมาชิก\s*[\d,]+|[\d,]+\s*(คน|members)/);
+    for (const r of rooms) {
+      expect(r.rulesVersion, r.id).toBe(COMMUNITY_RULES_VERSION);
+      expect(r.moderator, r.id).toBeNull();
+    }
+    // clicks are not counted yet (no database)
+    for (const line of raw.trim().split(/\r?\n/).slice(1)) expect(line.endsWith(","), line).toBe(true);
+  });
+
+  it("the rooms sent to a page carry no link", () => {
+    for (const r of publicRooms()) expect(Object.keys(r)).not.toContain("inviteUrl");
+  });
+});
+
+describe("reading a room", () => {
+  it("refuses a members' link written in the file, and anything but a LINE link", () => {
+    expect(() => rowToRoom(row({ access_level: "Premium", invite_url: "https://line.me/ti/g2/x" }))).toThrow(/server env/);
+    expect(() => rowToRoom(row({ invite_url: "https://example.com/x" }))).toThrow(/line\.me/);
+    expect(rowToRoom(row({ invite_url: "https://line.me/ti/g2/x" })).inviteUrl).toBe("https://line.me/ti/g2/x");
+  });
+
+  it("refuses unknown levels, statuses and categories", () => {
+    expect(() => rowToRoom(row({ access_level: "VIP" }))).toThrow(/access_level/);
+    expect(() => rowToRoom(row({ room_status: "busy" }))).toThrow(/room_status/);
+    expect(() => rowToRoom(row({ category: "crypto" }))).toThrow(/category/);
+    const { room_id: _, ...noId } = row();
+    void _;
+    expect(() => rowToRoom(noId as Record<string, string>)).toThrow(/room_id/);
+  });
+
+  it("a file that is missing gives no rooms", () => {
+    expect(getRooms(path.join(os.tmpdir(), "no-such-rooms.csv"))).toEqual([]);
+  });
+});
+
+describe("rights and filters", () => {
+  it("Free needs nothing; each paid level needs its own right", () => {
+    expect(hasRights("Free", NO_RIGHTS)).toBe(true);
+    expect(hasRights("Premium", NO_RIGHTS)).toBe(false);
+    expect(hasRights("Premium", { ...NO_RIGHTS, premium: true })).toBe(true);
+    expect(hasRights("Professional", { ...NO_RIGHTS, premium: true })).toBe(false);
+    expect(hasRights("Professional", { ...NO_RIGHTS, professional: true })).toBe(true);
+    expect(hasRights("Partner", { premium: true, professional: true, partner: false })).toBe(false);
+  });
+
+  it("ทั้งหมด / ฟรี / สมาชิก / พาร์ตเนอร์, with partner not ready yet and members showing cards", () => {
+    const rooms = publicRooms();
+    expect(ROOM_FILTERS.map((f) => f.label)).toEqual(["ทั้งหมด", "ฟรี", "สมาชิก", "พาร์ตเนอร์"]);
+    expect(ROOM_FILTERS.find((f) => f.id === "partner")?.ready).toBe(false);
+    expect(filterRooms(rooms, "all")).toHaveLength(rooms.length);
+    expect(filterRooms(rooms, "free").map((r) => r.id)).toEqual(["market-room", "indicator-lab", "fund-club"]);
+    expect(filterRooms(rooms, "member").map((r) => r.id)).toEqual(["premium-room", "professional-room"]);
+    expect(filterRooms(rooms, "partner").every(isTrinityRoom)).toBe(true);
+  });
+});

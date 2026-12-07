@@ -5,6 +5,9 @@
  */
 export const COMPLIANCE_DRAFT = "ร่าง — รอฝ่าย Compliance ตรวจ";
 
+/** The version of COMMUNITY_RULES; every room in data/community/rooms.csv names it (rules_version). Raise it when the rules change. */
+export const COMMUNITY_RULES_VERSION = "draft-1";
+
 /** Community rules and scope, shown before anyone joins (brief V2 §5: ก่อนเข้าร่วม Community). */
 export const COMMUNITY_RULES: string[] = [
   "ชุมชนมีไว้เพื่อการศึกษาและแลกเปลี่ยนประสบการณ์ ไม่ให้คำแนะนำการลงทุนเฉพาะบุคคล",
