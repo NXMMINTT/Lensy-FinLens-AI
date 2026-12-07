@@ -8,6 +8,7 @@ import path from "node:path";
 
 import { AiBusyError, AiNotConfiguredError, AiTimeoutError, ANSWER_LIMITS, aiConfig, chatJson } from "./ai";
 import { adviceInAnswer, ASK_SYSTEM, askPrompt, NEED_FUND_FOR_MONEY, checkAiAnswer, checkTaxAnswer, classifyQuestion, isTaxQuestion, moneyAnswer, refusal, stockFacts, stocksInQuestion, TAX_SYSTEM, taxKnowledgeForModel, taxPrompt, type AskResponse } from "./ask";
+import { isNewsQuestion, NEWS_NOT_CONNECTED } from "./news";
 import { topicFacts, type RefItem } from "./reference";
 import { getStocks } from "./stocks";
 import { documentsText } from "./extraction";
@@ -81,6 +82,8 @@ export async function answerQuestion(funds: Fund[], question: string, topics: Re
 async function answerFresh(funds: Fund[], question: string, topics: RefItem[]): Promise<AskResponse> {
   const kind = classifyQuestion(question);
   if (kind === "advice") return refusal();
+  // no news source is connected: say so, never let the model guess at news
+  if (isNewsQuestion(question)) return { kind: "ai", answer: NEWS_NOT_CONNECTED, refs: [] };
   // a baht question about funds: the formula; with only topics it goes to the model; with neither, ask for a fund
   if (kind === "money" && funds.length > 0) return moneyAnswer(funds, question);
   if (kind === "money" && topics.length === 0) return { kind: "ai", answer: NEED_FUND_FOR_MONEY, refs: [] };

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import type { AskRef, AskResponse } from "@/lib/ask";
@@ -12,7 +13,14 @@ import { sourceRef } from "@/lib/sources";
 import { SourceChip } from "./ui";
 
 type FundOption = { code: string; nameTh: string; isSample: boolean };
-type Msg = { id: number; role: "user" | "bot"; text: string; refs?: AskRef[]; assumptions?: string[]; note?: string; kind?: AskResponse["kind"] };
+type Msg = { id: number; role: "user" | "bot"; text: string; refs?: AskRef[]; assumptions?: string[]; note?: string; kind?: AskResponse["kind"]; /** funds the answer is about: its "see the fund" links */ codes?: string[] };
+
+/** Quick questions about the fund being viewed (brief 05); "เปรียบเทียบกองทุน" opens the compare page instead. */
+const QUICK: { label: string; question: string }[] = [
+  { label: "ค่าใช้จ่าย", question: "ค่าใช้จ่ายกองทุนนี้เท่าไร?" },
+  { label: "ความเสี่ยง", question: "กองทุนนี้มีความเสี่ยงอะไรบ้าง?" },
+  { label: "ข่าวล่าสุด", question: "ข่าวล่าสุดของกองทุนนี้มีอะไรบ้าง?" },
+];
 
 /**
  * A fund handed over by a link (the fund page's "ask about this fund"): shown as a chip the person
@@ -23,7 +31,7 @@ function ContextChips({ funds, codes, onRemove }: { funds: FundOption[]; codes: 
   if (codes.length === 0) return null;
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-[14px] text-ink-muted">กำลังถามเรื่อง</span>
+      <span className="text-[14px] text-ink-muted">กำลังดูข้อมูล</span>
       {codes.map((code) => {
         const f = byCode.get(code);
         if (!f) return null;
@@ -95,7 +103,10 @@ export function ChatClient({
     } catch {
       res = { kind: "error", answer: "เชื่อมต่อไม่สำเร็จ ลองใหม่อีกครั้งนะคะ", refs: [] };
     }
-    setMessages((m) => [...m, { id: nextId.current++, role: "bot", text: res.answer, refs: res.refs, assumptions: res.assumptions, note: res.note, kind: res.kind }]);
+    // the fund page links under an answer: the funds it cites, else the fund(s) being viewed
+    const cited = [...new Set((res.refs ?? []).map((r) => r.code).filter((c) => funds.some((f) => f.code === c)))];
+    const about = cited.length > 0 ? cited : res.kind === "ai" || res.kind === "money" ? codes : [];
+    setMessages((m) => [...m, { id: nextId.current++, role: "bot", text: res.answer, refs: res.refs, assumptions: res.assumptions, note: res.note, kind: res.kind, codes: about }]);
     setBusy(false);
   }
 
@@ -120,7 +131,7 @@ export function ChatClient({
           <div className="flex items-end gap-2">
             <LensyFace size={36} />
             <div className="max-w-[85%] rounded-[18px] rounded-bl-md bg-surface px-4 py-3 text-[15px] text-ink-body">
-              สวัสดีค่ะ น้อง Lensy เอง ใส่ชื่อกองหรือเรื่องที่อยากรู้ในคำถามได้เลย เช่น ค่าใช้จ่ายของกอง ดอกเบี้ยออมพลัส หรือศัพท์การเงินที่ไม่เข้าใจ ตัวเลขจะบอกที่มาทุกครั้งค่ะ
+              {codes.length > 0 ? "อยากให้น้อง Lensy ช่วยอธิบายข้อมูลส่วนไหนคะ? กดปุ่มด้านล่างหรือพิมพ์ถามได้เลย ไม่ต้องพิมพ์ชื่อกองซ้ำค่ะ" : <>สวัสดีค่ะ น้อง Lensy เอง ใส่ชื่อกองหรือเรื่องที่อยากรู้ในคำถามได้เลย เช่น ค่าใช้จ่ายของกอง ดอกเบี้ยออมพลัส หรือศัพท์การเงินที่ไม่เข้าใจ ตัวเลขจะบอกที่มาทุกครั้งค่ะ</>}
             </div>
           </div>
         )}
@@ -135,7 +146,8 @@ export function ChatClient({
               <div className="flex max-w-[88%] flex-col gap-2 rounded-[18px] rounded-bl-md bg-surface px-4 py-3 text-[15px] text-ink-body">
                 <p className="m-0 whitespace-pre-line">{m.text}</p>
                 {m.refs && m.refs.length > 0 && (
-                  <span className="flex flex-wrap gap-1.5">
+                  <span className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[12.5px] font-semibold text-ink-muted">ที่มา:</span>
                     {m.refs.map((r, i) => (
                       <span key={i} className="inline-flex items-center gap-1">
                         {multi && <span className="text-[11px] font-semibold text-ink-muted">{r.code}</span>}
@@ -156,6 +168,18 @@ export function ChatClient({
                     }`}
                   >
                     {answerStatus(m) === "cited" ? "✓ อ้างอิงเอกสารแล้ว" : NOT_FOUND}
+                  </span>
+                )}
+                {m.codes && m.codes.length > 0 && (
+                  <span className="flex flex-wrap gap-x-3 gap-y-1 border-t border-line pt-2 text-[13.5px]">
+                    {m.codes.map((code) => (
+                      <Link key={code} href={`/funds/${encodeURIComponent(code)}`} className="font-semibold text-brand underline-offset-2 hover:underline">
+                        ดูรายละเอียด{m.codes!.length > 1 ? ` ${code}` : "กองทุน"}
+                      </Link>
+                    ))}
+                    <Link href={`/calculator?funds=${encodeURIComponent(m.codes.join(","))}`} className="font-semibold text-brand underline-offset-2 hover:underline">
+                      คำนวณเป็นบาท
+                    </Link>
                   </span>
                 )}
                 {m.assumptions && (
@@ -181,6 +205,29 @@ export function ChatClient({
         )}
         <div ref={endRef} />
       </div>
+
+      {/* quick questions about the fund being viewed: the fund id goes with them, nothing to retype */}
+      {codes.length > 0 && (
+        <div className="flex flex-wrap gap-2" aria-label="คำถามด่วน">
+          {QUICK.map((q) => (
+            <button
+              key={q.label}
+              type="button"
+              disabled={busy}
+              onClick={() => ask(q.question)}
+              className="min-h-[40px] rounded-full bg-brand px-4 text-[14.5px] font-bold text-white hover:bg-brand-dark disabled:opacity-50"
+            >
+              {q.label}
+            </button>
+          ))}
+          <Link
+            href={`/compare?funds=${encodeURIComponent(codes.join(","))}`}
+            className="inline-flex min-h-[40px] items-center rounded-full border-2 border-brand px-4 text-[14.5px] font-bold text-brand no-underline hover:bg-brand-soft"
+          >
+            เปรียบเทียบกองทุน
+          </Link>
+        </div>
+      )}
 
       {/* suggestions */}
       <div className="flex flex-wrap gap-2">
