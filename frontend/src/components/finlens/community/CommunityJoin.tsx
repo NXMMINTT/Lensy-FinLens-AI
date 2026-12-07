@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { COMMUNITY_RULES, COMMUNITY_SCOPE, COMPLIANCE_DRAFT } from "@/lib/legal";
+import { COMMUNITY_NOT_ADVICE, COMMUNITY_RULES, COMMUNITY_SCAM_WARNINGS, COMMUNITY_SCOPE, COMPLIANCE_DRAFT } from "@/lib/legal";
 
 /**
  * The rules and scope, with the tick that has to come before any join button (brief V2 §5). The
@@ -23,9 +23,20 @@ export function CommunityRules({ agreed, onAgree }: { agreed: boolean; onAgree: 
         ))}
       </ol>
       <p className="m-0 rounded-xl bg-brand-tint px-3 py-2 text-[14px] text-ink-body">{COMMUNITY_SCOPE}</p>
+      <div role="note" aria-labelledby="scam-title" className="flex flex-col gap-1.5 rounded-xl border border-gold/40 bg-gold-soft px-3 py-3">
+        <h3 id="scam-title" className="m-0 text-[15.5px] font-bold text-gold-ink">
+          ระวังการหลอกลงทุน
+        </h3>
+        <ul className="m-0 flex flex-col gap-1 pl-5 text-[14px] text-ink-body">
+          {COMMUNITY_SCAM_WARNINGS.map((w) => (
+            <li key={w}>{w}</li>
+          ))}
+        </ul>
+      </div>
+      <p className="m-0 text-[14px] font-semibold text-ink">{COMMUNITY_NOT_ADVICE}</p>
       <label className="flex min-h-[44px] cursor-pointer items-center gap-3 text-[15px] font-semibold text-ink">
         <input type="checkbox" checked={agreed} onChange={(e) => onAgree(e.target.checked)} className="h-5 w-5 accent-[#087653]" />
-        อ่านกติกาแล้ว และจะทำตาม
+        อ่านกติกาและข้อควรระวังแล้ว และจะทำตาม
       </label>
       <p className="m-0 text-[12.5px] text-ink-muted">การติ๊กนี้ไม่ได้บันทึกหรือส่งข้อมูลใดของคุณ</p>
     </section>

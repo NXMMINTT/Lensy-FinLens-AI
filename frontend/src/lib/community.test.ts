@@ -148,3 +148,21 @@ describe("the Community Hub page (brief V3 §4)", () => {
     expect(browser).toMatch(/if \(!agreed\)/);
   });
 });
+
+describe("before joining: the rules, the scam warnings and 'not advice' (brief V3 §10)", () => {
+  it("warn about scams: no admin asks for money, no VIP signal room, fake accounts, guaranteed returns", async () => {
+    const { COMMUNITY_SCAM_WARNINGS, COMMUNITY_NOT_ADVICE } = await import("./legal");
+    const all = COMMUNITY_SCAM_WARNINGS.join(" ");
+    for (const t of ["ขอเงิน", "ห้อง VIP ส่งสัญญาณ", "หลอกลวง", "รับประกันผลตอบแทน", "ก.ล.ต."]) expect(all, t).toContain(t);
+    expect(COMMUNITY_NOT_ADVICE).toContain("ไม่ใช่คำแนะนำการลงทุน");
+  });
+
+  it("the rules box shows them, with the draft label, above the tick that every join button waits for", () => {
+    const rules = fs.readFileSync(path.join(process.cwd(), "src", "components", "finlens", "community", "CommunityJoin.tsx"), "utf8");
+    const at = (s: string) => rules.indexOf(s);
+    for (const s of ["{COMPLIANCE_DRAFT}", "COMMUNITY_RULES.map", "COMMUNITY_SCAM_WARNINGS.map", "{COMMUNITY_NOT_ADVICE}"]) {
+      expect(at(s), s).toBeGreaterThan(0);
+      expect(at(s), s).toBeLessThan(at('type="checkbox"'));
+    }
+  });
+});
