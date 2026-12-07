@@ -7,7 +7,7 @@ import { useTheme } from "@/lib/theme";
 
 /** Categorical slots, validated for CVD separation and contrast in both modes (dataviz validator). */
 export const SERIES_COLORS = {
-  light: ["#1A7637", "#2a78d6", "#c04f9a", "#d9822b"],
+  light: ["#087653", "#2a78d6", "#c04f9a", "#d9822b"],
   dark: ["#3c9a4b", "#3987e5", "#d0589f", "#e8953a"],
 } as const;
 

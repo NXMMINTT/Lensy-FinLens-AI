@@ -54,7 +54,7 @@ export function FeeSlider() {
               step={10_000}
               value={amount}
               onChange={(e) => setAmount(Number(e.target.value))}
-              className="h-2 w-full cursor-pointer accent-[#1A7637]"
+              className="h-2 w-full cursor-pointer accent-[#087653]"
             />
           </label>
           <label className="flex flex-col gap-1.5">
@@ -69,7 +69,7 @@ export function FeeSlider() {
               step={1}
               value={years}
               onChange={(e) => setYears(Number(e.target.value))}
-              className="h-2 w-full cursor-pointer accent-[#1A7637]"
+              className="h-2 w-full cursor-pointer accent-[#087653]"
             />
           </label>
 

@@ -81,12 +81,12 @@ export function DocumentLens() {
 
       {/* magnifier over the cost the factsheet leaves out */}
       <div className="absolute right-[6%] top-[14%] h-[30%] w-[30%]">
-        <div className="relative flex h-full w-full items-center justify-center rounded-full border-[7px] border-[#135C2A] bg-white/80 shadow-[0_10px_30px_rgba(19,92,42,.35)] backdrop-blur-[1px]">
+        <div className="relative flex h-full w-full items-center justify-center rounded-full border-[7px] border-[#065E42] bg-white/80 shadow-[0_10px_30px_rgba(6,94,66,.35)] backdrop-blur-[1px]">
           <span className="text-center leading-tight">
             <span className="block text-[10px] text-[#4A5E52]">กองหลัก</span>
             <span className="marker text-[20px] font-extrabold">{docPct(master.value)}</span>
           </span>
-          <span className="absolute -bottom-[34%] -right-[22%] h-[44%] w-[13%] -rotate-45 rounded-full bg-[#135C2A]" aria-hidden="true" />
+          <span className="absolute -bottom-[34%] -right-[22%] h-[44%] w-[13%] -rotate-45 rounded-full bg-[#065E42]" aria-hidden="true" />
         </div>
       </div>
 
@@ -97,7 +97,7 @@ export function DocumentLens() {
       </div>
 
       {/* result: the two real funds side by side */}
-      <div className="absolute -bottom-[2%] right-[0%] flex flex-col gap-1 rounded-2xl bg-[#1A7637] px-3.5 py-2.5 text-white shadow-[0_12px_28px_rgba(26,118,55,.35)]">
+      <div className="absolute -bottom-[2%] right-[0%] flex flex-col gap-1 rounded-2xl bg-[#087653] px-3.5 py-2.5 text-white shadow-[0_12px_28px_rgba(8,118,83,.35)]">
         <span className="text-[11px] opacity-90">ต้นทุนจริงต่อปี</span>
         {[A, B].map((f) => (
           <span key={f.code} className="flex items-baseline justify-between gap-3">

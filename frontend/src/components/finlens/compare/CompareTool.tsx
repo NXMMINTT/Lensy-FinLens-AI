@@ -332,7 +332,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
           <span className="flex justify-between font-semibold">
             จำนวนปี <b className="text-brand">{years} ปี</b>
           </span>
-          <input type="range" min={MIN_YEARS} max={MAX_YEARS} step={1} value={years} onChange={(e) => setYears(Number(e.target.value))} className="h-2 cursor-pointer accent-[#1A7637]" />
+          <input type="range" min={MIN_YEARS} max={MAX_YEARS} step={1} value={years} onChange={(e) => setYears(Number(e.target.value))} className="h-2 cursor-pointer accent-[#087653]" />
           <span className="flex justify-between text-[12px] text-ink-faint">
             <span>{MIN_YEARS}</span>
             <span>{MAX_YEARS}</span>
@@ -352,7 +352,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
               setReturnPct(Number(e.target.value));
               setReturnTouched(true);
             }}
-            className="h-2 cursor-pointer accent-[#1A7637]"
+            className="h-2 cursor-pointer accent-[#087653]"
           />
           <span className="flex flex-wrap items-center gap-x-2 text-[12px] text-ink-faint">
             สมมติฐาน ไม่ใช่การคาดการณ์ (ค่าเริ่มต้น {suggestedPct}%{defaultReason})
