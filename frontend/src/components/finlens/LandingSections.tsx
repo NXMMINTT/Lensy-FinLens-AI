@@ -293,9 +293,13 @@ export function PricingTable() {
           <div className="flex flex-col gap-2">
             <h2 id="pricing-title" className="relative m-0 text-[30px] font-bold leading-tight md:text-[38px]">
               <TitleDecor />
-              ใช้ได้<span className="text-brand">ฟรี</span> ทุกฟีเจอร์
+              {/* same wording as /pricing: the main tools are free, paid plans are proposals not yet for sale */}
+              ฟีเจอร์หลักใช้ได้<span className="text-brand">ฟรี</span>
             </h2>
             <p className="m-0 text-ink-muted">เทียบกองทุน ดูทีละกอง คำนวณเป็นบาท และถามน้อง Lensy ไม่มีค่าใช้จ่าย</p>
+            <Link href="/pricing" className="self-center text-[15px] font-bold text-brand underline-offset-4 hover:underline sm:self-start">
+              ดูแพ็กเกจและราคา →
+            </Link>
           </div>
         </div>
 
