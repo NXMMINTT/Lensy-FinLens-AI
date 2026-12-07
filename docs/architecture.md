@@ -135,7 +135,8 @@ flowchart LR
 | `SESSION_SECRET` | เซ็นคุกกี้ล็อกอิน (เว็บจริงต้องมี) |
 | `NEXT_PUBLIC_SITE_URL` | ลิงก์ในการ์ด LINE |
 | `NEXT_PUBLIC_LINE_ADD_FRIEND_URL` | ปุ่มเพิ่มเพื่อน |
-| `NEXT_PUBLIC_LINE_COMMUNITY_URL` | ลิงก์ LINE OpenChat ของ FinLens Community (การ์ดท้ายหน้ากอง) ไม่ใส่ = ไม่แสดงการ์ดบนเว็บจริง |
+| `NEXT_PUBLIC_LINE_COMMUNITY_URL` | **เลิกใช้แล้ว** แทนด้วย `frontend/data/community/rooms.csv` เพราะค่า `NEXT_PUBLIC_` ถูกฝังในโค้ดฝั่งเบราว์เซอร์ (ตอนเปลี่ยน เว็บจริงไม่ได้ตั้งค่านี้) |
+| `COMMUNITY_INVITE_<ROOM_ID>` | ลิงก์ LINE OpenChat ของห้อง Community ที่ต้องมีสิทธิ เช่น `COMMUNITY_INVITE_PREMIUM_ROOM` อ่านเฉพาะฝั่งเซิร์ฟเวอร์ ห้ามตั้งเป็น `NEXT_PUBLIC_` ห้องฟรีใส่ลิงก์ใน `rooms.csv` |
 
 ## โครงสร้างโฟลเดอร์
 
