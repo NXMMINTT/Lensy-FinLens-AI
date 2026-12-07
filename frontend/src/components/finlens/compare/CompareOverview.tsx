@@ -108,6 +108,7 @@ export function CompareOverview({ funds }: { funds: CompareFund[] }) {
                     {f.code}
                   </Link>
                   <span className="line-clamp-2 text-[12.5px] font-normal leading-snug text-ink-muted">{f.nameTh}</span>
+                  {f.isSample && <span className="mt-1 inline-block rounded-full bg-sun-soft px-2 py-0.5 text-[11.5px] font-bold text-sun-ink">ข้อมูลตัวอย่าง</span>}
                 </th>
               ))}
             </tr>
