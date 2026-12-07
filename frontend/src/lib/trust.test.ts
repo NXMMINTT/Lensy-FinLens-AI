@@ -47,6 +47,12 @@ describe("Trust Center", () => {
     expect(text).toContain("แหล่งข้อมูลตลาดที่มีสิทธิเผยแพร่");
   });
 
+  it("Community says the rooms are on LINE OpenChat, warns about scams, and keeps member rooms and signals closed off", () => {
+    const s = TRUST_SECTIONS.find((x) => x.id === "community")!;
+    const text = [...s.points, ...(s.pending ?? [])].join(" ");
+    for (const t of ["LINE OpenChat", "ระวังการหลอกลงทุน", "ไม่ใช่คำแนะนำการลงทุน", "เซิร์ฟเวอร์ตรวจสิทธิก่อนส่งลิงก์", "ผู้ดูแลต้องอนุมัติ", "Trinity Signal Room", "ไม่เท่ากับจำนวนคนที่เข้าห้องจริง"]) expect(text, t).toContain(t);
+  });
+
   it("every link from and to the Trust Center lands on a real page", () => {
     const hrefs = [
       ...TRUST_SECTIONS.flatMap((s) => [trustHref(s.id), ...(s.links ?? []).map((l) => l.href)]),
