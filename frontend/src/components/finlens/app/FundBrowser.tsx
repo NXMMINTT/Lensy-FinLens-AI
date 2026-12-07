@@ -11,6 +11,8 @@ import { refAnchor, type RefCardData } from "@/lib/referenceShared";
 import { Icon } from "../Icon";
 import { RefCard } from "../reference/RefCard";
 import { SampleBadge } from "../SampleBadge";
+import { thaiDate } from "@/lib/dataStatus";
+
 import { DataStatusBadge } from "./DataStatusBadge";
 import { IconRail, type RailItem } from "./IconRail";
 
@@ -45,6 +47,7 @@ function FundCard({ f }: { f: FundSummary }) {
         <span className="truncate text-[13px] text-ink-muted">
           {f.amc ?? " "}
         </span>
+        {f.asOfDate && !f.isSample && <span className="text-[12px] text-ink-faint">ข้อมูล ณ {thaiDate(f.asOfDate)}</span>}
         {!f.isSample && f.status.kind !== "verified" && (
           <DataStatusBadge status={f.status} chipOnly />
         )}

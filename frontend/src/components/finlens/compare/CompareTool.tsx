@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Fragment, useEffect, useMemo, useState } from "react";
 
 import type { CompareFund } from "@/lib/compare";
+import { thaiDate } from "@/lib/dataStatus";
 import { FEE_PHASES } from "@/lib/feePhases";
 import { ESTIMATE_NOTE, NOT_FOUND, NOT_IN_DOCS, totalCostLabel } from "@/lib/disclaimer";
 import { baht, docPct, pct } from "@/lib/money";
@@ -414,6 +415,9 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
                     <span>{totalCostLabel(x.fund.costIsEstimate)}</span>
                     <b className="text-ink">{pct(x.fund.annualCostRate!)}</b>
                   </div>
+                  <span className="text-[12px] text-ink-faint">
+                    {x.fund.isSample ? "ข้อมูลตัวอย่าง" : x.fund.asOfDate.value ? `ข้อมูล ณ ${thaiDate(x.fund.asOfDate.value)} · ${sourceRef(x.fund.asOfDate.page, x.fund.asOfDate.source)}` : "ไม่พบวันที่ของข้อมูลในเอกสาร"}
+                  </span>
                 </>
               ) : (
                 <p className="m-0 text-ink-body">{NOT_FOUND} (ค่าใช้จ่ายรวมของกอง) จึงคำนวณไม่ได้</p>
@@ -535,6 +539,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
                         {s.code}
                       </span>
                       <span className="line-clamp-2 text-[12.5px] leading-snug text-white/75">{s.fund.nameTh}</span>
+                      {s.fund.asOfDate.value && !s.fund.isSample && <span className="text-[11.5px] text-white/65">ข้อมูล ณ {thaiDate(s.fund.asOfDate.value)}</span>}
                       {/* only a warning shows here (sample / incomplete data); checked funds need no badge */}
                       {s.fund.status.kind !== "verified" && <DataStatusBadge status={s.fund.status} chipOnly />}
                     </span>
