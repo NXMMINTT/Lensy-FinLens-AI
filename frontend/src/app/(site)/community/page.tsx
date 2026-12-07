@@ -30,7 +30,7 @@ export default function CommunityPage() {
     <AppShell>
       <PageHeader label="Live & Community" title="ดูการใช้เครื่องมือจริง" mark="แล้วเรียนรู้ไปด้วยกัน" text="สาธิตเครื่องมือ FinLens แบบสด และชุมชนฟรีสำหรับแลกเปลี่ยนประสบการณ์ เพื่อการเรียนรู้เท่านั้น" pose="laptop" />
 
-      <section aria-labelledby="live-title" className="flex flex-col gap-3 rounded-[24px] border border-line bg-surface p-5 md:p-6">
+      <section aria-labelledby="live-title" className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5 md:p-6">
         <span className="text-[13px] font-bold uppercase tracking-wider text-brand">Live</span>
         <h2 id="live-title" className="m-0 text-[22px] font-bold">
           ตาราง Live สาธิตเครื่องมือ
@@ -66,7 +66,7 @@ export default function CommunityPage() {
         <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
           {DEMOS.map((d) => (
             <li key={d.href}>
-              <Link href={d.href} className="flex h-full flex-col gap-1.5 rounded-[20px] border border-line bg-surface p-4 text-ink no-underline transition hover:border-brand">
+              <Link href={d.href} className="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface p-4 text-ink no-underline transition hover:border-brand">
                 <b className="text-[16.5px]">{d.title}</b>
                 <span className="text-[14px] text-ink-muted">{d.text}</span>
               </Link>

@@ -209,7 +209,7 @@ function MobileMenu({
                 href={n.href}
                 onClick={onClose}
                 aria-current={current(n.href)}
-                className="inline-flex min-h-[40px] items-center rounded-full border border-line px-3.5 text-[14px] font-semibold text-ink-body no-underline hover:border-brand hover:text-brand aria-[current=page]:border-brand aria-[current=page]:text-brand"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-line px-3.5 text-[14px] font-semibold text-ink-body no-underline hover:border-brand hover:text-brand aria-[current=page]:border-brand aria-[current=page]:text-brand"
               >
                 {n.label}
               </Link>
@@ -297,7 +297,7 @@ export function LandingHeader({
               key={n.href}
               href={n.href}
               aria-current={current(n.href)}
-              className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full px-3.5 font-medium text-ink-body no-underline hover:bg-brand-soft hover:text-brand aria-[current=page]:bg-brand-soft aria-[current=page]:font-bold aria-[current=page]:text-brand"
+              className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3.5 font-medium text-ink-body no-underline hover:bg-brand-soft hover:text-brand aria-[current=page]:bg-brand-soft aria-[current=page]:font-bold aria-[current=page]:text-brand"
             >
               {n.label}
             </Link>

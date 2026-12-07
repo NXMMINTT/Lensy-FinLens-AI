@@ -23,7 +23,7 @@ export function WatchlistView({ funds }: { funds: WatchFund[] }) {
   if (!ready) return <p className="m-0 text-ink-muted">กำลังโหลดรายการที่ติดตาม…</p>;
   if (rows.length === 0)
     return (
-      <div className="flex flex-col items-start gap-3 rounded-[24px] border border-line bg-surface p-6">
+      <div className="flex flex-col items-start gap-3 rounded-2xl border border-line bg-surface p-6">
         <b className="text-[18px]">ยังไม่ได้ติดตามกองไหน</b>
         <p className="m-0 text-ink-body">เปิดหน้ากองทุนแล้วกด &quot;ติดตามกองนี้&quot; กองนั้นจะมาอยู่ที่นี่ และจะบอกเมื่อข้อมูลของกองเปลี่ยน</p>
         <Link href="/explain" className="inline-flex min-h-[44px] items-center rounded-full bg-brand px-5 font-bold text-white no-underline hover:bg-brand-dark">
@@ -41,7 +41,7 @@ export function WatchlistView({ funds }: { funds: WatchFund[] }) {
         {rows.map(({ item, fund }) => {
           const ch = changesSince(item.seen, fund, thaiDate);
           return (
-            <li key={fund.code} className={`flex flex-col gap-2.5 rounded-[22px] border bg-surface p-4 ${ch.length ? "border-brand" : "border-line"}`}>
+            <li key={fund.code} className={`flex flex-col gap-2.5 rounded-2xl border bg-surface p-4 ${ch.length ? "border-brand" : "border-line"}`}>
               <div className="flex items-start justify-between gap-2">
                 <Link href={`/funds/${encodeURIComponent(fund.code)}`} className="flex min-w-0 flex-col no-underline">
                   <b className="text-ink">{fund.code}</b>

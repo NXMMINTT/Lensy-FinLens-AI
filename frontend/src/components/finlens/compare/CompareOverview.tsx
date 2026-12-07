@@ -90,7 +90,7 @@ export function CompareOverview({ funds }: { funds: CompareFund[] }) {
   ];
 
   return (
-    <section aria-labelledby="overview-title" className="flex flex-col gap-4 rounded-[24px] border border-line bg-surface p-4 md:p-6">
+    <section aria-labelledby="overview-title" className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4 md:p-6">
       <div className="flex flex-col gap-1 px-1">
         <h2 id="overview-title" className="m-0 text-[20px] font-bold">
           ตารางเปรียบเทียบ
@@ -139,7 +139,7 @@ export function CompareOverview({ funds }: { funds: CompareFund[] }) {
         </table>
       </div>
 
-      <div className="grid gap-4 rounded-[20px] bg-brand-soft p-4 md:grid-cols-[1fr_1.2fr] md:items-center md:p-5">
+      <div className="grid gap-4 rounded-2xl bg-brand-soft p-4 md:grid-cols-[1fr_1.2fr] md:items-center md:p-5">
         <label className="flex flex-col gap-2">
           <span className="font-semibold">เงินลงทุนสมมติ (บาท)</span>
           <input

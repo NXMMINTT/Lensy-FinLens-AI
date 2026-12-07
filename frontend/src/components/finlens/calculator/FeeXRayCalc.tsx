@@ -69,7 +69,7 @@ export function FeeXRayCalc({ fund }: { fund: FeeXRayFund | null }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <section aria-label="ปรับตัวเลข" className="grid gap-5 rounded-[24px] border border-line bg-surface p-5 md:grid-cols-2 md:p-6">
+      <section aria-label="ปรับตัวเลข" className="grid gap-5 rounded-2xl border border-line bg-surface p-5 md:grid-cols-2 md:p-6">
         <label className="flex flex-col gap-2">
           <span className="font-semibold">เงินลงทุนเริ่มต้น (บาท)</span>
           <input
@@ -126,7 +126,7 @@ export function FeeXRayCalc({ fund }: { fund: FeeXRayFund | null }) {
         )}
       </section>
 
-      <section aria-labelledby="xray-result" aria-live="polite" className="flex flex-col gap-4 rounded-[24px] border border-line bg-surface p-5 md:p-6">
+      <section aria-labelledby="xray-result" aria-live="polite" className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 md:p-6">
         <h2 id="xray-result" className="m-0 text-[20px] font-bold">
           มูลค่าเงินลงทุนเมื่อสิ้นสุดระยะเวลา
         </h2>

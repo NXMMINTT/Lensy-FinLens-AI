@@ -32,7 +32,7 @@ export function ResearchWatchlist({ rows, exportSlot }: { rows: ProRow[]; export
   const levels = [...new Set(rows.map((r) => r.risk).filter((x): x is number => x !== null))].sort((a, b) => a - b);
 
   return (
-    <section aria-labelledby="rw-title" className="flex flex-col gap-4 rounded-[24px] border border-gold/40 bg-surface p-4 md:p-6">
+    <section aria-labelledby="rw-title" className="flex flex-col gap-4 rounded-2xl border border-gold/40 bg-surface p-4 md:p-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <span className="text-[13px] font-bold uppercase tracking-wider text-gold">Fund Cost Analytics</span>

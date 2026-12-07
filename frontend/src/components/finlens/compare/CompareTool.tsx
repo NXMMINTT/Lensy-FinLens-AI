@@ -284,7 +284,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
   return (
     <div className="flex flex-col gap-6">
       {/* fund picker */}
-      <section aria-labelledby="pick-title" className="rounded-[24px] border border-line bg-surface p-5 md:p-6">
+      <section aria-labelledby="pick-title" className="rounded-2xl border border-line bg-surface p-5 md:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="pick-title" className="m-0 text-[20px] font-bold">
             {mode === "fees" ? "เลือกกองที่จะเทียบ" : "เลือกกองที่จะคำนวณ"}{" "}
@@ -307,7 +307,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
       {mode === "money" && (
         <>
       {/* inputs */}
-      <section aria-label="สมมติฐานการคำนวณ" className="grid gap-5 rounded-[24px] border border-line bg-surface p-5 md:grid-cols-3 md:p-6">
+      <section aria-label="สมมติฐานการคำนวณ" className="grid gap-5 rounded-2xl border border-line bg-surface p-5 md:grid-cols-3 md:p-6">
         <label className="flex flex-col gap-2">
           <span className="font-semibold">เงินลงทุน (บาท)</span>
           <input
@@ -376,7 +376,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
         </h2>
         <div className={`grid gap-4 ${results.length === 4 ? "md:grid-cols-2 xl:grid-cols-4" : results.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           {results.map((x) => (
-            <article key={x.code} className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-5">
+            <article key={x.code} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-5">
               <div className="flex items-center gap-2 font-semibold">
                 <Swatch slot={x.slot} />
                 <Link href={fundLinks.page(x.code, "fees")} className="text-ink no-underline hover:text-brand">
@@ -426,7 +426,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
           ))}
         </div>
         {spread !== null && (
-          <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-[20px] bg-brand-soft px-5 py-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-2xl bg-brand-soft px-5 py-4">
             <span className="font-semibold text-ink">
               {computed.length === 2 ? "ค่าธรรมเนียมสองกองนี้ต่างกัน" : "ส่วนต่างระหว่างกองที่เสียค่าธรรมเนียมมากที่สุดกับน้อยที่สุด"}
             </span>
@@ -437,7 +437,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
 
       {/* chart */}
       {series.length > 0 && (
-        <section aria-labelledby="chart-title" className="rounded-[24px] border border-line bg-surface p-4 md:p-6">
+        <section aria-labelledby="chart-title" className="rounded-2xl border border-line bg-surface p-4 md:p-6">
           <h2 id="chart-title" className="m-0 text-[18px] font-bold">
             เงินของคุณในแต่ละปี หลังหักค่าใช้จ่าย
           </h2>
@@ -466,7 +466,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
 
       {/* fee table: phones get one card per fund stacked down the page (the same for 2, 3 or 4 funds);
           sm and up get the side-by-side table */}
-      <section aria-labelledby="table-title" className="rounded-[24px] border border-line bg-surface">
+      <section aria-labelledby="table-title" className="rounded-2xl border border-line bg-surface">
         <div className="flex flex-col gap-1 px-5 pt-5 md:px-6">
           <h2 id="table-title" className="m-0 text-[18px] font-bold">
             Fee X-Ray: ค่าใช้จ่ายทุกชั้น แยกตามช่วงที่จ่าย
@@ -598,7 +598,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
       </section>
 
       {/* next step: the same funds, in baht */}
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-brand/15 bg-gradient-to-r from-brand-soft to-brand-tint py-4 pl-4 pr-5 md:pl-5 md:pr-6">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-brand/15 bg-gradient-to-r from-brand-soft to-brand-tint py-4 pl-4 pr-5 md:pl-5 md:pr-6">
         <div className="flex items-center gap-4">
           <Lensy pose="coins" size={72} className="shrink-0 max-sm:!h-[56px] max-sm:!w-[56px]" />
           <div className="flex flex-col gap-0.5">
@@ -619,7 +619,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
 
       {mode === "money" && (
       /* assumptions */
-      <section aria-labelledby="assume-title" className="rounded-[24px] border border-line bg-surface p-5 md:p-6">
+      <section aria-labelledby="assume-title" className="rounded-2xl border border-line bg-surface p-5 md:p-6">
         <h2 id="assume-title" className="m-0 text-[17px] font-bold">
           สมมติฐานที่ใช้คำนวณ
         </h2>

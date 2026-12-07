@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="th" className={`${fontVariables} scroll-smooth`} suppressHydrationWarning>
-      <body className="font-sans text-[17px] leading-relaxed">
+      <body className="font-sans text-[16px] leading-relaxed">
         <ThemeProvider>
           <LiffStateHandler />
           {children}

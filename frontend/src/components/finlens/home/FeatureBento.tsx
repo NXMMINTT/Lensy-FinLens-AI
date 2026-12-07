@@ -17,7 +17,7 @@ import { Lensy, LensyFace, type LensyPose } from "../Lensy";
 
 function Card({ title, text, href, children }: { title: string; text: string; href: string; children: React.ReactNode }) {
   return (
-    <article className="relative flex flex-col overflow-hidden rounded-[24px] border border-line bg-brand-tint">
+    <article className="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-brand-tint">
       <div className="flex flex-col gap-1.5 px-6 pt-6">
         <h3 className="m-0 text-[21px] font-bold leading-snug">
           <Link href={href} className="text-ink no-underline after:absolute after:inset-0 hover:text-brand">

@@ -96,7 +96,7 @@ export default async function FundPage({ params }: Props) {
       </nav>
 
       {/* header: Fund OneView */}
-      <header className="flex flex-wrap items-start justify-between gap-5 rounded-[28px] border border-line bg-surface p-5 md:p-7">
+      <header className="flex flex-wrap items-start justify-between gap-5 rounded-2xl border border-line bg-surface p-5 md:p-7">
         <div className="flex min-w-0 max-w-[700px] flex-col gap-2">
           <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-brand">Fund OneView</span>
           <div className="flex flex-wrap items-center gap-2 text-[13px] text-ink-muted">

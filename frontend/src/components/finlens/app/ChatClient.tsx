@@ -36,7 +36,7 @@ function ContextChips({ funds, codes, onRemove }: { funds: FundOption[]; codes: 
         const f = byCode.get(code);
         if (!f) return null;
         return (
-          <span key={code} className="inline-flex min-h-[36px] max-w-full items-center gap-1 rounded-full border border-brand/40 bg-brand-soft py-0.5 pl-3 pr-1 text-[14px] font-semibold text-ink">
+          <span key={code} className="inline-flex min-h-[44px] max-w-full items-center gap-1 rounded-full border border-brand/40 bg-brand-soft py-0.5 pl-3 pr-1 text-[14px] font-semibold text-ink">
             <span className="min-w-0 truncate" title={`${f.nameTh} (${f.code})`}>
               {f.nameTh}
             </span>
@@ -126,24 +126,24 @@ export function ChatClient({
       )}
 
       {/* conversation */}
-      <div className="force-light flex min-h-[220px] flex-col gap-3 rounded-[24px] bg-[#DCEBFD] p-3.5 sm:min-h-[420px] md:p-5" aria-live="polite">
+      <div className="force-light flex min-h-[220px] flex-col gap-3 rounded-2xl bg-[#DCEBFD] p-3.5 sm:min-h-[420px] md:p-5" aria-live="polite">
         {messages.length === 0 && (
           <div className="flex items-end gap-2">
             <LensyFace size={36} />
-            <div className="max-w-[85%] rounded-[18px] rounded-bl-md bg-surface px-4 py-3 text-[15px] text-ink-body">
+            <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-surface px-4 py-3 text-[15px] text-ink-body">
               {codes.length > 0 ? "อยากให้น้อง Lensy ช่วยอธิบายข้อมูลส่วนไหนคะ? กดปุ่มด้านล่างหรือพิมพ์ถามได้เลย ไม่ต้องพิมพ์ชื่อกองซ้ำค่ะ" : <>สวัสดีค่ะ น้อง Lensy เอง ใส่ชื่อกองหรือเรื่องที่อยากรู้ในคำถามได้เลย เช่น ค่าใช้จ่ายของกอง ดอกเบี้ยออมพลัส หรือศัพท์การเงินที่ไม่เข้าใจ ตัวเลขจะบอกที่มาทุกครั้งค่ะ</>}
             </div>
           </div>
         )}
         {messages.map((m) =>
           m.role === "user" ? (
-            <div key={m.id} className="max-w-[85%] self-end rounded-[18px] rounded-br-md bg-chat px-4 py-2.5 text-[15px] text-[#0F2A12]">
+            <div key={m.id} className="max-w-[85%] self-end rounded-2xl rounded-br-md bg-chat px-4 py-2.5 text-[15px] text-[#0F2A12]">
               {m.text}
             </div>
           ) : (
             <div key={m.id} className="flex items-end gap-2">
               <LensyFace size={36} />
-              <div className="flex max-w-[88%] flex-col gap-2 rounded-[18px] rounded-bl-md bg-surface px-4 py-3 text-[15px] text-ink-body">
+              <div className="flex max-w-[88%] flex-col gap-2 rounded-2xl rounded-bl-md bg-surface px-4 py-3 text-[15px] text-ink-body">
                 <p className="m-0 whitespace-pre-line">{m.text}</p>
                 {m.refs && m.refs.length > 0 && (
                   <span className="flex flex-wrap items-center gap-1.5">
@@ -196,7 +196,7 @@ export function ChatClient({
         {busy && (
           <div className="flex items-end gap-2" aria-label="น้อง Lensy กำลังพิมพ์">
             <LensyFace size={36} />
-            <span className="flex gap-1.5 rounded-[18px] rounded-bl-md bg-surface px-4 py-3.5">
+            <span className="flex gap-1.5 rounded-2xl rounded-bl-md bg-surface px-4 py-3.5">
               {[0, 150, 300].map((d) => (
                 <span key={d} className="h-2 w-2 animate-typing rounded-full bg-brand-light" style={{ animationDelay: `${d}ms` }} />
               ))}
@@ -215,14 +215,14 @@ export function ChatClient({
               type="button"
               disabled={busy}
               onClick={() => ask(q.question)}
-              className="min-h-[40px] rounded-full bg-brand px-4 text-[14.5px] font-bold text-white hover:bg-brand-dark disabled:opacity-50"
+              className="min-h-[44px] rounded-full bg-brand px-4 text-[14.5px] font-bold text-white hover:bg-brand-dark disabled:opacity-50"
             >
               {q.label}
             </button>
           ))}
           <Link
             href={`/compare?funds=${encodeURIComponent(codes.join(","))}`}
-            className="inline-flex min-h-[40px] items-center rounded-full border-2 border-brand px-4 text-[14.5px] font-bold text-brand no-underline hover:bg-brand-soft"
+            className="inline-flex min-h-[44px] items-center rounded-full border-2 border-brand px-4 text-[14.5px] font-bold text-brand no-underline hover:bg-brand-soft"
           >
             เปรียบเทียบกองทุน
           </Link>

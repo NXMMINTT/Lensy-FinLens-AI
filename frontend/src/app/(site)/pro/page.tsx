@@ -46,7 +46,7 @@ export default async function ProPage() {
 
   return (
     <AppShell>
-      <header className="flex flex-col gap-2 rounded-[28px] bg-navy p-6 text-white md:p-9">
+      <header className="flex flex-col gap-2 rounded-2xl bg-navy p-6 text-white md:p-9">
         <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-[#E3C48F]">Professional Workspace</span>
         <h1 className="m-0 text-[30px] font-bold leading-tight md:text-[40px]">Professional Desk</h1>
         <p className="m-0 opacity-90">สำหรับ IC, Research Analyst และ Wealth Manager</p>
@@ -55,7 +55,7 @@ export default async function ProPage() {
 
       <nav aria-label="เครื่องมือ Professional" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {MENU.map(({ title, text, href, Icon }) => (
-          <Link key={title} href={href} className="flex flex-col gap-2 rounded-[22px] border border-gold/40 bg-surface p-4 text-ink no-underline transition hover:-translate-y-0.5 hover:border-gold">
+          <Link key={title} href={href} className="flex flex-col gap-2 rounded-2xl border border-gold/40 bg-surface p-4 text-ink no-underline transition hover:-translate-y-0.5 hover:border-gold">
             <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-gold-soft text-gold-ink">
               <Icon size={20} strokeWidth={1.9} />
             </span>
@@ -86,7 +86,7 @@ export default async function ProPage() {
         }
       />
 
-      <section id="evidence" aria-labelledby="evidence-title" className="flex scroll-mt-24 flex-col gap-2 rounded-[24px] border border-line bg-surface p-5 md:p-6">
+      <section id="evidence" aria-labelledby="evidence-title" className="flex scroll-mt-24 flex-col gap-2 rounded-2xl border border-line bg-surface p-5 md:p-6">
         <span className="text-[13px] font-bold uppercase tracking-wider text-gold">Evidence Report</span>
         <h2 id="evidence-title" className="m-0 text-[20px] font-bold">
           ที่มาของตัวเลขทุกตัว

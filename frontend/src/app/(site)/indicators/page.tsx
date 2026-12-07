@@ -24,7 +24,7 @@ export default function IndicatorStorePage() {
         badge={<span className="rounded-full border border-white/40 px-2 py-0.5 text-[11.5px] font-bold uppercase tracking-wider text-white">Partner Collection · ข้อเสนอความร่วมมือ</span>}
       />
 
-      <section aria-labelledby="trinity-title" className="grid gap-5 rounded-[24px] border border-line bg-surface p-5 md:grid-cols-[1.1fr_1fr] md:p-6">
+      <section aria-labelledby="trinity-title" className="grid gap-5 rounded-2xl border border-line bg-surface p-5 md:grid-cols-[1.1fr_1fr] md:p-6">
         <div className="flex flex-col gap-3">
           <span className="text-[13px] font-bold uppercase tracking-wider text-gold">Partner Collection</span>
           <h2 id="trinity-title" className="m-0 text-[24px] font-bold">
@@ -36,7 +36,7 @@ export default function IndicatorStorePage() {
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
             {INDICATORS.map((i) => (
               <li key={i.id}>
-                <Link href={`/indicators/${i.id}`} className="flex flex-col gap-1.5 rounded-[20px] border border-line p-4 text-ink no-underline transition hover:border-brand">
+                <Link href={`/indicators/${i.id}`} className="flex flex-col gap-1.5 rounded-2xl border border-line p-4 text-ink no-underline transition hover:border-brand">
                   <span className="flex flex-wrap items-center justify-between gap-2">
                     <b className="text-[18px]">{i.name}</b>
                     <span className="rounded-full bg-sun-soft px-2.5 py-0.5 text-[12.5px] font-bold text-sun-ink">{STATUS_LABEL[i.status]}</span>

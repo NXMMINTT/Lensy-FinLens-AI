@@ -36,7 +36,7 @@ export function RateCalc({ rows, compoundByDefault, topicsHref }: { rows: RateRo
 
   return (
     <div className="flex flex-col gap-6">
-      <section aria-label="เงินและจำนวนปี" className="grid gap-5 rounded-[24px] border border-line bg-surface p-5 md:grid-cols-2 md:p-6">
+      <section aria-label="เงินและจำนวนปี" className="grid gap-5 rounded-2xl border border-line bg-surface p-5 md:grid-cols-2 md:p-6">
         <label className="flex flex-col gap-2">
           <span className="font-semibold">เงินที่จะฝากหรือลงทุน (บาท)</span>
           <input
@@ -78,7 +78,7 @@ export function RateCalc({ rows, compoundByDefault, topicsHref }: { rows: RateRo
           ได้ดอกเบี้ยหรือผลตอบแทนประมาณกี่บาท ใน {years} ปี
         </h2>
         {/* the rate the person was offered */}
-        <div className="grid gap-4 rounded-[20px] border-2 border-brand/30 bg-brand-tint p-5 md:grid-cols-[1fr_1.2fr]">
+        <div className="grid gap-4 rounded-2xl border-2 border-brand/30 bg-brand-tint p-5 md:grid-cols-[1fr_1.2fr]">
           <div className="flex flex-col gap-3">
             <label className="flex flex-col gap-2">
               <span className="font-semibold">อัตราที่คุณได้รับ (% ต่อปี)</span>
@@ -128,7 +128,7 @@ export function RateCalc({ rows, compoundByDefault, topicsHref }: { rows: RateRo
 
         <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
           {rows.map((r) => (
-            <li key={r.key} className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-5">
+            <li key={r.key} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-5">
               <div className="flex items-start justify-between gap-3">
                 <b className="text-[16px] leading-snug text-ink">{r.label}</b>
                 <span className="shrink-0 rounded-full bg-brand-soft px-2.5 py-0.5 text-[13px] font-bold text-brand">{r.ratePct}% ต่อปี</span>

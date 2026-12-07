@@ -34,14 +34,14 @@ export default async function IndicatorPage({ params }: Props) {
         / <span className="text-ink-body">{i.name}</span>
       </nav>
 
-      <header className="flex flex-col gap-2 rounded-[28px] bg-navy p-6 text-white md:p-8">
+      <header className="flex flex-col gap-2 rounded-2xl bg-navy p-6 text-white md:p-8">
         <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-[#E3C48F]">Partner Collection · {i.partner}</span>
         <h1 className="m-0 text-[30px] font-bold leading-tight md:text-[40px]">{i.name}</h1>
         <span className="self-start rounded-full bg-white/15 px-3 py-1 text-[13.5px] font-bold">สถานะ: {STATUS_LABEL[i.status]}</span>
       </header>
 
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.1fr]">
-        <section className="flex flex-col gap-3 rounded-[24px] border border-line bg-surface p-5">
+        <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
           <h2 className="m-0 text-[18px] font-bold">กราฟตัวอย่าง</h2>
           <LayoutChart />
           <div className="flex flex-wrap gap-2">
@@ -55,7 +55,7 @@ export default async function IndicatorPage({ params }: Props) {
           <p className="m-0 text-[13px] text-ink-muted">ยังไม่เปิดให้ทดลองหรือซื้อ จนกว่า Trinity จะยืนยันรายละเอียด ราคา และสิทธิจำหน่าย</p>
         </section>
 
-        <section className="rounded-[24px] border border-line bg-surface p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="m-0 text-[18px] font-bold">รายละเอียดผลิตภัณฑ์</h2>
           <dl className="m-0 mt-2 flex flex-col">
             <div className="flex flex-wrap justify-between gap-2 border-b border-line-subtle py-2.5">

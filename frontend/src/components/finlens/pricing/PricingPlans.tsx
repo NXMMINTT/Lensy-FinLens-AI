@@ -18,7 +18,7 @@ export function PricingPlans() {
             role="radio"
             aria-checked={billing === b}
             onClick={() => setBilling(b)}
-            className={`min-h-[42px] rounded-full px-5 text-[15px] font-bold ${billing === b ? "bg-brand text-white" : "text-ink-muted hover:text-ink"}`}
+            className={`min-h-[44px] rounded-full px-5 text-[15px] font-bold ${billing === b ? "bg-brand text-white" : "text-ink-muted hover:text-ink"}`}
           >
             {b === "monthly" ? "รายเดือน" : "รายปี"}
           </button>
@@ -29,7 +29,7 @@ export function PricingPlans() {
           const pro = p.id === "pro";
           const price = priceText(p, billing);
           return (
-            <li key={p.id} className={`flex flex-col gap-3 rounded-[24px] border bg-surface p-5 ${pro ? "border-gold" : "border-line"}`}>
+            <li key={p.id} className={`flex flex-col gap-3 rounded-2xl border bg-surface p-5 ${pro ? "border-gold" : "border-line"}`}>
               <span className={`text-[13px] font-bold uppercase tracking-wider ${pro ? "text-gold" : "text-brand"}`}>{p.forWho}</span>
               <b className="text-[22px] text-ink">{p.name}</b>
               <span className={`font-heading text-[28px] font-bold leading-tight ${price === "ฟรี" ? "text-brand" : "text-ink-muted"}`}>{price}</span>

@@ -12,7 +12,7 @@ const KIND_LABEL: Record<NewsItem["kind"], string> = { stock: "หุ้น", fu
 function NewsCard({ n }: { n: NewsItem }) {
   const fund = n.kind === "fund" ? n.subjects[0] : undefined;
   return (
-    <li className="flex flex-col gap-2.5 rounded-[22px] border border-line bg-surface p-4 md:p-5">
+    <li className="flex flex-col gap-2.5 rounded-2xl border border-line bg-surface p-4 md:p-5">
       <span className="self-start rounded-full bg-brand-soft px-2.5 py-0.5 text-[12.5px] font-bold text-brand">
         {KIND_LABEL[n.kind]}
         {n.subjects.length > 0 && ` · ${n.subjects.join(", ")}`}
@@ -60,7 +60,7 @@ export function NewsFeed({ items, fund }: { items: NewsItem[]; fund: string | nu
             role="tab"
             aria-selected={filter === f.key}
             onClick={() => setFilter(f.key)}
-            className={`min-h-[40px] shrink-0 rounded-full px-4 text-[14.5px] font-semibold ${filter === f.key ? "bg-brand text-white" : "border border-line bg-surface text-ink-body hover:border-brand"}`}
+            className={`min-h-[44px] shrink-0 rounded-full px-4 text-[14.5px] font-semibold ${filter === f.key ? "bg-brand text-white" : "border border-line bg-surface text-ink-body hover:border-brand"}`}
           >
             {f.label}
           </button>
@@ -78,7 +78,7 @@ export function NewsFeed({ items, fund }: { items: NewsItem[]; fund: string | nu
           ))}
         </ul>
       ) : (
-        <div className="flex flex-col gap-2 rounded-[22px] border border-dashed border-line bg-surface p-6">
+        <div className="flex flex-col gap-2 rounded-2xl border border-dashed border-line bg-surface p-6">
           <b className="text-[17px] text-ink">{items.length === 0 ? "ยังไม่ได้เชื่อมแหล่งข่าว" : "ยังไม่มีข่าวในหมวดนี้"}</b>
           <p className="m-0 text-[14.5px] text-ink-body">
             {items.length === 0

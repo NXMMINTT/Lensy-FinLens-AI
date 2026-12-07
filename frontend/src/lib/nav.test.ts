@@ -66,7 +66,8 @@ describe("funds.csv: nav, navDate, policy, benchmarkName", () => {
   });
 
   it("still reads an older sheet without the new columns", () => {
-    const { nav, navDate, policy, policy_page, benchmarkName, benchmarkName_page, ...old } = { ...example[0], fundCode: "TEST-OLD" };
+    const row: Record<string, string> = { ...example[0], fundCode: "TEST-OLD" };
+    const { nav, navDate, policy, policy_page, benchmarkName, benchmarkName_page, ...old } = row;
     void [nav, navDate, policy, policy_page, benchmarkName, benchmarkName_page];
     const f = rowToFund(old);
     expect(f.nav.value).toBeNull();

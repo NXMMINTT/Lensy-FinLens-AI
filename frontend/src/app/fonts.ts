@@ -1,17 +1,19 @@
-import { Anuphan, Mali, Sarabun } from "next/font/google";
+import { Inter, Mali, Noto_Sans_Thai } from "next/font/google";
 
-/** Body text (FinLens brief: Sarabun for content). */
-export const sarabun = Sarabun({
-  subsets: ["thai", "latin"],
+/**
+ * FinLens brief V2: Inter for Latin text and numbers, Noto Sans Thai for Thai. Inter has no Thai
+ * glyphs, so every stack lists Inter first and Noto Sans Thai next: Thai falls through to Noto.
+ */
+export const inter = Inter({
+  subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
+  variable: "--font-latin",
 });
 
-/** Headings (FinLens brief: Anuphan for titles). */
-export const anuphan = Anuphan({
+export const notoSansThai = Noto_Sans_Thai({
   subsets: ["thai", "latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-heading",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-thai",
 });
 
 /** Handwritten notes, stickers and doodle labels (kept from the U-Ledger reference UI). */
@@ -21,4 +23,4 @@ export const mali = Mali({
   variable: "--font-hand",
 });
 
-export const fontVariables = `${sarabun.variable} ${anuphan.variable} ${mali.variable}`;
+export const fontVariables = `${inter.variable} ${notoSansThai.variable} ${mali.variable}`;

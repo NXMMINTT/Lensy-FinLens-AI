@@ -41,7 +41,7 @@ export default async function ReferencePage({ params }: Props) {
       </nav>
 
       {/* header */}
-      <header className="flex flex-wrap items-start justify-between gap-5 rounded-[28px] border border-line bg-surface p-5 md:p-7">
+      <header className="flex flex-wrap items-start justify-between gap-5 rounded-2xl border border-line bg-surface p-5 md:p-7">
         <div className="flex min-w-0 max-w-[700px] flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2 text-[13px] text-ink-muted">
             <span className="rounded-full bg-sky px-2.5 py-0.5 text-[12px] font-bold tracking-wide text-ink-body">{item.id}</span>

@@ -39,7 +39,7 @@ const RISK_TERMS = new Set(["risk-level", "fx-hedge", "concentration", "settleme
 function Chapter({ g }: { g: LearnGroup }) {
   const t = TRY[g.id];
   return (
-    <li className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-4">
+    <li className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
       <Link href={`/learn/${g.id}`} className="text-[17px] font-bold leading-snug text-ink no-underline hover:text-brand">
         {chapterTitle(g)}
       </Link>
@@ -87,7 +87,7 @@ export default function AcademyPage() {
 
       <nav aria-label="หมวดของ Academy" className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {CARDS.map(({ id, title, text, Icon }) => (
-          <a key={id} href={`#${id}`} className="flex flex-col gap-2 rounded-[22px] border border-line bg-surface p-4 text-ink no-underline transition hover:-translate-y-0.5 hover:border-brand">
+          <a key={id} href={`#${id}`} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4 text-ink no-underline transition hover:-translate-y-0.5 hover:border-brand">
             <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-soft text-brand">
               <Icon size={20} strokeWidth={1.9} />
             </span>

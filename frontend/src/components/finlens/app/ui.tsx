@@ -56,7 +56,7 @@ export function RiskMeter({ level }: { level: number }) {
 
 export function Card({ children, className = "", id }: { children: React.ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={`scroll-mt-24 rounded-[24px] border border-line bg-surface p-5 md:p-6 ${className}`}>
+    <section id={id} className={`scroll-mt-24 rounded-2xl border border-line bg-surface p-5 md:p-6 ${className}`}>
       {children}
     </section>
   );

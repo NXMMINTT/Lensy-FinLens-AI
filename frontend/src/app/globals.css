@@ -71,6 +71,12 @@ html.dark {
   color: rgb(var(--page-fg));
 }
 
+/* Brief V2 type: Inter for Latin and numbers, Noto Sans Thai for Thai (Inter has no Thai glyphs). */
+html {
+  --font-sans: var(--font-latin), var(--font-thai);
+  --font-heading: var(--font-latin), var(--font-thai);
+}
+
 h1, h2, h3, h4 {
   font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
 }

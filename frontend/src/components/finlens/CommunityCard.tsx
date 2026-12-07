@@ -15,7 +15,7 @@ export function CommunityCard() {
   return (
     <section
       aria-labelledby="community-title"
-      className="relative overflow-hidden rounded-[24px] border border-brand/15 bg-gradient-to-br from-brand-soft via-brand-tint to-surface px-6 py-7 md:px-9 md:py-8"
+      className="relative overflow-hidden rounded-2xl border border-brand/15 bg-gradient-to-br from-brand-soft via-brand-tint to-surface px-6 py-7 md:px-9 md:py-8"
     >
       <div className="relative flex max-w-[600px] flex-col gap-3">
         <span className="text-[13px] font-bold uppercase tracking-wider text-brand">FinLens Community</span>

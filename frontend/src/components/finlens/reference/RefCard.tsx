@@ -25,7 +25,7 @@ export function RefStatusBadge({ status }: { status: RefStatus }) {
 export function RefCard({ item, catTitle }: { item: RefCardData; catTitle?: string }) {
   const pointer = !item.headline && /^ดู(?:หัวข้อ|หมวด)? \d/.test(item.summary);
   return (
-    <li className="group relative flex flex-col overflow-hidden rounded-[22px] border border-line bg-surface transition hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_14px_30px_-18px_rgba(20,46,34,.45)]">
+    <li className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_14px_30px_-18px_rgba(20,46,34,.45)]">
       <div className="flex flex-col gap-2 px-5 pb-4 pt-5">
         <span className="flex items-center justify-between gap-2">
           <span className="rounded-full bg-sky px-2.5 py-0.5 text-[12px] font-bold tracking-wide text-ink-body">{item.id}</span>

@@ -29,7 +29,7 @@ const MORE = [
   { title: "สัญญาณเตือนกลโกง", href: "/red-flags" },
 ];
 
-const CARD = "rounded-[22px] border text-ink no-underline transition hover:-translate-y-0.5 hover:border-brand";
+const CARD = "rounded-2xl border text-ink no-underline transition hover:-translate-y-0.5 hover:border-brand";
 
 export function FeatureMenu() {
   return (
