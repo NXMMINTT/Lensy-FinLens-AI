@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AppShell } from "@/components/finlens/app/AppShell";
+import { DisclosureBox } from "@/components/finlens/app/DisclosureBox";
 import { LayoutChart } from "@/components/finlens/indicators/LayoutChart";
+import { indicatorDisclosure } from "@/lib/disclosures";
 import { DETAIL_ROWS, indicator, INDICATORS, PENDING, STATUS_LABEL } from "@/lib/indicators";
 
 import { StatusBadge } from "@/components/finlens/app/StatusBadge";
@@ -41,6 +43,8 @@ export default async function IndicatorPage({ params }: Props) {
         <h1 className="m-0 text-[30px] font-bold leading-tight md:text-[40px]">{i.name}</h1>
         <span className="self-start rounded-full bg-white/15 px-3 py-1 text-[13.5px] font-bold">สถานะ: {STATUS_LABEL[i.status]}</span>
       </header>
+
+      <DisclosureBox d={indicatorDisclosure(i)} />
 
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.1fr]">
         <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">

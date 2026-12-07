@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AppShell } from "@/components/finlens/app/AppShell";
+import { DisclosureBox } from "@/components/finlens/app/DisclosureBox";
 import { PageHeader } from "@/components/finlens/app/PageHeader";
+import { PARTNER_DISCLOSURE } from "@/lib/disclosures";
 import { canConnect, PARTNER_PENDING, PARTNER_ROWS, PARTNERS } from "@/lib/partners";
 
 export const metadata: Metadata = {
@@ -19,6 +21,8 @@ export default function PartnersPage() {
   return (
     <AppShell>
       <PageHeader label="Trinity & Partners" title="บริการของพาร์ตเนอร์" mark="บทบาทชัด ผลประโยชน์เปิดเผย" text="ก่อนเชื่อมต่อบริการของพาร์ตเนอร์ คุณจะเห็นว่าใครให้บริการอะไร และใครได้ประโยชน์อะไรตามสัญญา ข้อมูลจะแสดงเมื่อพาร์ตเนอร์ยืนยันเป็นลายลักษณ์อักษรแล้ว" pose="shield" />
+
+      <DisclosureBox d={PARTNER_DISCLOSURE} />
 
       {PARTNERS.map((p) => (
         <section key={p.id} aria-labelledby={`p-${p.id}`} className="flex flex-col gap-3 rounded-2xl border border-gold/40 bg-surface p-5 md:p-6">

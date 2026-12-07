@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { ChatClient } from "@/components/finlens/app/ChatClient";
+import { DisclosureBox } from "@/components/finlens/app/DisclosureBox";
 import { PageHeader } from "@/components/finlens/app/PageHeader";
+import { AI_DISCLOSURE } from "@/lib/disclosures";
 import { aiConfig } from "@/lib/ai";
 import { EXAMPLE_QUESTIONS } from "@/lib/ask";
 import { getVerifiedFunds } from "@/lib/funds";
@@ -34,6 +36,7 @@ export default async function ChatPage({ searchParams }: { searchParams: Promise
         text="คำตอบมาจากข้อมูลชุดเดียวกับที่แสดงบนเว็บไซต์และใน LINE ตัวเลขของกองและหัวข้อการลงทุนตอบจากข้อมูลในระบบเท่านั้น และบอกที่มาทุกครั้ง ตัวเลขที่มีเลขหน้ากดดูข้อความในเอกสารได้ ศัพท์ทั่วไปน้องอธิบายให้พร้อมป้ายความรู้ทั่วไป ตัวเลขเงินคำนวณด้วยสูตร"
         pose="idea"
       />
+      <DisclosureBox d={AI_DISCLOSURE} />
       {funds.length === 0 ? (
         <p className="m-0 rounded-2xl border border-line bg-surface p-6">ยังไม่มีข้อมูลกองทุนที่ตรวจแล้วค่ะ</p>
       ) : (
