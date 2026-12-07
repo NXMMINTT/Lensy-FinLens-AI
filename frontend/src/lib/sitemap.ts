@@ -81,6 +81,8 @@ export const SITEMAP: SiteGroup[] = [
     id: "legal",
     title: "Legal & Navigation",
     pages: [
+      { href: "/trust", label: "Trust Center", status: "prototype" },
+      { href: "/trust/[section]", label: "หมวดใน Trust Center", status: "prototype", menu: false },
       { href: "/privacy", label: "ความเป็นส่วนตัวและความเสี่ยง", status: "working" },
       { href: "/menu", label: "เมนูทั้งหมด", status: "working", menu: false },
     ],

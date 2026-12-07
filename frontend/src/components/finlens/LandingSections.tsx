@@ -453,12 +453,20 @@ export function LandingFooter() {
             <span className="whitespace-nowrap">ที่ทำให้เห็นค่าใช้จ่ายที่มองไม่เห็น</span>
           </p>
         </div>
-        <Link
-          href="/privacy"
-          className="inline-flex min-h-[44px] items-center self-start rounded-full border border-line px-4 text-[14px] font-semibold text-ink-body no-underline transition hover:border-brand hover:text-brand md:self-auto"
-        >
-          ความเป็นส่วนตัว
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/trust"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-line px-4 text-[14px] font-semibold text-ink-body no-underline transition hover:border-brand hover:text-brand"
+          >
+            Trust Center
+          </Link>
+          <Link
+            href="/privacy"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-line px-4 text-[14px] font-semibold text-ink-body no-underline transition hover:border-brand hover:text-brand"
+          >
+            ความเป็นส่วนตัว
+          </Link>
+        </div>
       </div>
       {/* every page by the brief's sitemap groups */}
       <nav aria-label="ทุกหน้า" className="mx-auto grid max-w-[1200px] grid-cols-2 gap-x-6 gap-y-5 px-5 pb-6 text-[14px] md:grid-cols-5 md:px-6">

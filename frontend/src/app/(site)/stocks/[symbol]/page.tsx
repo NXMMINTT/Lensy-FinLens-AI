@@ -124,8 +124,8 @@ export default async function StockPage({ params }: Props) {
                   <li>ราคาและตัวเลขตลาด: {MARKET_NOT_CONNECTED} หน้านี้จึงไม่แสดงตัวเลขใด ๆ</li>
                   <li>
                     การใช้ข้อมูลตลาด: ดูหมวด{" "}
-                    <Link href="/privacy" className="font-semibold text-brand">
-                      ความเป็นส่วนตัวและข้อกำหนด
+                    <Link href="/trust/data-licensing" className="font-semibold text-brand">
+                      สิทธิการใช้ข้อมูล (Data Licensing)
                     </Link>
                   </li>
                 </ul>
