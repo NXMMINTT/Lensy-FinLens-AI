@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { PageHeader } from "@/components/finlens/app/PageHeader";
 import { NewsFeed } from "@/components/finlens/news/NewsFeed";
-import { getFund } from "@/lib/funds";
+import { getFund, getVerifiedFunds } from "@/lib/funds";
 import { NEWS } from "@/lib/news";
+import { stockProfiles } from "@/lib/stocks";
 
 export const metadata: Metadata = {
   title: "FinLens News Intelligence | FinLens AI",
@@ -18,7 +19,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   return (
     <AppShell>
       <PageHeader label="FinLens News Intelligence" title="ติดตามเฉพาะข้อมูล" mark="ที่เกี่ยวข้องกับคุณ" text="ข่าวตามสินทรัพย์ที่ติดตาม พร้อมสิ่งที่ต้องรู้ ลิงก์เอกสารต้นทาง และให้น้อง Lensy อธิบายต่อได้" pose="chart" />
-      <NewsFeed items={NEWS} fund={f?.code ?? null} />
+      <NewsFeed items={NEWS} fund={f?.code ?? null} known={{ funds: getVerifiedFunds().map((x) => x.code), stocks: stockProfiles().map((x) => x.symbol) }} />
       <p className="m-0 text-[13.5px] text-ink-muted">ข่าวจริงต้องมีแหล่งที่มา เวลาเผยแพร่ และสิทธิการใช้งาน · ข่าวเป็นข้อมูลประกอบความเข้าใจ ไม่ใช่คำแนะนำการลงทุน · บทเรียนอยู่แยกที่ FinLens Academy</p>
     </AppShell>
   );

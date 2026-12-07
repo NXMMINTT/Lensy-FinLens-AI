@@ -6,6 +6,8 @@ import { AppShell } from "@/components/finlens/app/AppShell";
 import { StatusBadge } from "@/components/finlens/app/StatusBadge";
 import { FundTabs } from "@/components/finlens/fund/FundTabs";
 import { Card } from "@/components/finlens/app/ui";
+import { getVerifiedFunds } from "@/lib/funds";
+import { newsAbout, newsHref } from "@/lib/news";
 import { MARKET_NOT_CONNECTED, stockProfile, stockProfiles } from "@/lib/stocks";
 
 type Props = { params: Promise<{ symbol: string }> };
@@ -32,6 +34,7 @@ export default async function StockPage({ params }: Props) {
   const s = stockProfile(decodeURIComponent((await params).symbol));
   if (!s) notFound();
   const ask = `/chat?q=${encodeURIComponent(`หุ้น ${s.symbol} ทำธุรกิจอะไร`)}`;
+  const news = newsAbout({ kind: "stock", id: s.symbol }, { funds: getVerifiedFunds().map((f) => f.code), stocks: stockProfiles().map((x) => x.symbol) });
 
   return (
     <AppShell>
@@ -86,12 +89,24 @@ export default async function StockPage({ params }: Props) {
               <Card>
                 <h2 className="m-0 text-[20px] font-bold">ข่าวของ {s.symbol}</h2>
                 <div className="mt-3">
-                  <Pending>
-                    ยังไม่ได้เชื่อมแหล่งข่าว ·{" "}
-                    <Link href="/news" className="font-semibold text-brand">
-                      ไปหน้าข่าว
-                    </Link>
-                  </Pending>
+                  {news.length > 0 ? (
+                    <ul className="m-0 flex flex-col gap-1.5 pl-5">
+                      {news.map((n) => (
+                        <li key={n.id}>
+                          <Link href={newsHref(n.id)} className="font-semibold text-brand">
+                            {n.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <Pending>
+                      ยังไม่ได้เชื่อมแหล่งข่าว ·{" "}
+                      <Link href="/news" className="font-semibold text-brand">
+                        ไปหน้าข่าว
+                      </Link>
+                    </Pending>
+                  )}
                 </div>
               </Card>
             ),

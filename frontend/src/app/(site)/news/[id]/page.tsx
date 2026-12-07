@@ -4,7 +4,10 @@ import Link from "next/link";
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { EmptyState } from "@/components/finlens/app/States";
 import { StatusBadge } from "@/components/finlens/app/StatusBadge";
+import { SubjectLinks } from "@/components/finlens/news/NewsFeed";
+import { getVerifiedFunds } from "@/lib/funds";
 import { newsById } from "@/lib/news";
+import { stockProfiles } from "@/lib/stocks";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -46,7 +49,7 @@ export default async function NewsDetailPage({ params }: Props) {
           <span className="text-[13.5px] text-ink-muted">
             {n.sourceName} · เผยแพร่ {new Date(n.publishedAt).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" })} · {n.license}
           </span>
-          {n.subjects.length > 0 && <p className="m-0 text-[14.5px] text-ink-body">เกี่ยวกับ: {n.subjects.join(", ")}</p>}
+          <SubjectLinks n={n} known={{ funds: getVerifiedFunds().map((x) => x.code), stocks: stockProfiles().map((x) => x.symbol) }} />
           <section aria-labelledby="know" className="rounded-2xl bg-brand-soft p-4">
             <h2 id="know" className="m-0 text-[17px] font-bold">
               สิ่งที่ต้องรู้

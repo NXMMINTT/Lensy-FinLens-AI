@@ -3,20 +3,42 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { NEWS_FILTERS, newsHref, type NewsFilter, type NewsItem } from "@/lib/news";
+import { NEWS_FILTERS, newsHref, subjectLinks, type KnownAssets, type NewsFilter, type NewsItem } from "@/lib/news";
 
 import { useWatchlist } from "../watchlist/useWatchlist";
 
 const KIND_LABEL: Record<NewsItem["kind"], string> = { stock: "หุ้น", fund: "กองทุน", economy: "เศรษฐกิจ" };
 
-function NewsCard({ n }: { n: NewsItem }) {
+/** The assets an item is about, each linked to its fund or stock page (an unknown one stays plain text). */
+export function SubjectLinks({ n, known }: { n: NewsItem; known: KnownAssets }) {
+  const links = subjectLinks(n, known);
+  if (links.length === 0) return null;
+  return (
+    <span className="flex flex-wrap items-center gap-1.5 text-[13.5px] text-ink-body">
+      เกี่ยวกับ:
+      {links.map((l) =>
+        l.href ? (
+          <Link key={l.label} href={l.href} className="inline-flex min-h-[32px] items-center rounded-full border border-line px-2.5 font-semibold text-brand no-underline hover:border-brand">
+            {l.label}
+          </Link>
+        ) : (
+          <span key={l.label} className="px-1">
+            {l.label}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+function NewsCard({ n, known }: { n: NewsItem; known: KnownAssets }) {
   const fund = n.kind === "fund" ? n.subjects[0] : undefined;
   return (
     <li className="flex flex-col gap-2.5 rounded-2xl border border-line bg-surface p-4 md:p-5">
       <span className="self-start rounded-full bg-brand-soft px-2.5 py-0.5 text-[12.5px] font-bold text-brand">
         {KIND_LABEL[n.kind]}
-        {n.subjects.length > 0 && ` · ${n.subjects.join(", ")}`}
       </span>
+      <SubjectLinks n={n} known={known} />
       <Link href={newsHref(n.id)} className="text-[18px] font-bold leading-snug text-ink no-underline hover:text-brand">
         {n.title}
       </Link>
@@ -46,7 +68,7 @@ function NewsCard({ n }: { n: NewsItem }) {
  * list. Until a source with a publish time and usage rights is connected the list is empty, and the
  * page says so instead of showing made-up items.
  */
-export function NewsFeed({ items, fund }: { items: NewsItem[]; fund: string | null }) {
+export function NewsFeed({ items, fund, known }: { items: NewsItem[]; fund: string | null; known: KnownAssets }) {
   const [filter, setFilter] = useState<NewsFilter>(fund ? "following" : "all");
   const { items: watched } = useWatchlist();
   const following = new Set([...watched.map((w) => w.code), ...(fund ? [fund] : [])]);
@@ -76,7 +98,7 @@ export function NewsFeed({ items, fund }: { items: NewsItem[]; fund: string | nu
       {shown.length > 0 ? (
         <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
           {shown.map((n) => (
-            <NewsCard key={n.id} n={n} />
+            <NewsCard key={n.id} n={n} known={known} />
           ))}
         </ul>
       ) : (
