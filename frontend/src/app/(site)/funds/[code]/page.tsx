@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { DataStatusBadge } from "@/components/finlens/app/DataStatusBadge";
 import { FundTabs } from "@/components/finlens/fund/FundTabs";
 import { GlossaryTip } from "@/components/finlens/learn/GlossaryTip";
+import { WatchButton } from "@/components/finlens/watchlist/WatchButton";
 import { CommunityCard } from "@/components/finlens/CommunityCard";
 import { FundReferralCard } from "@/components/finlens/FundReferralCard";
 import { AppShell } from "@/components/finlens/app/AppShell";
@@ -111,6 +112,7 @@ export default async function FundPage({ params }: Props) {
           {asOf && <p className="m-0 mt-1 text-[13px] text-ink-muted">ข้อมูล ณ {thaiDate(asOf.value)}</p>}
         </div>
         <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:items-end">
+          <WatchButton code={f.code} seen={{ asOf: f.asOfDate.value, cost: total, risk: f.riskLevel.value }} />
           <Link
             href={`/chat?fund=${encodeURIComponent(f.code)}`}
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand px-5 font-bold text-white no-underline hover:bg-brand-dark"
