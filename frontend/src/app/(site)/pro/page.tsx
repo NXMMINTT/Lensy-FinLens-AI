@@ -6,7 +6,11 @@ import { BookCheck, ChartCandlestick, FileSearch, Sigma } from "lucide-react";
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { ResearchWatchlist, type ProRow } from "@/components/finlens/pro/ResearchWatchlist";
 import { fundDataStatus } from "@/lib/dataStatus";
+import { cookies } from "next/headers";
+
+import { entitlementsFor } from "@/lib/entitlement";
 import { annualCostIsEstimate, getVerifiedFunds, totalAnnualCostRate } from "@/lib/funds";
+import { SESSION_COOKIE, verifySession } from "@/lib/session";
 
 export const metadata: Metadata = {
   title: "Professional Desk | FinLens AI",
@@ -21,7 +25,9 @@ const MENU = [
 ];
 
 /** Professional Desk (brief 09): gold marks the professional service. */
-export default function ProPage() {
+export default async function ProPage() {
+  // the plan is checked on the server; /api/pro/export checks it again on every download
+  const access = entitlementsFor(await verifySession((await cookies()).get(SESSION_COOKIE)?.value));
   const funds = getVerifiedFunds();
   const rows: ProRow[] = funds
     .map((f) => ({
@@ -59,7 +65,27 @@ export default function ProPage() {
         ))}
       </nav>
 
-      <ResearchWatchlist rows={rows} exportSlot={<span className="rounded-full bg-gold-soft px-3 py-1.5 text-[13px] font-semibold text-gold-ink">Export สำหรับสมาชิก Professional</span>} />
+      <ResearchWatchlist
+        rows={rows}
+        exportSlot={
+          access.pro ? (
+            // a file download from an API route, not a page: a plain link, never client-side navigation
+            // eslint-disable-next-line @next/next/no-html-link-for-pages
+            <a href="/api/pro/export" download className="inline-flex min-h-[44px] items-center rounded-full bg-gold px-5 font-bold text-white no-underline hover:bg-gold-dark">
+              Export CSV
+            </a>
+          ) : (
+            <span className="flex flex-col items-end gap-1 text-right">
+              <span className="rounded-full bg-gold-soft px-3 py-1.5 text-[13px] font-semibold text-gold-ink">🔒 Export สำหรับสมาชิก Professional</span>
+              {!access.signedIn && (
+                <Link href="/login?next=/pro" className="text-[13px] font-semibold text-brand">
+                  เข้าสู่ระบบด้วย LINE
+                </Link>
+              )}
+            </span>
+          )
+        }
+      />
 
       <section id="evidence" aria-labelledby="evidence-title" className="flex scroll-mt-24 flex-col gap-2 rounded-[24px] border border-line bg-surface p-5 md:p-6">
         <span className="text-[13px] font-bold uppercase tracking-wider text-gold">Evidence Report</span>
@@ -67,7 +93,7 @@ export default function ProPage() {
           ที่มาของตัวเลขทุกตัว
         </h2>
         <p className="m-0 text-ink-body">
-          ดูแหล่งข้อมูล ลิงก์ Factsheet สถานะ วันที่ และเลขหน้าของตัวเลขสำคัญได้ที่หน้ากองทุน แท็บ &quot;ที่มา&quot; (FinLens X-Ray) รายงานแบบดาวน์โหลดเปิดให้สมาชิก Professional
+          ดูแหล่งข้อมูล ลิงก์ Factsheet สถานะ วันที่ และเลขหน้าของตัวเลขสำคัญได้ที่หน้ากองทุน แท็บ &quot;ที่มา&quot; (FinLens X-Ray) รายงานแบบดาวน์โหลด (Export CSV พร้อมแหล่งข้อมูลและสถานะ) {access.pro ? "เปิดให้คุณแล้ว" : "เปิดให้สมาชิก Professional"}
         </p>
       </section>
 
