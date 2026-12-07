@@ -7,7 +7,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { AiBusyError, AiNotConfiguredError, AiTimeoutError, ANSWER_LIMITS, aiConfig, chatJson } from "./ai";
-import { adviceInAnswer, ASK_SYSTEM, askPrompt, NEED_FUND_FOR_MONEY, checkAiAnswer, checkTaxAnswer, classifyQuestion, isTaxQuestion, moneyAnswer, refusal, stockFacts, stocksInQuestion, TAX_SYSTEM, taxKnowledgeForModel, taxPrompt, type AskResponse } from "./ask";
+import { adviceInAnswer, ASK_SYSTEM, askPrompt, NEED_FUND_FOR_MONEY, checkAiAnswer, checkTaxAnswer, classifyQuestion, isTaxQuestion, moneyAnswer, refusal, stockFacts, stocksInQuestion, withStockSource, TAX_SYSTEM, taxKnowledgeForModel, taxPrompt, type AskResponse } from "./ask";
+import { bangkokToday } from "./nav";
 import { isNewsQuestion, NEWS_NOT_CONNECTED } from "./news";
 import { topicFacts, type RefItem } from "./reference";
 import { getStocks } from "./stocks";
@@ -105,13 +106,15 @@ async function answerFresh(funds: Fund[], question: string, topics: RefItem[]): 
     }
     if (pdfText.length > MAX_PDF_CHARS) pdfText = pdfText.slice(0, MAX_PDF_CHARS);
     // a stock named in the question: its real figures go along, to explain them (never to judge)
-    const stockList = stocksInQuestion(question, getStocks()).slice(0, 3).map(stockFacts);
+    const stocks = stocksInQuestion(question, getStocks()).slice(0, 3);
+    const stockList = stocks.map(stockFacts);
     // chosen reference topics: their figures go along with their date and status
     const topicList = topics.map(topicFacts);
     const facts = [...stockList, ...topicList];
     const prompt = askPrompt(funds, question, pdfText, stockList.map((f) => f.text).join("\n"), topicList.map((f) => f.text).join("\n"));
     const { data } = await chatJson(ASK_SYSTEM, prompt, ANSWER_LIMITS);
-    return checkAiAnswer(data, funds, pdfPages, question, facts);
+    // every answer the stock figures went into says their date and source (web and LINE alike)
+    return withStockSource(checkAiAnswer(data, funds, pdfPages, question, facts), stocks, bangkokToday());
   } catch (err) {
     if (err instanceof AiNotConfiguredError) return { kind: "not_configured", answer: NOT_CONFIGURED_ANSWER, refs: [] };
     console.error("[askService]", err instanceof Error ? `${err.name}: ${err.message}` : err);
