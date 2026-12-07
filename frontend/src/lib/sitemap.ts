@@ -58,6 +58,7 @@ export const SITEMAP: SiteGroup[] = [
       { href: "/glossary", label: "คำศัพท์", status: "working" },
       { href: "/checklist", label: "เช็กลิสต์ก่อนซื้อ", status: "working" },
       { href: "/red-flags", label: "สัญญาณเตือนกลโกง", status: "working" },
+      { href: "/live", label: "Live", status: "prototype" },
       { href: "/community", label: "Community", status: "prototype" },
     ],
   },

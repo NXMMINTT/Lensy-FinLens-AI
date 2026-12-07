@@ -1,83 +1,54 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { LineAddFriendButton, LINE_ADD_FRIEND_URL } from "@/components/brand/LineAddFriendButton";
-import { CommunityCard } from "@/components/finlens/CommunityCard";
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { PageHeader } from "@/components/finlens/app/PageHeader";
+import { CommunityJoin } from "@/components/finlens/community/CommunityJoin";
 import { LIVE_SESSIONS, upcoming } from "@/lib/live";
 
 export const metadata: Metadata = {
-  title: "Live & Community | FinLens AI",
-  description: "สาธิตการใช้เครื่องมือ FinLens และชุมชนผู้ใช้งาน เพื่อการเรียนรู้ ไม่ใช่คำแนะนำการลงทุน",
+  title: "Community | FinLens AI",
+  description: "ชุมชนผู้ใช้ FinLens เพื่อแลกเปลี่ยนความรู้ กติกาและขอบเขตเนื้อหาก่อนเข้าร่วม ไม่ใช่คำแนะนำการลงทุน",
 };
-
-/** The tools a live demo walks through: also a self-guided demo while no live is scheduled. */
-const DEMOS = [
-  { title: "เทียบกองทุน", text: "เลือก 2–4 กอง ดูตารางเทียบ และส่วนต่างค่าใช้จ่ายปีแรกเป็นบาท", href: "/compare" },
-  { title: "ดูทีละกอง", text: "เปิด Fund OneView แล้วไล่แท็บ ค่าธรรมเนียม ความเสี่ยง และที่มา", href: "/explain" },
-  { title: "Fee X-Ray", text: "เลื่อนผลตอบแทนและค่าใช้จ่ายที่สมมติ เห็นส่วนต่างจากการทบต้นทันที", href: "/calculator?cat=xray" },
-  { title: "ถาม Lensy", text: "ถามต่อจากกองที่เปิดดูอยู่ คำตอบบอกเลขหน้าเอกสาร", href: "/chat" },
-];
 
 export const dynamic = "force-dynamic";
 
+/**
+ * Community (brief V2 §4: what joining gives you, then the rules and the room). The rules and scope
+ * come before the LINE link (§5). Live demos moved to /live; the next session is linked from here. The CommunityCard
+ * (on the fund pages) leads here, to the rules.
+ */
 export default function CommunityPage() {
-  const sessions = upcoming(LIVE_SESSIONS);
-  const communityOpen = Boolean(process.env.NEXT_PUBLIC_LINE_COMMUNITY_URL?.trim()) || process.env.NODE_ENV !== "production";
+  const next = upcoming(LIVE_SESSIONS)[0];
+  const url = process.env.NEXT_PUBLIC_LINE_COMMUNITY_URL?.trim() || "";
 
   return (
     <AppShell>
-      <PageHeader label="Live & Community" title="ดูการใช้เครื่องมือจริง" mark="แล้วเรียนรู้ไปด้วยกัน" text="สาธิตเครื่องมือ FinLens แบบสด และชุมชนฟรีสำหรับแลกเปลี่ยนประสบการณ์ เพื่อการเรียนรู้เท่านั้น" pose="laptop" />
+      <PageHeader label="Community" title="ลงทุนแนวเดียวกัน" mark="เรียนรู้ไปด้วยกัน" text="ชุมชนฟรีสำหรับแลกเปลี่ยนประสบการณ์ เรื่องค่าธรรมเนียม ความเสี่ยง และการใช้เครื่องมือ อ่านกติกาก่อนเข้าร่วม" pose="heart" />
 
-      <section aria-labelledby="live-title" className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5 md:p-6">
-        <span className="text-[13px] font-bold uppercase tracking-wider text-brand">Live</span>
-        <h2 id="live-title" className="m-0 text-[22px] font-bold">
-          ตาราง Live สาธิตเครื่องมือ
-        </h2>
-        {sessions.length === 0 ? (
-          <div className="flex flex-col gap-3">
-            <p className="m-0 text-ink-body">ยังไม่มีตาราง Live รอบถัดไป เพิ่มเพื่อน LINE ของน้อง Lensy เพื่อรับประกาศเมื่อมีรอบใหม่</p>
-            {LINE_ADD_FRIEND_URL !== "#" && <LineAddFriendButton label="เพิ่มเพื่อน LINE รับประกาศ" className="self-start" />}
-          </div>
-        ) : (
-          <ul className="m-0 flex list-none flex-col gap-2 p-0">
-            {sessions.map((s) => (
-              <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line p-3.5">
-                <span className="flex flex-col">
-                  <b className="text-ink">{s.title}</b>
-                  <span className="text-[13.5px] text-ink-muted">
-                    {new Date(s.startsAt).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Bangkok" })} · {s.host}
-                  </span>
-                </span>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-bold text-brand">
-                  ดู Live ↗
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-3" aria-label="ประโยชน์ของการเข้าร่วม">
+        {[
+          ["ถามคนที่ใช้จริง", "แลกเปลี่ยนวิธีอ่าน Factsheet และใช้เครื่องมือ"],
+          ["รับประกาศ Live", "รู้ก่อนเมื่อมีรอบสาธิตเครื่องมือใหม่"],
+          ["ข้อมูลที่ตรวจสอบได้", "คุยด้วยตัวเลขที่บอกที่มาและวันที่"],
+        ].map(([t, d]) => (
+          <li key={t} className="flex flex-col gap-1 rounded-2xl border border-line bg-surface p-4">
+            <b className="text-ink">{t}</b>
+            <span className="text-[14px] text-ink-muted">{d}</span>
+          </li>
+        ))}
+      </ul>
 
-      <section aria-labelledby="demo-title" className="flex flex-col gap-3">
-        <h2 id="demo-title" className="m-0 text-[20px] font-bold">
-          ลองตามเองได้เลย
-        </h2>
-        <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
-          {DEMOS.map((d) => (
-            <li key={d.href}>
-              <Link href={d.href} className="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface p-4 text-ink no-underline transition hover:border-brand">
-                <b className="text-[16.5px]">{d.title}</b>
-                <span className="text-[14px] text-ink-muted">{d.text}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <CommunityJoin url={url} />
 
-      {communityOpen ? <CommunityCard /> : <p className="m-0 rounded-2xl border border-line bg-surface p-5 text-ink-body">ชุมชน LINE ของ FinLens ยังไม่เปิด จะประกาศผ่าน LINE ของน้อง Lensy</p>}
+      <p className="m-0 rounded-2xl border border-line bg-surface p-4 text-[14.5px] text-ink-body">
+        {next ? `Live รอบถัดไป: ${next.title}` : "ยังไม่มีตาราง Live รอบถัดไป"} ·{" "}
+        <Link href="/live" className="font-semibold text-brand">
+          ดูหน้า Live
+        </Link>
+      </p>
 
-      <p className="m-0 text-[13.5px] text-ink-muted">Live และชุมชนมีไว้เพื่อการศึกษา ไม่ให้คำแนะนำการลงทุนเฉพาะบุคคล ไม่ชักชวนซื้อขาย และไม่รับประกันผลตอบแทน</p>
+      <p className="m-0 text-[13.5px] text-ink-muted">ชุมชนมีไว้เพื่อการศึกษา ไม่ให้คำแนะนำการลงทุนเฉพาะบุคคล ไม่ชักชวนซื้อขาย และไม่รับประกันผลตอบแทน</p>
     </AppShell>
   );
 }

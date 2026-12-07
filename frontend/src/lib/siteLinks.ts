@@ -6,5 +6,6 @@ export const MORE_LINKS = [
   { href: "/indicators", label: "Indicator Store" },
   { href: "/pro", label: "Professional" },
   { href: "/pricing", label: "แพ็กเกจและราคา" },
-  { href: "/community", label: "Live & Community" },
+  { href: "/live", label: "Live" },
+  { href: "/community", label: "Community" },
 ] as const;

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Lensy } from "./Lensy";
 
 /** LINE OpenChat of FinLens Community; the card stays hidden on the live site until it is set. */
@@ -26,15 +28,14 @@ export function CommunityCard() {
           พบปะและแลกเปลี่ยนประสบการณ์กับผู้ที่สนใจกองทุนหรือแนวทางการลงทุนคล้ายกัน พูดคุยเรื่องความเสี่ยง ค่าธรรมเนียม และข้อมูลที่ตรวจสอบได้ ในชุมชนฟรีของ FinLens AI
         </p>
         {COMMUNITY_URL ? (
-          <a
-            href={COMMUNITY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          // the rules and scope come before the LINE room (brief V2 §5), so the card leads to them first
+          <Link
+            href="/community#join"
             className="mt-1 inline-flex min-h-[52px] items-center justify-center gap-2.5 self-stretch rounded-full bg-linegreen px-7 font-bold text-white no-underline shadow-[0_10px_24px_rgba(6,199,85,.3)] hover:bg-[#05B34C] sm:self-start"
           >
             <LineBubble />
-            เข้าร่วมชุมชนฟรีผ่าน LINE
-          </a>
+            อ่านกติกาแล้วเข้าร่วมชุมชนฟรี
+          </Link>
         ) : (
           <span className="mt-1 inline-flex min-h-[52px] items-center justify-center gap-2.5 self-stretch rounded-full bg-linegreen/50 px-7 font-bold text-white sm:self-start">
             <LineBubble />
