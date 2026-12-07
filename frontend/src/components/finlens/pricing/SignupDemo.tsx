@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { COMPLIANCE_DRAFT } from "@/lib/legal";
 import { ACCOUNT_TYPES, PAYMENTS_OFF, SIGNUP_CONSENTS } from "@/lib/payments";
-import { MEMBER_PLANS, memberPriceText, type Billing, type MemberPlanId } from "@/lib/plans";
+import { MEMBER_PLANS, memberPriceText, PROPOSAL_LABEL, type Billing, type MemberPlanId } from "@/lib/plans";
 
 /**
  * Signup demo (brief V2 §4–5): plan, account type, then Terms, Privacy and Marketing as separate
@@ -25,6 +25,7 @@ export function SignupDemo({ initialPlan }: { initialPlan: MemberPlanId }) {
     <div className="flex flex-col gap-5">
       <fieldset className="m-0 flex flex-col gap-2 rounded-2xl border border-line bg-surface p-5">
         <legend className="px-1 text-[17px] font-bold">1. แพ็กเกจ</legend>
+        <span className="self-start rounded-full bg-gold-soft px-2.5 py-0.5 text-[12px] font-bold text-gold-ink">{PROPOSAL_LABEL}</span>
         <div className="grid gap-2 sm:grid-cols-3">
           {paid.map((p) => (
             <label key={p.id} className={`flex min-h-[64px] cursor-pointer flex-col justify-center rounded-xl border px-4 py-2 ${plan === p.id ? "border-brand bg-brand-soft" : "border-line"}`}>

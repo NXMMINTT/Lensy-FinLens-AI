@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { PLANS, priceText, PRICE_PENDING } from "./plans";
@@ -54,5 +57,30 @@ describe("monthly / yearly", () => {
     const { MEMBER_PLANS, memberPriceText } = await import("./plans");
     const ent = MEMBER_PLANS.find((p) => p.id === "enterprise")!;
     expect(memberPriceText({ ...ent, yearly: 500000 }, "yearly")).toBe("฿500,000+ / ปี");
+  });
+});
+
+describe("price accuracy across the site (checklist 40)", () => {
+  const root = path.join(process.cwd(), "src");
+  const ui = (fs.readdirSync(root, { recursive: true }) as string[]).map(String).filter((f) => /\.tsx$/.test(f) && !/\.test\./.test(f));
+
+  it("no page types a price by hand: every paid price comes from lib/plans.ts", () => {
+    for (const f of ui) {
+      const s = fs.readFileSync(path.join(root, f), "utf8");
+      expect(s, f).not.toMatch(/฿\s?[1-9]|\b(2,?490|4,?990|49,?000)\b/);
+    }
+  });
+
+  it("every page that shows a member price also shows 'ราคาข้อเสนอ ยังไม่เปิดขาย'", () => {
+    const showing = ui.filter((f) => fs.readFileSync(path.join(root, f), "utf8").includes("memberPriceText("));
+    expect(showing.length).toBeGreaterThan(0);
+    for (const f of showing) expect(fs.readFileSync(path.join(root, f), "utf8"), f).toContain("{PROPOSAL_LABEL}");
+  });
+
+  it("checkout shows the same price as the pricing page for each plan and period", async () => {
+    const { MEMBER_PLANS, memberPriceText, PRICE_PENDING } = await import("./plans");
+    const checkout = fs.readFileSync(path.join(root, "app", "(site)", "checkout", "page.tsx"), "utf8");
+    expect(checkout).toMatch(/memberPriceText\(plan, billing\)/);
+    for (const p of MEMBER_PLANS.filter((x) => x.id !== "free")) expect(memberPriceText(p, "yearly")).toContain(PRICE_PENDING);
   });
 });
