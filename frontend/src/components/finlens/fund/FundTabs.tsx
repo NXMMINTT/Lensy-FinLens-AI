@@ -69,8 +69,10 @@ export function FundTabs({ tabs, aliases = {} }: { tabs: FundTab[]; aliases?: Re
           );
         })}
       </div>
+      {/* a panel not shown gets the hidden attribute and the "hidden" class: a display class such as
+          "flex" would override the attribute alone and show every panel at once */}
       {tabs.map((t) => (
-        <div key={t.id} id={`panel-${t.id}`} role="tabpanel" aria-labelledby={`tab-${t.id}`} hidden={t.id !== active} className="flex flex-col gap-6">
+        <div key={t.id} id={`panel-${t.id}`} role="tabpanel" aria-labelledby={`tab-${t.id}`} hidden={t.id !== active} className={t.id === active ? "flex flex-col gap-6" : "hidden"}>
           {t.content}
         </div>
       ))}
