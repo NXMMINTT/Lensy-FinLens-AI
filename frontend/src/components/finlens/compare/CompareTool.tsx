@@ -15,6 +15,7 @@ import { DataStatusBadge } from "../app/DataStatusBadge";
 import { SampleBadge } from "../SampleBadge";
 import { Icon } from "../Icon";
 import { Lensy } from "../Lensy";
+import { CompareOverview } from "./CompareOverview";
 import { CostChart, SERIES_COLORS, type ChartRow, type ChartSeries } from "./CostChart";
 import { searchFunds } from "@/lib/fundSearch";
 import { MAX_COMPARE_FUNDS } from "@/lib/limits";
@@ -434,6 +435,9 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
 
       {mode === "fees" && (
         <>
+      {/* the funds side by side and the first-year gap in baht (brief 02) */}
+      <CompareOverview funds={chosen.map((c) => c.fund)} />
+
       {/* fee table: phones get one card per fund stacked down the page (the same for 2, 3 or 4 funds);
           sm and up get the side-by-side table */}
       <section aria-labelledby="table-title" className="rounded-[24px] border border-line bg-surface">

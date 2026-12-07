@@ -61,6 +61,13 @@ export type CompareFund = {
   frontEndRate: number | null;
   backEndRate: number | null;
   status: DataStatus;
+  /** The fund at a glance for the comparison table (as written in the documents; null = not stated). */
+  overview: {
+    type: Sourced<string>;
+    masterFundName: Sourced<string>;
+    riskLevel: Sourced<number>;
+    pastReturns: Fund["pastReturns"];
+  };
 };
 
 /* Order = how the table reads: buy, hold, sell, switch. Management fee and other expenses are part
@@ -96,6 +103,7 @@ export function toCompareFund(f: Fund): CompareFund {
     frontEndRate: rate(f.fees.frontEnd),
     backEndRate: rate(f.fees.backEnd),
     status: fundDataStatus(f),
+    overview: { type: f.type, masterFundName: f.masterFundName, riskLevel: f.riskLevel, pastReturns: f.pastReturns },
   };
 }
 
@@ -115,3 +123,4 @@ export function pickInitialCodes(all: CompareFund[], param: string | undefined, 
   const rest = all.map((f) => f.code).filter((c) => !unique.includes(c));
   return [...unique, ...rest].slice(0, Math.min(Math.max(min, unique.length), all.length));
 }
+

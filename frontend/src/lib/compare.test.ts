@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { pickInitialCodes, toCompareFund } from "./compare";
+import { firstYearCostGap } from "./costGap";
 import { getFund } from "./funds";
 
 const g = getFund("SAMPLE-GLOBAL")!;
@@ -73,5 +74,26 @@ describe("pickInitialCodes", () => {
     expect(pickInitialCodes(all, undefined, 1)).toEqual(["A", "B"]); // starts with the two featured funds
     expect(pickInitialCodes(all, undefined, 1, 1)).toEqual(["A"]);
     expect(pickInitialCodes(all, "b,c", 1)).toEqual(["B", "C"]);
+  });
+});
+
+describe("firstYearCostGap", () => {
+  it("is amount × the cost-rate gap, each side rounded to whole baht first", () => {
+    expect(firstYearCostGap(100_000, [{ annualCostRate: 0.012 }, { annualCostRate: 0.0055 }])).toBe(650);
+    expect(firstYearCostGap(100_000, [{ annualCostRate: 0.0209 }, { annualCostRate: 0.0067 }, { annualCostRate: 0.01 }])).toBe(1420);
+  });
+  it("leaves out funds without a total and needs two", () => {
+    expect(firstYearCostGap(100_000, [{ annualCostRate: 0.012 }, { annualCostRate: null }])).toBeNull();
+    expect(firstYearCostGap(50_000, [{ annualCostRate: null }, { annualCostRate: 0.01 }, { annualCostRate: 0.02 }])).toBe(500);
+  });
+});
+
+describe("toCompareFund overview", () => {
+  it("carries the fund's type, risk level and past returns as written", () => {
+    const f = getFund("KFUS-A")!;
+    const c = toCompareFund(f);
+    expect(c.overview.type).toEqual(f.type);
+    expect(c.overview.riskLevel).toEqual(f.riskLevel);
+    expect(c.overview.pastReturns).toEqual(f.pastReturns);
   });
 });

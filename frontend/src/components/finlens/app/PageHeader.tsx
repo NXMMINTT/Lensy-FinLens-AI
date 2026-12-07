@@ -22,7 +22,7 @@ export function PageHeader({
   badge?: React.ReactNode;
 }) {
   return (
-    <header className="force-light flex items-center justify-between gap-6 rounded-[24px] bg-gradient-to-br from-brand to-brand-dark px-5 py-5 text-white sm:rounded-[28px] sm:px-6 sm:py-7 md:px-10 md:py-8">
+    <header className="force-light flex items-center justify-between gap-6 rounded-[24px] bg-gradient-to-br from-navy to-brand-dark px-5 py-5 text-white sm:rounded-[28px] sm:px-6 sm:py-7 md:px-10 md:py-8">
       <div className="flex min-w-0 max-w-[760px] flex-col gap-1.5 sm:gap-2.5">
         <span className="flex flex-wrap items-center gap-2 text-[13px] font-semibold text-[#BDF08A] sm:text-[14px]">
           {label}
