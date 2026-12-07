@@ -115,7 +115,7 @@
 - **พิมพ์ "เทียบ A กับ B"** (2–4 กอง) → การ์ดเทียบ (แถบต้นทุนของแต่ละกอง และส่วนต่างเป็นบาท) ตามด้วยการ์ดกองแต่ละกองที่เลื่อนซ้ายขวาได้
 - **พิมพ์คำถาม** → คำตอบแบบเดียวกับหน้าแชตบนเว็บ เป็นการ์ดที่หัวและท่าน้อง Lensy เปลี่ยนตามประเภทคำตอบ (อธิบาย / คำนวณเป็นบาท / ปฏิเสธคำขอคำแนะนำ / ระบบไม่ว่าง) ที่มาแสดงเป็นรายการพร้อมเลขหน้า
 - **เมนูล่างแชต 8 ปุ่ม:** ค่าใช้จ่าย · เทียบกองทุน · ความเสี่ยง · คำนวณ · ถามน้อง Lensy · ดูทีละกอง · คลังศัพท์ · กลโกงต้องระวัง (ปุ่มที่เปิดเว็บเปิดผ่าน LIFF ใน LINE)
-- **ปุ่ม Community (เตรียมไว้ ยังไม่ตั้งจริง):** `scripts/line-richmenu.ts` เพิ่มปุ่มที่ 9 ในแถวล่าง เปิดหน้า `/community` บนเว็บ ใช้บัญชี Lensy AI เดิม ไม่สร้าง OA ใหม่ ทีมต้องรัน `npm run line:richmenu` ดูรูปก่อน แล้วค่อยรัน `npm run line:richmenu -- --apply` เอง
+- **ปุ่ม Community (เตรียมไว้ ยังไม่ตั้งจริง):** `scripts/line-richmenu.ts` เพิ่มปุ่มที่ 9 ในแถวล่าง เปิดหน้า `/community` บนเว็บ ใช้บัญชี Lensy AI เดิม ไม่สร้าง OA ใหม่ ทีมต้องรัน `npm run line:richmenu` ดูรูปก่อน แล้วค่อยรัน `npm run line:richmenu -- --apply` เอง **ห้ามรัน `--apply` จนกว่าหน้า `/community` จะขึ้นบนเว็บจริง (production) แล้ว** ไม่อย่างนั้นปุ่มนี้จะพาผู้ใช้ LINE ไปหน้า 404
 
 ---
 
@@ -196,7 +196,7 @@ npm run build
 1. **Messaging API channel:** Webhook URL = `https://<เว็บ>/api/line/webhook` → Verify → เปิด Use webhook
 2. **LINE Official Account Manager:** ปิด Auto-reply และ Greeting messages
 3. **LINE Login channel → LIFF:** Endpoint URL และ Callback URL = `https://<เว็บ>`, Scope `openid` + `profile`, Size Full
-4. เมนูล่างแชต: `npm run line:richmenu` (ดูรูป) และ `npm run line:richmenu -- --apply` (ตั้งจริง)
+4. เมนูล่างแชต: `npm run line:richmenu` (ดูรูป) และ `npm run line:richmenu -- --apply` (ตั้งจริง) เมนูตอนนี้มีปุ่ม Community ที่เปิด `/community` **ห้ามรัน `--apply` จนกว่าหน้า `/community` จะขึ้นบน production แล้ว** (ตรวจได้โดยเปิด `https://<เว็บ>/community` ต้องไม่ใช่ 404)
 5. เปลี่ยนการ์ดแล้ว: `npm run line:validate` ให้ LINE ตรวจรูปแบบ (ไม่ได้ส่งข้อความหาใคร)
 
 ## เดโม
