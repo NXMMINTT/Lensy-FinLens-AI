@@ -25,6 +25,7 @@ import { useEffect, useState } from "react";
 
 import { LINE_ADD_FRIEND_URL } from "@/components/brand/LineAddFriendButton";
 import { LineIcon } from "@/components/ui/LineIcon";
+import { MORE_LINKS } from "@/lib/siteLinks";
 import { useTheme } from "@/lib/theme";
 
 import { LensyFace } from "./Lensy";
@@ -199,6 +200,21 @@ function MobileMenu({
               </li>
             );
           })}
+        </ul>
+
+        <ul className="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="หน้าอื่น ๆ">
+          {MORE_LINKS.map((n) => (
+            <li key={n.href}>
+              <Link
+                href={n.href}
+                onClick={onClose}
+                aria-current={current(n.href)}
+                className="inline-flex min-h-[40px] items-center rounded-full border border-line px-3.5 text-[14px] font-semibold text-ink-body no-underline hover:border-brand hover:text-brand aria-[current=page]:border-brand aria-[current=page]:text-brand"
+              >
+                {n.label}
+              </Link>
+            </li>
+          ))}
         </ul>
 
         {/* theme and sign in / out sit at the bottom of the screen */}

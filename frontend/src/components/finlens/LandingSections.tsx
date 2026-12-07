@@ -1,5 +1,6 @@
 import { Briefcase, Info } from "lucide-react";
 import Image from "next/image";
+import { MORE_LINKS } from "@/lib/siteLinks";
 import Link from "next/link";
 import { LineAddFriendButton } from "@/components/brand/LineAddFriendButton";
 import { GLOSSARY } from "@/lib/glossary";
@@ -456,6 +457,13 @@ export function LandingFooter() {
           ความเป็นส่วนตัว
         </Link>
       </div>
+      <nav aria-label="หน้าอื่น ๆ" className="mx-auto flex max-w-[1200px] flex-wrap gap-x-5 gap-y-2 px-5 pb-5 text-[14px] md:px-6">
+        {MORE_LINKS.map((n) => (
+          <Link key={n.href} href={n.href} className="font-semibold text-ink-body no-underline hover:text-brand">
+            {n.label}
+          </Link>
+        ))}
+      </nav>
       <div className="border-t border-line-subtle">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4 text-[13px] text-ink-faint md:px-6">
           <span>© 2026 FinLens AI</span>
