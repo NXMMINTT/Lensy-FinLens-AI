@@ -17,6 +17,7 @@ import { Icon } from "../Icon";
 import { Lensy } from "../Lensy";
 import { CompareOverview } from "./CompareOverview";
 import { feeBreakdown } from "@/lib/feeBreakdown";
+import { fundLinks } from "@/lib/fundLinks";
 import { CostChart, SERIES_COLORS, type ChartRow, type ChartSeries } from "./CostChart";
 import { searchFunds } from "@/lib/fundSearch";
 import { MAX_COMPARE_FUNDS } from "@/lib/limits";
@@ -377,7 +378,9 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
             <article key={x.code} className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-5">
               <div className="flex items-center gap-2 font-semibold">
                 <Swatch slot={x.slot} />
-                {x.fund.nameTh}
+                <Link href={fundLinks.page(x.code, "fees")} className="text-ink no-underline hover:text-brand">
+                  {x.fund.nameTh}
+                </Link>
               </div>
               {x.r ? (
                 <>

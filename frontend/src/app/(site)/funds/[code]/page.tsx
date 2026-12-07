@@ -18,6 +18,7 @@ import { toCompareFund } from "@/lib/compare";
 import { fundDataStatus, thaiDate } from "@/lib/dataStatus";
 import { ESTIMATE_NOTE, MASTER_COST_NOTE, NOT_FOUND, NOT_IN_DOCS, REBATE_LABEL, totalCostLabel } from "@/lib/disclaimer";
 import { SOURCE_LABEL, sourceRef } from "@/lib/sources";
+import { fundLinks } from "@/lib/fundLinks";
 import { factsheetUrl, getFund, getVerifiedFunds } from "@/lib/funds";
 import { baht, docPct, pct } from "@/lib/money";
 import { REFERENCE_ACCESSED, referenceForFund, toRefCard } from "@/lib/reference";
@@ -114,13 +115,13 @@ export default async function FundPage({ params }: Props) {
         <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:items-end">
           <WatchButton code={f.code} seen={{ asOf: f.asOfDate.value, cost: total, risk: f.riskLevel.value }} />
           <Link
-            href={`/chat?fund=${encodeURIComponent(f.code)}`}
+            href={fundLinks.ask([f.code])}
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand px-5 font-bold text-white no-underline hover:bg-brand-dark"
           >
             ถามน้อง Lensy เรื่องกองนี้
           </Link>
           <Link
-            href={`/compare?funds=${encodeURIComponent([f.code, otherCode].filter(Boolean).join(","))}`}
+            href={fundLinks.compare([f.code, otherCode].filter((c): c is string => Boolean(c)))}
             className="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-brand px-5 font-bold text-brand no-underline hover:bg-brand-soft"
           >
             เทียบค่าธรรมเนียมกับกองอื่น
@@ -201,7 +202,7 @@ export default async function FundPage({ params }: Props) {
                       ความเสี่ยง →
                     </a>
                     <Link
-                      href={`/calculator?funds=${encodeURIComponent(f.code)}`}
+                      href={fundLinks.calculator([f.code])}
                       className="rounded-full border border-line px-3.5 py-1.5 font-semibold text-brand no-underline hover:border-brand"
                     >
                       คำนวณเป็นบาท →
@@ -360,10 +361,10 @@ export default async function FundPage({ params }: Props) {
                       </li>
                     ))}
                   </ul>
-                  <Link href={`/calculator?funds=${encodeURIComponent(f.code)}`} className="mt-3 inline-block font-bold text-brand underline-offset-4 hover:underline">
+                  <Link href={fundLinks.calculator([f.code])} className="mt-3 inline-block font-bold text-brand underline-offset-4 hover:underline">
                     ดูเป็นเงินบาทตามจำนวนปี →
                   </Link>
-            <Link href={`/calculator?cat=xray&fund=${encodeURIComponent(f.code)}`} className="mt-3 ml-4 inline-block font-bold text-brand underline-offset-4 hover:underline">
+            <Link href={fundLinks.feeXRay(f.code)} className="mt-3 ml-4 inline-block font-bold text-brand underline-offset-4 hover:underline">
               ลองปรับสมมติฐานเอง (Fee X-Ray) →
             </Link>
                 </Card>
@@ -423,7 +424,7 @@ export default async function FundPage({ params }: Props) {
                   <p className="m-0 mt-2 text-ink-body">ยังไม่ได้เชื่อมแหล่งข่าว จึงยังไม่มีข่าวของกองนี้ ข่าวที่จะแสดงต้องมีแหล่งที่มา เวลาเผยแพร่ และสิทธิการใช้งาน</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Link
-                      href={`/news?fund=${encodeURIComponent(f.code)}`}
+                      href={fundLinks.news(f.code)}
                       className="inline-flex min-h-[44px] items-center rounded-full border-2 border-brand px-5 font-bold text-brand no-underline hover:bg-brand-soft"
                     >
                       ไปหน้าข่าว

@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import type { CompareFund } from "@/lib/compare";
 import { firstYearCostGap } from "@/lib/costGap";
+import { fundLinks } from "@/lib/fundLinks";
 import { thaiDate } from "@/lib/dataStatus";
 import { NOT_IN_DOCS, totalCostLabel } from "@/lib/disclaimer";
 import { baht, docPct, pct } from "@/lib/money";
@@ -102,7 +104,9 @@ export function CompareOverview({ funds }: { funds: CompareFund[] }) {
               {funds.map((f, i) => (
                 <th key={f.code} className="p-2.5 align-top">
                   <span className="block text-[12px] font-semibold text-ink-muted">กองทุนที่ {i + 1}</span>
-                  <span className="block font-bold text-ink">{f.code}</span>
+                  <Link href={fundLinks.page(f.code)} className="block font-bold text-ink underline-offset-4 hover:text-brand hover:underline">
+                    {f.code}
+                  </Link>
                   <span className="line-clamp-2 text-[12.5px] font-normal leading-snug text-ink-muted">{f.nameTh}</span>
                 </th>
               ))}
