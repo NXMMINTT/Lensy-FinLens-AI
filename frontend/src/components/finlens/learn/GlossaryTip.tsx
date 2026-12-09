@@ -56,7 +56,7 @@ export function GlossaryTip({ id, label }: { id: string; label?: string }) {
           id={panelId}
           role="dialog"
           aria-label={term.term}
-          className="absolute left-1/2 top-full z-40 mt-2 flex w-[min(300px,80vw)] -translate-x-1/2 flex-col gap-1.5 rounded-2xl border border-line bg-surface p-3.5 text-left text-[14px] font-normal leading-relaxed text-ink-body shadow-[0_12px_32px_rgba(16,59,46,.18)]"
+          className="absolute left-1/2 top-full z-40 mt-2 flex w-[min(300px,80vw)] -translate-x-1/2 flex-col gap-1.5 rounded-2xl border border-line bg-surface p-3.5 text-left text-[14px] font-normal leading-relaxed text-ink-body shadow-[0_12px_32px_rgb(var(--shadow)/.18)]"
         >
           <b className="text-[15px] text-ink">
             {term.term}

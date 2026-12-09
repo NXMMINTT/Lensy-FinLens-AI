@@ -45,7 +45,7 @@ export function FundTabs({ tabs, aliases = {} }: { tabs: FundTab[]; aliases?: Re
         ref={listRef}
         role="tablist"
         aria-label="ข้อมูลของกองนี้"
-        className="sticky top-[72px] z-10 -mx-4 flex gap-1 overflow-x-auto border-b border-line bg-cloud/95 px-4 backdrop-blur [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden"
+        className="sticky top-[72px] z-10 -mx-4 flex gap-1 overflow-x-auto border-b border-line bg-page/95 px-4 backdrop-blur [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {tabs.map((t, i) => {
           const on = t.id === active;

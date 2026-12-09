@@ -3,8 +3,6 @@ import Link from "next/link";
 import { ROOM_STATUS_LABEL, roomHref } from "@/lib/community";
 import { publicRooms } from "@/lib/communityRooms";
 
-import { Lensy } from "./Lensy";
-
 /** The fund pages lead to Fund Club (brief V3 §3: หน้ากองทุน → เข้าร่วม Fund Club). */
 const ROOM_ID = "fund-club";
 
@@ -24,11 +22,11 @@ export function CommunityCard() {
   return (
     <section
       aria-labelledby="community-title"
-      className="relative overflow-hidden rounded-2xl border border-brand/15 bg-gradient-to-br from-brand-soft via-brand-tint to-surface px-6 py-7 md:px-9 md:py-8"
+      className="relative overflow-hidden rounded-card border border-brand/15 bg-gradient-to-br from-brand-soft via-brand-tint to-surface px-6 py-7 md:px-9 md:py-8"
     >
       <div className="relative flex max-w-[600px] flex-col gap-3">
         <span className="text-[13px] font-bold uppercase tracking-wider text-brand">FinLens Community</span>
-        <h2 id="community-title" className="m-0 text-[24px] font-bold leading-snug text-ink md:text-[30px]">
+        <h2 id="community-title" className="m-0 text-[28px] font-bold leading-snug text-ink md:text-[32px]">
           <span className="whitespace-nowrap">ลงทุนแนวเดียวกัน</span> <span className="whitespace-nowrap">เรียนรู้ไปด้วยกัน</span>
         </h2>
         <p className="m-0 text-[16px] leading-relaxed text-ink-body">
@@ -40,18 +38,15 @@ export function CommunityCard() {
         {/* the rules and scope come before the LINE room (brief V2 §5), so the card leads to them first */}
         <Link
           href={roomHref(room.id)}
-          className="mt-1 inline-flex min-h-[52px] items-center justify-center gap-2.5 self-stretch rounded-full bg-linegreen px-7 font-bold text-white no-underline shadow-[0_10px_24px_rgba(6,199,85,.3)] hover:bg-[#05B34C] sm:self-start"
+          className="mt-1 inline-flex min-h-[52px] items-center justify-center gap-2.5 self-stretch rounded-full bg-linegreen px-7 font-bold text-obsidian no-underline hover:bg-linegreen-hover sm:self-start"
         >
           <LineBubble />
           เข้าร่วม {room.name}
         </Link>
-        <p className="m-0 text-[13.5px] leading-relaxed text-ink-muted">
+        <p className="m-0 text-[14px] leading-relaxed text-ink-muted">
           ชุมชนนี้มีไว้เพื่อการศึกษาและแลกเปลี่ยนความคิดเห็น ไม่ให้คำแนะนำการลงทุนเฉพาะบุคคล ไม่รับบริหารเงินลงทุน และไม่รับประกันผลตอบแทน
         </p>
       </div>
-      <span aria-hidden="true" className="absolute bottom-0 right-6 hidden md:block">
-        <Lensy pose="heart" size={170} />
-      </span>
     </section>
   );
 }

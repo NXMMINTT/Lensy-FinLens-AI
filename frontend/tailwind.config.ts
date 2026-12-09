@@ -1,10 +1,8 @@
 import type { Config } from "tailwindcss";
 
-// FinLens 2.0 design system: Forest Green #103B2E (header / hero) · Primary Green #087653 (main buttons)
-// · Soft Mint #E7F5ED (key figures) · Cloud #F4F7F5 (page) · Muted Gold #B38135 (Professional) · Dark Ink #153B31 (text).
-// Mascot accents kept: #54D110.
-// Colors that change in dark mode read a CSS variable set in globals.css (:root = light, html.dark = dark),
-// so every utility — including opacity variants like bg-brand-soft/60 — switches together.
+// Every colour, font, radius and duration comes from docs/theme-v5.css (FinLens v5), never a hex here.
+// Colours that change between light and dark read a CSS variable, so every utility — including
+// opacity variants like bg-brand-soft/60 — switches together (html.dark, or .theme-dark on a block).
 const themed = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
 const config: Config = {
@@ -15,15 +13,20 @@ const config: Config = {
       colors: {
         // Card / panel background. Use bg-white only for things that must stay white (logo tiles).
         surface: themed("surface"),
-        navy: "#103B2E",
-        // page background (Cloud in light mode)
-        cloud: themed("page"),
-        // Professional services
-        gold: { DEFAULT: "#B38135", dark: "#8F6629", soft: themed("gold-soft"), ink: themed("gold-ink") },
+        // page background: white on data pages, obsidian in dark mode
+        page: themed("page"),
+        // fixed v5 palette (same in both modes)
+        obsidian: themed("v5-obsidian"),
+        navy: themed("v5-navy"),
+        scarlet: themed("v5-scarlet"),
+        cloud: themed("v5-cloud"),
+        // Champagne Gold: Professional and partner areas only
+        gold: { DEFAULT: themed("v5-gold"), dark: themed("v5-gold-hover"), soft: themed("gold-soft"), ink: themed("gold-ink") },
         brand: {
-          DEFAULT: "#087653",
-          dark: "#065E42",
-          light: "#54D110",
+          // Action Red: main buttons (white text); dark = its hover
+          DEFAULT: themed("brand"),
+          dark: themed("brand-hover"),
+          light: themed("brand-light"),
           soft: themed("brand-soft"),
           tint: themed("brand-tint"),
         },
@@ -43,27 +46,38 @@ const config: Config = {
           subtle: themed("line-subtle"),
         },
         sun: {
-          DEFAULT: "#FFC83D",
+          DEFAULT: themed("sun"),
           soft: themed("sun-soft"),
           ink: themed("sun-ink"),
         },
-        chat: "#9BE07A",
-        linegreen: "#06C755",
-        // DEFAULT is for text on surfaces; solid is a button/badge fill under white text.
-        income: { DEFAULT: themed("income"), solid: "#12804F" },
-        expense: { DEFAULT: themed("expense"), solid: "#B42318" },
+        chat: { DEFAULT: themed("chat"), fg: themed("chat-fg") },
+        linegreen: { DEFAULT: themed("v5-line-green"), hover: themed("v5-line-green-hover") },
+        // Profit / loss: always with ↑ / ↓. DEFAULT is for text on surfaces; solid is a fill under white text.
+        income: { DEFAULT: themed("income"), solid: themed("v5-profit") },
+        expense: { DEFAULT: themed("expense"), solid: themed("v5-loss") },
         // Status tiles: soft = background, line = border / icon chip, ink = text on soft.
         success: { soft: themed("success-soft"), line: themed("success-line"), ink: themed("success-ink") },
         danger: { soft: themed("danger-soft"), line: themed("danger-line"), ink: themed("danger-ink") },
+        shadow: themed("shadow"),
       },
-      // Brand green is too dark to read as text on dark surfaces, but bg-brand buttons keep it.
+      // Action Red text is lighter in dark mode so it keeps 4.5:1 (see --brand-fg).
       textColor: {
         brand: { DEFAULT: themed("brand-fg") },
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         heading: ["var(--font-heading)", "var(--font-sans)", "system-ui", "sans-serif"],
-        hand: ["var(--font-hand)", "var(--font-sans)", "cursive"],
+        logo: ["var(--font-logo)"],
+      },
+      borderRadius: {
+        card: "var(--radius-card)",
+        btn: "var(--radius-btn)",
+      },
+      transitionDuration: {
+        DEFAULT: "var(--motion-fast)",
+        fast: "var(--motion-fast)",
+        base: "var(--motion-base)",
+        slow: "var(--motion-slow)",
       },
       keyframes: {
         wiggle: { "0%,100%": { transform: "rotate(-3deg)" }, "50%": { transform: "rotate(3deg)" } },
@@ -76,7 +90,7 @@ const config: Config = {
         wiggle: "wiggle .5s ease-in-out 2",
         bob: "bob 4s ease-in-out infinite",
         marquee: "marquee 40s linear infinite",
-        pop: "pop .35s ease-out both",
+        pop: "pop var(--motion-slow) ease-out both",
         typing: "typing 1s ease-in-out infinite",
       },
     },

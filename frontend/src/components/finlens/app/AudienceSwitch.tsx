@@ -17,7 +17,7 @@ export function AudienceSwitch({ className = "" }: { className?: string }) {
       <Link href="/funds" aria-current={pro ? undefined : "page"} className={`${half} ${pro ? "text-ink-muted hover:text-brand" : "bg-surface text-brand shadow-sm"}`}>
         Investor
       </Link>
-      <Link href="/pro" aria-current={pro ? "page" : undefined} className={`${half} ${pro ? "bg-gold text-white shadow-sm" : "text-ink-muted hover:text-gold-dark"}`}>
+      <Link href="/pro" aria-current={pro ? "page" : undefined} className={`${half} ${pro ? "bg-gold text-obsidian shadow-sm" : "text-ink-muted hover:text-gold-ink"}`}>
         Professional
       </Link>
     </nav>

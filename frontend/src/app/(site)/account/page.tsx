@@ -36,8 +36,8 @@ export default async function AccountPage() {
   if (!session) {
     return (
       <AppShell>
-        <PageHeader label="บัญชีสมาชิก" title="สิทธิของคุณ" mark="ในที่เดียว" text="เข้าสู่ระบบด้วย LINE เพื่อดูสิทธิสมาชิกและจัดการบัญชี" pose="shield" />
-        <EmptyState title="ยังไม่ได้เข้าสู่ระบบ" text="FinLens ใช้บัญชี LINE เป็นบัญชีสมาชิก ไม่ต้องตั้งรหัสผ่านใหม่" pose="shield" action={{ href: "/login?next=/account", label: "เข้าสู่ระบบด้วย LINE" }} />
+        <PageHeader label="บัญชีสมาชิก" title="สิทธิของคุณ" mark="ในที่เดียว" text="เข้าสู่ระบบด้วย LINE เพื่อดูสิทธิสมาชิกและจัดการบัญชี" />
+        <EmptyState title="ยังไม่ได้เข้าสู่ระบบ" text="FinLens ใช้บัญชี LINE เป็นบัญชีสมาชิก ไม่ต้องตั้งรหัสผ่านใหม่" action={{ href: "/login?next=/account", label: "เข้าสู่ระบบด้วย LINE" }} />
       </AppShell>
     );
   }
@@ -52,7 +52,7 @@ export default async function AccountPage() {
 
   return (
     <AppShell>
-      <PageHeader label="บัญชีสมาชิก" title="สิทธิของคุณ" mark="ในที่เดียว" text="สิทธิสมาชิกปัจจุบัน การเชื่อมต่อ LINE และการจัดการบัญชี สิทธิตรวจจากเซิร์ฟเวอร์ทุกครั้ง" pose="shield" />
+      <PageHeader label="บัญชีสมาชิก" title="สิทธิของคุณ" mark="ในที่เดียว" text="สิทธิสมาชิกปัจจุบัน การเชื่อมต่อ LINE และการจัดการบัญชี สิทธิตรวจจากเซิร์ฟเวอร์ทุกครั้ง" />
 
       <section aria-labelledby="rights-title" className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5 md:p-6">
         <h2 id="rights-title" className="m-0 text-[20px] font-bold">

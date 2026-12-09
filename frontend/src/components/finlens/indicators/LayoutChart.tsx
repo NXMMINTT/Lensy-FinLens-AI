@@ -15,14 +15,14 @@ export function LayoutChart({ className = "" }: { className?: string }) {
   const line = PATH.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
   return (
     <figure className={`m-0 flex flex-col gap-2 ${className}`}>
-      <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label="ภาพจำลองเพื่อกำหนด Layout ไม่ใช่ข้อมูลตลาด" className="w-full rounded-2xl bg-navy">
+      <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label="ภาพจำลองเพื่อกำหนด Layout ไม่ใช่ข้อมูลตลาด" className="w-full rounded-card bg-navy">
         {[30, 70, 110].map((g) => (
-          <line key={g} x1="10" x2={w - 10} y1={g} y2={g} stroke="rgba(255,255,255,.08)" />
+          <line key={g} x1="10" x2={w - 10} y1={g} y2={g} className="stroke-cloud/10" />
         ))}
-        <path d={`${line} L${x(PATH.length - 1)},145 L${x(0)},145 Z`} fill="rgba(84,209,16,.12)" />
-        <path d={line} fill="none" stroke="#54D110" strokeWidth="2.5" strokeLinejoin="round" />
+        <path d={`${line} L${x(PATH.length - 1)},145 L${x(0)},145 Z`} className="fill-gold/10" />
+        <path d={line} fill="none" strokeWidth="2.5" strokeLinejoin="round" className="stroke-gold" />
         {PATH.map((v, i) => (
-          <rect key={i} x={x(i) - 6} y={190 - ((v * 7) % 30) - 8} width="12" height={((v * 7) % 30) + 8} rx="2" fill={i % 3 === 0 ? "rgba(179,129,53,.75)" : "rgba(255,255,255,.22)"} />
+          <rect key={i} x={x(i) - 6} y={190 - ((v * 7) % 30) - 8} width="12" height={((v * 7) % 30) + 8} rx="2" className={i % 3 === 0 ? "fill-gold/75" : "fill-cloud/20"} />
         ))}
       </svg>
       <figcaption className="text-[12.5px] text-ink-muted">ภาพจำลองเพื่อกำหนด Layout เท่านั้น ไม่ใช่ข้อมูลตลาด และไม่ใช่ผลของ Trinity Indicator</figcaption>

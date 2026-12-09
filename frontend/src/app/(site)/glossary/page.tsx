@@ -25,7 +25,6 @@ export default function GlossaryPage() {
         title="ศัพท์ในเอกสารกองทุน"
         mark="แบบเข้าใจง่าย"
         text="คำที่เจอบ่อยใน Factsheet และหนังสือชี้ชวน อธิบายเป็นภาษาง่าย ๆ อ่านเรียงไปหรือข้ามไปหมวดที่สงสัยได้เลยค่ะ"
-        pose="question"
       />
 
       <div className="mx-auto flex w-full max-w-[760px] flex-col gap-10">
@@ -47,7 +46,7 @@ export default function GlossaryPage() {
 
         {GLOSSARY.map((g, i) => (
           <section key={g.title} id={`group-${i}`} aria-labelledby={`group-${i}-title`} className="flex scroll-mt-24 flex-col">
-            <h2 id={`group-${i}-title`} className="m-0 flex items-baseline gap-3 border-b-2 border-brand/20 pb-3 text-[24px] font-bold md:text-[28px]">
+            <h2 id={`group-${i}-title`} className="m-0 flex items-baseline gap-3 border-b-2 border-brand/20 pb-3 text-[28px] font-bold md:text-[32px]">
               <span className="text-brand/60 tabular-nums">{i + 1}</span>
               {g.title}
             </h2>
@@ -59,12 +58,12 @@ export default function GlossaryPage() {
                     {t.en && <span className="text-[14px] text-ink-muted">{t.en}</span>}
                   </dt>
                   <dd className="m-0 mt-2 flex flex-col gap-2.5">
-                    <p className="m-0 text-[16.5px] leading-[1.8] text-ink-body">{t.text}</p>
+                    <p className="m-0 text-[16px] leading-[1.8] text-ink-body">{t.text}</p>
                     {t.tip &&
                       (() => {
                         const [label, text] = tipParts(t.tip);
                         return (
-                          <p className="m-0 text-[15px] leading-relaxed text-ink-muted">
+                          <p className="m-0 text-[16px] leading-relaxed text-ink-muted">
                             <span className="font-bold text-brand">{label}</span> · {text}
                           </p>
                         );

@@ -29,8 +29,7 @@ import { MORE_LINKS } from "@/lib/siteLinks";
 import { useTheme } from "@/lib/theme";
 
 import { AudienceSwitch } from "./app/AudienceSwitch";
-import { LensyFace } from "./Lensy";
-import { FinLensLogo } from "./Logo";
+import { FinLensLogo, FinLensMark, FinLensWordmark } from "./Logo";
 
 type NavItem = { href: string; label: string; icon: LucideIcon };
 
@@ -60,7 +59,7 @@ function ThemeToggle({ display = "inline-flex" }: { display?: string }) {
     <button
       type="button"
       onClick={() => setMode(dark ? "light" : "dark")}
-      className={`${display} min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-line bg-surface text-ink-body hover:border-brand`}
+      className={`${display} min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-ink-muted transition duration-base hover:bg-cloud/5 hover:text-ink`}
       aria-label={dark ? "เปลี่ยนเป็นโหมดสว่าง" : "เปลี่ยนเป็นโหมดมืด"}
     >
       <LineIcon name={dark ? "sun" : "moon"} size={18} />
@@ -85,9 +84,9 @@ function ThemeSwitch() {
         type="button"
         aria-pressed={on}
         onClick={() => setMode(mode)}
-        className={`flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl text-[14px] font-semibold transition ${
+        className={`flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-btn text-[14px] font-semibold transition ${
           on
-            ? "bg-surface text-brand shadow-[0_4px_12px_-6px_rgba(20,46,34,.4)]"
+            ? "bg-surface text-brand shadow-[0_4px_12px_-6px_rgb(var(--shadow)/.4)]"
             : "text-ink-muted hover:text-ink"
         }`}
       >
@@ -146,16 +145,14 @@ function MobileMenu({
             type="button"
             onClick={onClose}
             aria-label="ปิดเมนู"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-tint text-ink-body hover:bg-brand-soft"
+            className="flex h-11 w-11 items-center justify-center rounded-btn bg-brand-tint text-ink-body hover:bg-brand-soft"
           >
             <X size={20} />
           </button>
         </div>
 
         <div className="flex items-center gap-3 rounded-2xl bg-brand-tint p-3">
-          <span className="rounded-full p-0.5 ring-2 ring-brand/60">
-            <LensyFace size={48} />
-          </span>
+          <FinLensMark size={48} />
           <span className="flex min-w-0 flex-col">
             <b className="text-[16px] text-ink">
               {signedIn ? "สวัสดีค่ะ" : "ยินดีต้อนรับค่ะ"}
@@ -175,7 +172,7 @@ function MobileMenu({
             href={main.href}
             onClick={onClose}
             aria-current={current(main.href)}
-            className="flex min-h-[56px] items-center justify-center gap-2.5 rounded-2xl bg-brand text-[17px] font-bold text-white no-underline hover:bg-brand-dark"
+            className="flex min-h-[56px] items-center justify-center gap-2.5 rounded-btn bg-brand text-[16px] font-bold text-white no-underline hover:bg-brand-dark"
           >
             <main.icon size={20} />
             {main.label}
@@ -191,7 +188,7 @@ function MobileMenu({
                   href={n.href}
                   onClick={onClose}
                   aria-current={on ? "page" : undefined}
-                  className={`flex min-h-[92px] flex-col items-center justify-center gap-2 rounded-2xl border text-center text-[15px] font-semibold no-underline transition ${
+                  className={`flex min-h-[92px] flex-col items-center justify-center gap-2 rounded-2xl border text-center text-[16px] font-semibold no-underline transition ${
                     on
                       ? "border-brand bg-brand-soft text-brand"
                       : "border-line bg-surface text-ink-body hover:border-brand/50 hover:bg-brand-tint"
@@ -235,7 +232,7 @@ function MobileMenu({
             <button
               type="button"
               onClick={logout}
-              className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-danger-line bg-danger-soft text-[16px] font-bold text-danger-ink hover:brightness-95"
+              className="flex min-h-[52px] items-center justify-center gap-2 rounded-btn border border-danger-line bg-danger-soft text-[16px] font-bold text-danger-ink hover:brightness-95"
             >
               <LogOut size={19} />
               ออกจากระบบ
@@ -244,7 +241,7 @@ function MobileMenu({
             <Link
               href="/funds"
               onClick={onClose}
-              className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-brand text-[16px] font-bold text-white no-underline hover:bg-brand-dark"
+              className="flex min-h-[52px] items-center justify-center gap-2 rounded-btn bg-brand text-[16px] font-bold text-white no-underline hover:bg-brand-dark"
             >
               <LogIn size={19} />
               เข้าใช้งาน
@@ -259,13 +256,28 @@ function MobileMenu({
 export function LandingHeader({
   signedIn = false,
   inApp = false,
-}: { signedIn?: boolean; inApp?: boolean } = {}) {
+  overlay = false,
+}: {
+  signedIn?: boolean;
+  inApp?: boolean;
+  /** home page: the bar lies clear over the hero and fills in once the page scrolls */
+  overlay?: boolean;
+} = {}) {
   const path = usePathname();
   // inside the app the menu lists the app's pages, whether or not the visitor has signed in
   const nav = signedIn || inApp ? NAV_APP : NAV_LANDING;
   // phones: the links open as a menu card over the page
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    if (!overlay) return;
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [overlay]);
+  const clear = overlay && !scrolled && !open;
   useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -283,28 +295,31 @@ export function LandingHeader({
       : undefined;
 
   return (
-    // floating capsule: the bar sits off the page edge, rounded, with a soft shadow
+    // full-width dark bar with a thin gold rule along its bottom edge; on the home page it starts clear over the hero
     <header
-      className={`pointer-events-none sticky top-0 ${open ? "z-[60]" : "z-20"} px-3 pt-3 md:px-6`}
+      className={`theme-dark sticky top-0 ${open ? "z-[60]" : "z-20"} transition-colors duration-slow ${
+        clear ? "bg-transparent" : "bg-obsidian/90 backdrop-blur"
+      } ${overlay ? "-mb-[68px]" : ""}`}
     >
-      <div className="pointer-events-auto mx-auto flex max-w-[1120px] items-center justify-between gap-2 rounded-full border border-line bg-surface/90 py-1.5 pl-3 pr-1.5 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.25)] backdrop-blur md:pl-4">
+      {!clear && <span aria-hidden="true" className="gold-rule absolute inset-x-0 bottom-0 h-px" />}
+      <div className="relative mx-auto flex h-[68px] max-w-[1200px] items-center justify-between gap-2 px-4 md:px-6">
         <Link
           href="/"
-          className="shrink-0 rounded-full no-underline"
+          className="shrink-0 rounded-btn no-underline"
           aria-label="FinLens AI หน้าแรก"
         >
-          <FinLensLogo height={32} />
+          <FinLensWordmark />
         </Link>
         <nav
           aria-label="เมนูหลัก"
-          className="hidden items-center gap-0.5 text-[15px] md:flex"
+          className={`hidden items-center gap-6 text-[13px] md:flex ${signedIn || inApp ? "lg:gap-7" : "lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:gap-10"}`}
         >
           {nav.map((n) => (
             <Link
               key={n.href}
               href={n.href}
               aria-current={current(n.href)}
-              className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3.5 font-medium text-ink-body no-underline hover:bg-brand-soft hover:text-brand aria-[current=page]:bg-brand-soft aria-[current=page]:font-bold aria-[current=page]:text-brand"
+              className="relative inline-flex min-h-[44px] items-center whitespace-nowrap font-medium tracking-[0.04em] text-ink-body no-underline transition duration-base after:absolute after:inset-x-0 after:bottom-2 after:h-px after:bg-cloud after:opacity-0 after:transition hover:text-ink hover:after:opacity-60 aria-[current=page]:text-ink aria-[current=page]:after:opacity-100"
             >
               {n.label}
             </Link>
@@ -317,7 +332,7 @@ export function LandingHeader({
             <button
               type="button"
               onClick={logout}
-              className="hidden min-h-[44px] items-center rounded-full border border-line bg-surface px-3.5 text-[14px] font-semibold text-ink-body hover:border-brand md:inline-flex"
+              className="hidden min-h-[44px] items-center rounded-btn border border-line px-3.5 text-[14px] font-semibold text-ink-muted transition hover:border-gold/60 hover:text-ink md:inline-flex"
             >
               ออกจากระบบ
             </button>
@@ -330,14 +345,15 @@ export function LandingHeader({
               href={LINE_ADD_FRIEND_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden min-h-[44px] items-center gap-2 rounded-full bg-brand px-5 font-bold text-white no-underline hover:bg-brand-dark sm:inline-flex"
+              className="hidden min-h-[44px] items-center gap-2 rounded-btn bg-brand px-5 text-[14px] font-bold tracking-[0.02em] text-white no-underline transition hover:bg-brand-dark sm:inline-flex"
             >
               คุยกับ Lensy
             </a>
           ) : (
+            // outlined, so the hero's red button stays the one main action on the page
             <Link
               href="/funds"
-              className="hidden min-h-[44px] items-center rounded-full bg-brand px-5 font-bold text-white no-underline hover:bg-brand-dark sm:inline-flex"
+              className="hidden min-h-[44px] items-center rounded-full border border-cloud/60 px-7 text-[13px] font-semibold tracking-[0.04em] text-ink no-underline transition duration-base hover:border-cloud hover:bg-cloud hover:text-obsidian sm:inline-flex"
             >
               เข้าใช้งาน
             </Link>
@@ -348,7 +364,7 @@ export function LandingHeader({
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label="เปิดเมนู"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-line bg-surface text-ink-body hover:border-brand md:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-ink transition duration-base hover:bg-cloud/5 md:hidden"
           >
             <Menu size={20} />
           </button>

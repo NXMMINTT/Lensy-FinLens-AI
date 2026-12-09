@@ -8,7 +8,7 @@ import { ErrorState } from "@/components/finlens/app/States";
 export default function PageError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => console.error(error), [error]);
   return (
-    <main className="min-h-[70svh] bg-cloud">
+    <main className="min-h-[70svh] bg-page">
       <div className="mx-auto max-w-[760px] px-4 py-24 md:px-6">
         <ErrorState onRetry={reset} detail={error.digest} />
       </div>

@@ -30,7 +30,7 @@ export function SignupDemo({ initialPlan }: { initialPlan: MemberPlanId }) {
           {paid.map((p) => (
             <label key={p.id} className={`flex min-h-[64px] cursor-pointer flex-col justify-center rounded-xl border px-4 py-2 ${plan === p.id ? "border-brand bg-brand-soft" : "border-line"}`}>
               <span className="flex items-center gap-2 font-bold">
-                <input type="radio" name="plan" checked={plan === p.id} onChange={() => setPlan(p.id)} className="accent-[#087653]" />
+                <input type="radio" name="plan" checked={plan === p.id} onChange={() => setPlan(p.id)} className="accent-brand" />
                 {p.name}
               </span>
               <span className="text-[13.5px] text-ink-muted">{memberPriceText(p, "monthly")}</span>
@@ -57,7 +57,7 @@ export function SignupDemo({ initialPlan }: { initialPlan: MemberPlanId }) {
         <legend className="px-1 text-[17px] font-bold">2. ประเภทบัญชี</legend>
         {ACCOUNT_TYPES.map((t) => (
           <label key={t.id} className="flex min-h-[44px] cursor-pointer items-center gap-3">
-            <input type="radio" name="type" checked={type === t.id} onChange={() => setType(t.id)} className="accent-[#087653]" />
+            <input type="radio" name="type" checked={type === t.id} onChange={() => setType(t.id)} className="accent-brand" />
             <span className="flex flex-col">
               <b className="text-[15px]">{t.label}</b>
               <span className="text-[13px] text-ink-muted">{t.text}</span>
@@ -72,7 +72,7 @@ export function SignupDemo({ initialPlan }: { initialPlan: MemberPlanId }) {
         <span className="self-start rounded-full bg-gold-soft px-2.5 py-0.5 text-[12px] font-bold text-gold-ink">{COMPLIANCE_DRAFT}</span>
         {SIGNUP_CONSENTS.map((c) => (
           <label key={c.id} className="flex min-h-[44px] cursor-pointer items-start gap-3 py-1">
-            <input type="checkbox" checked={Boolean(ticks[c.id])} onChange={(e) => setTicks({ ...ticks, [c.id]: e.target.checked })} className="mt-1 h-5 w-5 shrink-0 accent-[#087653]" />
+            <input type="checkbox" checked={Boolean(ticks[c.id])} onChange={(e) => setTicks({ ...ticks, [c.id]: e.target.checked })} className="mt-1 h-5 w-5 shrink-0 accent-brand" />
             <span className="text-[15px]">
               {c.label}{" "}
               <Link href={c.href} target="_blank" className="text-[13.5px] font-semibold text-brand">

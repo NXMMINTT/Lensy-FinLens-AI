@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function PartnersPage() {
   return (
     <AppShell>
-      <PageHeader label="Trinity & Partners" title="บริการของพาร์ตเนอร์" mark="บทบาทชัด ผลประโยชน์เปิดเผย" text="ก่อนเชื่อมต่อบริการของพาร์ตเนอร์ คุณจะเห็นว่าใครให้บริการอะไร และใครได้ประโยชน์อะไรตามสัญญา ข้อมูลจะแสดงเมื่อพาร์ตเนอร์ยืนยันเป็นลายลักษณ์อักษรแล้ว" pose="shield" />
+      <PageHeader label="Trinity & Partners" title="บริการของพาร์ตเนอร์" mark="บทบาทชัด ผลประโยชน์เปิดเผย" text="ก่อนเชื่อมต่อบริการของพาร์ตเนอร์ คุณจะเห็นว่าใครให้บริการอะไร และใครได้ประโยชน์อะไรตามสัญญา ข้อมูลจะแสดงเมื่อพาร์ตเนอร์ยืนยันเป็นลายลักษณ์อักษรแล้ว" />
 
       <DisclosureBox d={PARTNER_DISCLOSURE} />
 

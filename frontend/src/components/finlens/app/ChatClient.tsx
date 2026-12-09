@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { AskRef, AskResponse } from "@/lib/ask";
 import { NOT_FOUND } from "@/lib/disclaimer";
 
-import { LensyFace } from "../Lensy";
+import { FinLensMark } from "../Logo";
 import { SampleBadge } from "../SampleBadge";
 import { sourceRef } from "@/lib/sources";
 
@@ -44,7 +44,7 @@ function ContextChips({ funds, codes, onRemove }: { funds: FundOption[]; codes: 
               type="button"
               onClick={() => onRemove(code)}
               aria-label={`ไม่ถามเรื่อง ${f.nameTh}`}
-              className="flex h-7 w-7 items-center justify-center rounded-full text-[17px] leading-none text-ink-muted hover:bg-surface hover:text-ink"
+              className="flex h-7 w-7 items-center justify-center rounded-full text-[16px] leading-none text-ink-muted hover:bg-surface hover:text-ink"
             >
               ×
             </button>
@@ -126,44 +126,44 @@ export function ChatClient({
       )}
 
       {/* conversation */}
-      <div className="force-light flex min-h-[220px] flex-col gap-3 rounded-2xl bg-[#DCEBFD] p-3.5 sm:min-h-[420px] md:p-5" aria-live="polite">
+      <div className="force-light flex min-h-[220px] flex-col gap-3 rounded-card bg-sky-deep p-3.5 sm:min-h-[420px] md:p-5" aria-live="polite">
         {messages.length === 0 && (
           <div className="flex items-end gap-2">
-            <LensyFace size={36} />
-            <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-surface px-4 py-3 text-[15px] text-ink-body">
+            <FinLensMark size={36} />
+            <div className="max-w-[85%] rounded-[18px] rounded-bl-md bg-surface px-4 py-3 text-[16px] text-ink-body">
               {codes.length > 0 ? "อยากให้น้อง Lensy ช่วยอธิบายข้อมูลส่วนไหนคะ? กดปุ่มด้านล่างหรือพิมพ์ถามได้เลย ไม่ต้องพิมพ์ชื่อกองซ้ำค่ะ" : <>สวัสดีค่ะ น้อง Lensy เอง ใส่ชื่อกองหรือเรื่องที่อยากรู้ในคำถามได้เลย เช่น ค่าใช้จ่ายของกอง ดอกเบี้ยออมพลัส หรือศัพท์การเงินที่ไม่เข้าใจ ตัวเลขจะบอกที่มาทุกครั้งค่ะ</>}
             </div>
           </div>
         )}
         {messages.map((m) =>
           m.role === "user" ? (
-            <div key={m.id} className="max-w-[85%] self-end rounded-2xl rounded-br-md bg-chat px-4 py-2.5 text-[15px] text-[#0F2A12]">
+            <div key={m.id} className="max-w-[85%] self-end rounded-[18px] rounded-br-md bg-chat px-4 py-2.5 text-[16px] text-chat-fg">
               {m.text}
             </div>
           ) : (
             <div key={m.id} className="flex items-end gap-2">
-              <LensyFace size={36} />
-              <div className="flex max-w-[88%] flex-col gap-2 rounded-2xl rounded-bl-md bg-surface px-4 py-3 text-[15px] text-ink-body">
+              <FinLensMark size={36} />
+              <div className="flex max-w-[88%] flex-col gap-2 rounded-[18px] rounded-bl-md bg-surface px-4 py-3 text-[16px] text-ink-body">
                 <p className="m-0 whitespace-pre-line">{m.text}</p>
                 {m.refs && m.refs.length > 0 && (
                   <span className="flex flex-wrap items-center gap-1.5">
                     <span className="text-[12.5px] font-semibold text-ink-muted">ที่มา:</span>
                     {m.refs.map((r, i) => (
                       <span key={i} className="inline-flex items-center gap-1">
-                        {multi && <span className="text-[11px] font-semibold text-ink-muted">{r.code}</span>}
+                        {multi && <span className="text-[13px] font-semibold text-ink-muted">{r.code}</span>}
                         {r.page !== null ? (
                           <SourceChip page={r.page} source={r.source} quote={r.quote} />
                         ) : (
-                          <span className="inline-flex rounded-md bg-sun-soft px-1.5 py-0.5 text-[12px] text-sun-ink">{sourceRef(null, r.source)}</span>
+                          <span className="inline-flex rounded-md bg-sun-soft px-1.5 py-0.5 text-[13px] text-sun-ink">{sourceRef(null, r.source)}</span>
                         )}
                       </span>
                     ))}
                   </span>
                 )}
-                {m.note && <span className="self-start rounded-md bg-sky px-2 py-0.5 text-[12.5px] text-ink-muted">{m.note}</span>}
+                {m.note && <span className="self-start rounded-md bg-sky px-2 py-0.5 text-[13px] text-ink-muted">{m.note}</span>}
                 {answerStatus(m) && (
                   <span
-                    className={`self-start rounded-full border px-2 py-0.5 text-[12px] font-bold ${
+                    className={`self-start rounded-full border px-2 py-0.5 text-[13px] font-bold ${
                       answerStatus(m) === "cited" ? "border-success-line bg-success-soft text-success-ink" : "border-sun/60 bg-sun-soft text-sun-ink"
                     }`}
                   >
@@ -183,7 +183,7 @@ export function ChatClient({
                   </span>
                 )}
                 {m.assumptions && (
-                  <ul className="m-0 flex flex-col gap-0.5 border-t border-line pt-2 pl-4 text-[12.5px] text-ink-muted">
+                  <ul className="m-0 flex flex-col gap-0.5 border-t border-line pt-2 pl-4 text-[13px] text-ink-muted">
                     {m.assumptions.map((a) => (
                       <li key={a}>{a}</li>
                     ))}
@@ -195,8 +195,8 @@ export function ChatClient({
         )}
         {busy && (
           <div className="flex items-end gap-2" aria-label="น้อง Lensy กำลังพิมพ์">
-            <LensyFace size={36} />
-            <span className="flex gap-1.5 rounded-2xl rounded-bl-md bg-surface px-4 py-3.5">
+            <FinLensMark size={36} />
+            <span className="flex gap-1.5 rounded-[18px] rounded-bl-md bg-surface px-4 py-3.5">
               {[0, 150, 300].map((d) => (
                 <span key={d} className="h-2 w-2 animate-typing rounded-full bg-brand-light" style={{ animationDelay: `${d}ms` }} />
               ))}
@@ -261,9 +261,9 @@ export function ChatClient({
           onChange={(e) => setInput(e.target.value)}
           maxLength={500}
           placeholder="พิมพ์คำถาม เช่น TER คืออะไร"
-          className="min-h-[52px] flex-1 rounded-full border border-line bg-surface px-5 text-[16px] text-ink placeholder:text-ink-faint focus:border-brand"
+          className="min-h-[52px] flex-1 rounded-btn border border-line bg-surface px-5 text-[16px] text-ink placeholder:text-ink-faint focus:border-brand"
         />
-        <button type="submit" disabled={busy || !input.trim()} className="min-h-[52px] rounded-full bg-brand px-6 font-bold text-white hover:bg-brand-dark disabled:opacity-50">
+        <button type="submit" disabled={busy || !input.trim()} className="min-h-[52px] rounded-btn bg-brand px-6 font-bold text-white hover:bg-brand-dark disabled:opacity-50">
           ส่ง
         </button>
       </form>

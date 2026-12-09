@@ -12,7 +12,6 @@ import { FundReferralCard } from "@/components/finlens/FundReferralCard";
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { Card, RiskBadge, RiskMeter } from "@/components/finlens/app/ui";
 import { Icon } from "@/components/finlens/Icon";
-import { Lensy } from "@/components/finlens/Lensy";
 import { RefCardGrid } from "@/components/finlens/reference/RefCard";
 import { SampleBadge } from "@/components/finlens/SampleBadge";
 import { toCompareFund } from "@/lib/compare";
@@ -102,14 +101,14 @@ export default async function FundPage({ params }: Props) {
           <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-brand">Fund OneView</span>
           <div className="flex flex-wrap items-center gap-2 text-[13px] text-ink-muted">
             <span className="font-semibold">{f.code}</span>
-            {f.isFeeder.value && <span className="rounded-md bg-sky px-1.5 py-0.5 text-[11px] font-semibold text-ink-body">Feeder Fund</span>}
+            {f.isFeeder.value && <span className="rounded-md bg-sky px-1.5 py-0.5 text-[13px] font-semibold text-ink-body">Feeder Fund</span>}
             {f.meta.isSample && <SampleBadge />}
           </div>
           <StatusBadge className="self-start" />
           <h1 className="m-0 text-[28px] font-bold leading-tight md:text-[36px]">{name}</h1>
           <p className="m-0 text-ink-body">{[f.amc.value, f.type.value].filter(Boolean).join(" · ")}</p>
           {f.masterFundName.value && (
-            <div className="m-0 flex flex-wrap items-center gap-2 text-[15px] text-ink-body">
+            <div className="m-0 flex flex-wrap items-center gap-2 text-[16px] text-ink-body">
               กองทุนหลัก: <b>{f.masterFundName.value}</b>
             </div>
           )}
@@ -309,7 +308,6 @@ export default async function FundPage({ params }: Props) {
                       <span className="text-[13px] font-bold uppercase tracking-wider text-brand">Hidden Fee Detector</span>
                       <h2 className="m-0 text-[22px] font-bold">ค่าใช้จ่ายทุกชั้น</h2>
                     </div>
-                    <Lensy pose="magnifier" size={64} />
                   </div>
 
                   <div className="mt-4 rounded-2xl bg-brand-tint p-4">
@@ -410,7 +408,6 @@ export default async function FundPage({ params }: Props) {
                       <span className="text-[13px] font-bold uppercase tracking-wider text-brand">Risk Alert</span>
                       <h2 className="m-0 text-[22px] font-bold">ความเสี่ยงที่อาจถูกมองข้าม</h2>
                     </div>
-                    <Lensy pose="checklist" size={64} />
                   </div>
                   {alerts.length === 0 ? (
                     <p className="m-0 mt-3 text-ink-body">ไม่พบข้อมูลที่เข้าเกณฑ์แจ้งเตือนในเอกสาร</p>

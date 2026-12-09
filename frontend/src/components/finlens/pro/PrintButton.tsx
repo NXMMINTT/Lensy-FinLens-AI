@@ -6,7 +6,7 @@ export function PrintButton({ label = "พิมพ์ / บันทึกเ�
     <button
       type="button"
       onClick={() => window.print()}
-      className="inline-flex min-h-[44px] items-center rounded-full bg-gold px-5 font-bold text-white hover:bg-gold-dark print:hidden"
+      className="inline-flex min-h-[44px] items-center rounded-full bg-gold px-5 font-bold text-obsidian hover:bg-gold-dark print:hidden"
     >
       {label}
     </button>

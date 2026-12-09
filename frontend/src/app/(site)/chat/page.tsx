@@ -34,7 +34,6 @@ export default async function ChatPage({ searchParams }: { searchParams: Promise
         title={wanted.length === 1 ? `กำลังดูข้อมูล ${wanted[0].code}` : "ถามเรื่องกองทุน การลงทุน"}
         mark={wanted.length === 1 ? undefined : "หรือศัพท์การเงินได้เลย"}
         text="คำตอบมาจากข้อมูลชุดเดียวกับที่แสดงบนเว็บไซต์และใน LINE ตัวเลขของกองและหัวข้อการลงทุนตอบจากข้อมูลในระบบเท่านั้น และบอกที่มาทุกครั้ง ตัวเลขที่มีเลขหน้ากดดูข้อความในเอกสารได้ ศัพท์ทั่วไปน้องอธิบายให้พร้อมป้ายความรู้ทั่วไป ตัวเลขเงินคำนวณด้วยสูตร"
-        pose="idea"
       />
       <DisclosureBox d={AI_DISCLOSURE} />
       {funds.length === 0 ? (

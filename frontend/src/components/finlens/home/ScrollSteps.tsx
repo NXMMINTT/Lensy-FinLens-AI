@@ -61,10 +61,10 @@ export function ScrollSteps({
     <div ref={outer} className="w-full lg:h-[220vh]">
       <div className="relative isolate flex flex-wrap items-center justify-center gap-12 px-5 py-14 md:px-6 lg:sticky lg:top-[66px] lg:h-[calc(100svh-66px)] lg:flex-nowrap lg:py-0">
         {backdrop}
-        <div className="relative flex min-w-0 flex-[0_1_460px] flex-col gap-3.5 rounded-2xl border border-line bg-surface p-7 shadow-[0_12px_32px_rgba(20,46,34,.08)]">
-          <span className="text-lg font-bold text-brand">{`${current + 1}/${steps.length}`}</span>
+        <div className="relative flex min-w-0 flex-[0_1_460px] flex-col gap-4">
+          <span className="font-logo text-[14px] font-bold tracking-[0.2em] text-gold">{`0${current + 1} / 0${steps.length}`}</span>
           {head}
-          <ol className="m-0 flex list-none flex-col gap-3 p-0">
+          <ol className="m-0 mt-2 flex list-none flex-col p-0">
             {steps.map(([title, body], i) => {
               const on = i === current;
               return (
@@ -73,18 +73,18 @@ export function ScrollSteps({
                     type="button"
                     aria-pressed={on}
                     onClick={() => pick(i)}
-                    className={`flex w-full cursor-pointer gap-3.5 rounded-2xl border p-4 text-left font-[inherit] text-ink transition-colors hover:border-brand/40 ${
-                      on ? "border-brand/40 bg-brand-soft" : "border-line bg-surface"
+                    className={`flex w-full cursor-pointer gap-4 border-l-2 py-4 pl-5 pr-3 text-left font-[inherit] text-ink transition duration-base ${
+                      on ? "border-gold bg-cloud/[0.04]" : "border-cloud/10 hover:border-cloud/30"
                     }`}
                   >
                     <span
-                      className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold transition-colors ${on ? "bg-brand text-white" : "bg-brand-soft text-brand"}`}
+                      className={`shrink-0 pt-0.5 font-logo text-[14px] font-bold transition-colors ${on ? "text-gold" : "text-ink-faint"}`}
                     >
-                      {i + 1}
+                      {`0${i + 1}`}
                     </span>
                     <span>
                       <span className="block font-bold">{title}</span>
-                      <span className="block text-[15px] text-ink-body">{body}</span>
+                      <span className="block text-[14px] text-ink-muted">{body}</span>
                     </span>
                   </button>
                 </li>
@@ -100,7 +100,7 @@ export function ScrollSteps({
               <div
                 key={i}
                 aria-hidden={i !== current}
-                className={`[grid-area:1/1] transition-all duration-500 motion-reduce:transition-none ${
+                className={`[grid-area:1/1] transition-all duration-slow motion-reduce:transition-none ${
                   i === current ? "translate-y-0 opacity-100" : `pointer-events-none opacity-0 ${i < current ? "-translate-y-10" : "translate-y-10"}`
                 }`}
               >
@@ -118,8 +118,13 @@ export function ScrollSteps({
 /** Phone frame for the chat screens (an illustration: hidden from screen readers). */
 export function Phone({ children }: { children: React.ReactNode }) {
   return (
-    <div aria-hidden="true" className="box-border h-[540px] w-[290px] shrink-0 rounded-[46px] bg-[#16301F] p-2.5 shadow-[0_24px_50px_rgba(20,46,34,.22)] lg:h-[min(540px,calc(100svh-120px))]">
-      <div className="force-light flex h-full flex-col overflow-hidden rounded-[37px] bg-[#DCEBFD] text-xs leading-snug">{children}</div>
+    <div
+      aria-hidden="true"
+      className="relative box-border h-[540px] w-[290px] shrink-0 rounded-[46px] bg-obsidian p-2.5 shadow-[0_40px_80px_rgb(var(--shadow)/.6),inset_0_0_0_1px_rgb(var(--v5-cloud)/.18)] lg:h-[min(540px,calc(100svh-120px))]"
+    >
+      {/* notch */}
+      <span className="absolute left-1/2 top-[18px] z-10 h-[22px] w-[84px] -translate-x-1/2 rounded-full bg-[rgb(var(--shadow))]" />
+      <div className="theme-dark flex h-full flex-col overflow-hidden rounded-[37px] border border-cloud/10 text-xs leading-snug">{children}</div>
     </div>
   );
 }

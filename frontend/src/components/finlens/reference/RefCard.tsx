@@ -15,7 +15,7 @@ const STATUS_MARK: Record<RefStatus, string> = { official: "✓", "source-checke
 
 export function RefStatusBadge({ status }: { status: RefStatus }) {
   return (
-    <span className={`inline-flex items-center gap-1 self-start whitespace-nowrap rounded-full border px-2 py-0.5 text-[12px] font-bold ${STATUS_STYLE[status]}`}>
+    <span className={`inline-flex items-center gap-1 self-start whitespace-nowrap rounded-full border px-2 py-0.5 text-[13px] font-bold ${STATUS_STYLE[status]}`}>
       <span aria-hidden="true">{STATUS_MARK[status]}</span> {REF_STATUS_LABEL[status]}
     </span>
   );
@@ -25,13 +25,13 @@ export function RefStatusBadge({ status }: { status: RefStatus }) {
 export function RefCard({ item, catTitle }: { item: RefCardData; catTitle?: string }) {
   const pointer = !item.headline && /^ดู(?:หัวข้อ|หมวด)? \d/.test(item.summary);
   return (
-    <li className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_14px_30px_-18px_rgba(20,46,34,.45)]">
+    <li className="group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface transition hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_14px_30px_-18px_rgb(var(--shadow)/.45)]">
       <div className="flex flex-col gap-2 px-5 pb-4 pt-5">
         <span className="flex items-center justify-between gap-2">
-          <span className="rounded-full bg-sky px-2.5 py-0.5 text-[12px] font-bold tracking-wide text-ink-body">{item.id}</span>
-          {catTitle && <span className="truncate text-[12px] text-ink-muted">หมวด {item.cat} {catTitle}</span>}
+          <span className="rounded-full bg-sky px-2.5 py-0.5 text-[13px] font-bold tracking-wide text-ink-body">{item.id}</span>
+          {catTitle && <span className="truncate text-[13px] text-ink-muted">หมวด {item.cat} {catTitle}</span>}
         </span>
-        <h3 className="m-0 line-clamp-2 min-h-[2.75em] text-[16.5px] font-bold leading-snug">
+        <h3 className="m-0 line-clamp-2 min-h-[2.75em] text-[16px] font-bold leading-snug">
           {/* the link covers the whole card */}
           <Link href={refPath(item.id, item.status)} className="text-ink no-underline after:absolute after:inset-0">
             {item.title}
@@ -43,17 +43,17 @@ export function RefCard({ item, catTitle }: { item: RefCardData; catTitle?: stri
       <div className="mt-auto flex flex-col gap-1 border-t border-line-subtle px-5 py-4">
         {item.headline ? (
           <>
-            <span className="text-[12px] text-ink-muted">ตัวเลขล่าสุด</span>
+            <span className="text-[13px] text-ink-muted">ตัวเลขล่าสุด</span>
             <b className="text-[26px] leading-tight text-brand">{item.headline.value}</b>
             <span className="line-clamp-2 text-[13px] text-ink-body">{item.headline.label}</span>
           </>
         ) : (
           <>
-            <span className="text-[12px] text-ink-muted">{pointer ? "ข้อมูลอยู่ที่" : "สาระสำคัญ"}</span>
+            <span className="text-[13px] text-ink-muted">{pointer ? "ข้อมูลอยู่ที่" : "สาระสำคัญ"}</span>
             <span className="line-clamp-3 text-[14px] text-ink-body">{item.summary || "ยังไม่มีตัวเลขในรอบนี้"}</span>
           </>
         )}
-        {item.asOf && <span className="mt-1 truncate text-[12px] text-ink-muted">ข้อมูล ณ {shortAsOf(item.asOf)}</span>}
+        {item.asOf && <span className="mt-1 truncate text-[13px] text-ink-muted">ข้อมูล ณ {shortAsOf(item.asOf)}</span>}
       </div>
 
       <div className="flex items-center justify-between border-t border-line-subtle bg-brand-tint/60 px-5 py-3 text-[14px] font-bold text-brand">

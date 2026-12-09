@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { FeatureMenu } from "@/components/finlens/app/FeatureMenu";
-import { MascotDecor } from "@/components/finlens/Decor";
-import { Lensy } from "@/components/finlens/Lensy";
 import { getVerifiedFunds } from "@/lib/funds";
 
 import { StatusBadge } from "@/components/finlens/app/StatusBadge";
@@ -18,17 +16,13 @@ export default function MenuPage() {
 
   return (
     <AppShell sampleNote={anySample}>
-      <header className="flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-navy px-6 py-7 text-white md:px-9 md:py-9">
+      <header className="flex flex-wrap items-center justify-between gap-6 rounded-card bg-gradient-to-br from-navy to-obsidian px-6 py-7 text-white md:px-9 md:py-9">
         <div className="flex max-w-[640px] flex-col gap-2">
-          <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-[#9FE3BF]">FinLens Fund Intelligence</span>
+          <span className="text-[13px] font-bold uppercase tracking-[0.14em] text-gold">FinLens Fund Intelligence</span>
           <StatusBadge className="self-start" />
-          <h1 className="m-0 text-[28px] font-bold leading-tight md:text-[40px]">เข้าใจกองทุน ก่อนตัดสินใจลงทุน</h1>
+          <h1 className="m-0 text-[28px] font-bold leading-tight md:text-[32px]">เข้าใจกองทุน ก่อนตัดสินใจลงทุน</h1>
           <p className="m-0 opacity-90">เปรียบเทียบ คำนวณต้นทุน และตรวจสอบข้อมูลได้ในที่เดียว</p>
         </div>
-        <span className="relative mr-4 max-sm:hidden">
-          <Lensy pose="wave" size={130} />
-          <MascotDecor light />
-        </span>
       </header>
 
       <FeatureMenu />

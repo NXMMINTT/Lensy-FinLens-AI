@@ -26,7 +26,7 @@ export default async function TrustSectionPage({ params }: { params: Promise<{ s
 
   return (
     <AppShell>
-      <PageHeader label={`Trust Center · ${s.en}`} title={s.title} text={s.summary} pose="shield" />
+      <PageHeader label={`Trust Center · ${s.en}`} title={s.title} text={s.summary} />
 
       <article className="flex flex-col gap-5 rounded-2xl border border-line bg-surface p-5 md:p-7">
         <span className="self-start rounded-full bg-gold-soft px-3 py-1 text-[13px] font-bold text-gold-ink">{COMPLIANCE_DRAFT}</span>

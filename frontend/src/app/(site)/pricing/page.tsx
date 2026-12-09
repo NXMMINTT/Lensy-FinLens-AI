@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   return (
     <AppShell>
-      <PageHeader label="แพ็กเกจและราคา" title="ฟีเจอร์หลักใช้ได้ฟรี" mark="เลือกเพิ่มได้ตามงาน" text="เทียบกองทุน ดูทีละกอง คำนวณเป็นบาท และถามน้อง Lensy ใช้ฟรีเหมือนเดิม แพ็กเกจ Premium, Professional และ Enterprise เป็นราคาข้อเสนอ ยังไม่เปิดขาย" pose="coins" />
+      <PageHeader label="แพ็กเกจและราคา" title="ฟีเจอร์หลักใช้ได้ฟรี" mark="เลือกเพิ่มได้ตามงาน" text="เทียบกองทุน ดูทีละกอง คำนวณเป็นบาท และถามน้อง Lensy ใช้ฟรีเหมือนเดิม แพ็กเกจ Premium, Professional และ Enterprise เป็นราคาข้อเสนอ ยังไม่เปิดขาย" />
       <PricingPlans />
       <p className="m-0 text-[13.5px] text-ink-muted">ราคาและสิทธิทั้งหมดเป็นข้อเสนอสำหรับการแข่งขัน ยังไม่เปิดรับชำระเงินจริง ราคาที่ยังไม่กำหนดแสดงว่า &quot;รอยืนยัน&quot; · ไม่ใช่คำแนะนำการลงทุน</p>
     </AppShell>

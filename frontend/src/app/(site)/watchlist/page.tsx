@@ -31,7 +31,6 @@ export default function WatchlistPage() {
         label="ติดตามการลงทุน"
         title="วันนี้มีอะไรเปลี่ยนไป?"
         text="ข่าวและข้อมูลของกองทุนที่คุณติดตาม บอกเมื่อวันที่ของข้อมูล ต้นทุนต่อปีรวม หรือระดับความเสี่ยงเปลี่ยนจากครั้งล่าสุดที่ดู"
-        pose="chart"
       />
       <WatchlistView funds={funds} />
       <p className="m-0 text-[13.5px] text-ink-muted">

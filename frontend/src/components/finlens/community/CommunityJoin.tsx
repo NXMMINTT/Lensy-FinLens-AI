@@ -35,7 +35,7 @@ export function CommunityRules({ agreed, onAgree }: { agreed: boolean; onAgree: 
       </div>
       <p className="m-0 text-[14px] font-semibold text-ink">{COMMUNITY_NOT_ADVICE}</p>
       <label className="flex min-h-[44px] cursor-pointer items-center gap-3 text-[15px] font-semibold text-ink">
-        <input type="checkbox" checked={agreed} onChange={(e) => onAgree(e.target.checked)} className="h-5 w-5 accent-[#087653]" />
+        <input type="checkbox" checked={agreed} onChange={(e) => onAgree(e.target.checked)} className="h-5 w-5 accent-brand" />
         อ่านกติกาและข้อควรระวังแล้ว และจะทำตาม
       </label>
       <p className="m-0 text-[12.5px] text-ink-muted">การติ๊กนี้ไม่ได้บันทึกหรือส่งข้อมูลใดของคุณ</p>
@@ -54,7 +54,7 @@ export function CommunityJoin({ url }: { url: string }) {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[48px] items-center justify-center self-start rounded-full bg-linegreen px-6 font-bold text-white no-underline hover:bg-[#05B34C]"
+          className="inline-flex min-h-[48px] items-center justify-center self-start rounded-full bg-linegreen px-6 font-bold text-obsidian no-underline hover:bg-linegreen-hover"
         >
           เข้าร่วมชุมชนฟรีผ่าน LINE
         </a>

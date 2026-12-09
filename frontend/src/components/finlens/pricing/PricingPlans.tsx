@@ -49,7 +49,7 @@ export function PricingPlans() {
           const price = memberPriceText(p, billing);
           return (
             <li key={p.id} className={`flex flex-col gap-3 rounded-2xl border bg-surface p-5 ${gold ? "border-gold" : "border-line"}`}>
-              <b className={`text-[22px] ${gold ? "text-gold-dark" : "text-ink"}`}>{p.name}</b>
+              <b className={`text-[22px] ${gold ? "text-gold-ink" : "text-ink"}`}>{p.name}</b>
               <span className="text-[13.5px] text-ink-muted">{p.forWho}</span>
               <span className={`font-heading text-[26px] font-bold leading-tight ${price === "ฟรี" ? "text-brand" : "text-ink"}`}>{price}</span>
               {p.features ? (
@@ -85,7 +85,7 @@ export function PricingPlans() {
               <tr className="border-b-2 border-brand/25">
                 <th className="p-2.5 font-semibold text-ink-muted">สิทธิ</th>
                 {MEMBER_PLANS.map((p) => (
-                  <th key={p.id} className={`p-2.5 text-center font-bold ${GOLD.includes(p.id) ? "text-gold-dark" : "text-ink"}`}>
+                  <th key={p.id} className={`p-2.5 text-center font-bold ${GOLD.includes(p.id) ? "text-gold-ink" : "text-ink"}`}>
                     {p.name}
                   </th>
                 ))}

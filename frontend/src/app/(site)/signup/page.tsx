@@ -20,7 +20,7 @@ export default async function SignupPage({ searchParams }: Props) {
 
   return (
     <AppShell>
-      <PageHeader label="สมัครสมาชิก" title="เลือกแพ็กเกจ" mark="แล้วอ่านข้อตกลงก่อน" text="หน้าสาธิตขั้นตอนสมัคร: เลือกแพ็กเกจและประเภทบัญชี แล้วอ่านข้อกำหนด ประกาศความเป็นส่วนตัว และความยินยอมทางการตลาดแยกกัน" pose="checklist" />
+      <PageHeader label="สมัครสมาชิก" title="เลือกแพ็กเกจ" mark="แล้วอ่านข้อตกลงก่อน" text="หน้าสาธิตขั้นตอนสมัคร: เลือกแพ็กเกจและประเภทบัญชี แล้วอ่านข้อกำหนด ประกาศความเป็นส่วนตัว และความยินยอมทางการตลาดแยกกัน" />
       <p role="status" className="m-0 rounded-2xl border border-gold/40 bg-gold-soft px-4 py-3 text-[15px] font-semibold text-gold-ink">
         {PAYMENTS_OFF}
       </p>

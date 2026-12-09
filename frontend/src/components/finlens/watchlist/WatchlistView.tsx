@@ -27,7 +27,6 @@ export function WatchlistView({ funds }: { funds: WatchFund[] }) {
       <EmptyState
         title="ยังไม่ได้ติดตามกองไหน"
         text='เปิดหน้ากองทุนแล้วกด "ติดตามกองนี้" กองนั้นจะมาอยู่ที่นี่ และจะบอกเมื่อข้อมูลของกองเปลี่ยน'
-        pose="magnifier"
         action={{ href: "/explain", label: "เลือกกองทุน" }}
       />
     );

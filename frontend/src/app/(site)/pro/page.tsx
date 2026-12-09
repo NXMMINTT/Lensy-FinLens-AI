@@ -48,7 +48,7 @@ export default async function ProPage() {
   return (
     <AppShell>
       <header className="flex flex-col gap-2 rounded-2xl bg-navy p-6 text-white md:p-9">
-        <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-[#E3C48F]">Professional Workspace</span>
+        <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-gold">Professional Workspace</span>
         <StatusBadge className="self-start" />
         <h1 className="m-0 text-[30px] font-bold leading-tight md:text-[40px]">Professional Desk</h1>
         <p className="m-0 opacity-90">สำหรับ IC, Research Analyst และ Wealth Manager</p>
@@ -72,7 +72,7 @@ export default async function ProPage() {
         exportSlot={
           access.pro ? (
             // a file download from an API route, not a page: a plain link, never client-side navigation
-            <a key="export" href="/api/pro/export" download className="inline-flex min-h-[44px] items-center rounded-full bg-gold px-5 font-bold text-white no-underline hover:bg-gold-dark">
+            <a key="export" href="/api/pro/export" download className="inline-flex min-h-[44px] items-center rounded-full bg-gold px-5 font-bold text-obsidian no-underline hover:bg-gold-dark">
               Export CSV
             </a>
           ) : (
@@ -93,7 +93,7 @@ export default async function ProPage() {
         <h2 id="evidence-title" className="m-0 text-[20px] font-bold">
           ที่มาของตัวเลขทุกตัว
         </h2>
-        <Link href="/pro/report" className="inline-flex min-h-[44px] items-center self-start rounded-full bg-gold px-5 font-bold text-white no-underline hover:bg-gold-dark">
+        <Link href="/pro/report" className="inline-flex min-h-[44px] items-center self-start rounded-full bg-gold px-5 font-bold text-obsidian no-underline hover:bg-gold-dark">
           เปิด Evidence Report
         </Link>
         <p className="m-0 text-ink-body">

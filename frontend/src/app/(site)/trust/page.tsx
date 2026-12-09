@@ -24,7 +24,7 @@ const STATUS_CHIP: Record<PageStatus, string> = {
 export default function TrustPage() {
   return (
     <AppShell>
-      <PageHeader label="Trust Center" title="ความโปร่งใส" mark="ในที่เดียว" text="ข้อกำหนด ความเป็นส่วนตัว ความเสี่ยง การใช้ AI และสิทธิการใช้ข้อมูล ทุกหมวดบอกเฉพาะสิ่งที่ระบบทำจริงในตอนนี้ และบอกตรง ๆ ว่าเรื่องไหนยังรอตัดสินใจ" pose="shield" />
+      <PageHeader label="Trust Center" title="ความโปร่งใส" mark="ในที่เดียว" text="ข้อกำหนด ความเป็นส่วนตัว ความเสี่ยง การใช้ AI และสิทธิการใช้ข้อมูล ทุกหมวดบอกเฉพาะสิ่งที่ระบบทำจริงในตอนนี้ และบอกตรง ๆ ว่าเรื่องไหนยังรอตัดสินใจ" />
 
       <p className="m-0 rounded-2xl border border-gold/40 bg-gold-soft px-5 py-3 text-[14.5px] font-semibold text-gold-ink">
         {COMPLIANCE_DRAFT} · ข้อความทุกหมวดเป็นร่างเพื่อการพัฒนา ยังไม่มีผลเป็นข้อตกลง

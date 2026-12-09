@@ -83,7 +83,7 @@ export default function AcademyPage() {
 
   return (
     <AppShell>
-      <PageHeader label="FinLens Academy" title="เปลี่ยนข้อมูลยาก" mark="ให้กลายเป็นบทเรียนสั้น" text="พื้นฐาน ความเสี่ยง คำศัพท์ และบทความ อ่านจบได้เร็ว แล้วลองใช้เครื่องมือจริงต่อได้ทันที" pose="idea" />
+      <PageHeader label="FinLens Academy" title="เปลี่ยนข้อมูลยาก" mark="ให้กลายเป็นบทเรียนสั้น" text="พื้นฐาน ความเสี่ยง คำศัพท์ และบทความ อ่านจบได้เร็ว แล้วลองใช้เครื่องมือจริงต่อได้ทันที" />
 
       <nav aria-label="หมวดของ Academy" className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {CARDS.map(({ id, title, text, Icon }) => (

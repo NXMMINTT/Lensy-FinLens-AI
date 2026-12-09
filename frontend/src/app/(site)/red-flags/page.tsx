@@ -80,25 +80,24 @@ export default function RedFlagsPage() {
         title="ก่อนโอนเงินลงทุน"
         mark="เช็กสัญญาณเตือนก่อน"
         text="กลโกงการลงทุนมักมีรูปแบบซ้ำ ๆ ถ้ารู้สัญญาณเตือนไว้ จะหยุดได้ทันก่อนเสียเงิน อ่านไล่ไปทีละข้อได้เลยค่ะ"
-        pose="shield"
       />
 
       <div className="mx-auto flex w-full max-w-[760px] flex-col gap-12">
         <section aria-labelledby="flags-title" className="flex flex-col">
-          <h2 id="flags-title" className="m-0 flex items-center gap-2.5 border-b-2 border-brand/20 pb-3 text-[24px] font-bold md:text-[28px]">
+          <h2 id="flags-title" className="m-0 flex items-center gap-2.5 border-b-2 border-brand/20 pb-3 text-[28px] font-bold md:text-[32px]">
             <TriangleAlert aria-hidden="true" size={26} className="text-sun-ink" />
             สัญญาณที่ควรสงสัย
           </h2>
           <ol className="m-0 list-none p-0">
             {FLAGS.map((f, i) => (
               <li key={f.title} className="flex gap-4 border-b border-line-subtle py-6 last:border-0 md:gap-5">
-                <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sun-soft text-[15px] font-bold text-sun-ink">
+                <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sun-soft text-[16px] font-bold text-sun-ink">
                   {i + 1}
                 </span>
                 <div className="flex min-w-0 flex-col gap-2 pt-1">
                   <h3 className="m-0 text-[19px] font-bold leading-snug text-ink">{f.title}</h3>
                   <p className="m-0 text-[16px] leading-[1.75] text-ink-body">{f.why}</p>
-                  <p className="m-0 text-[15px] leading-relaxed text-ink-muted">
+                  <p className="m-0 text-[16px] leading-relaxed text-ink-muted">
                     <span className="font-semibold text-ink-body">ตัวอย่างคำชวน</span> · {f.example}
                   </p>
                 </div>
@@ -108,7 +107,7 @@ export default function RedFlagsPage() {
         </section>
 
         <section aria-labelledby="steps-title" className="flex flex-col gap-4">
-          <h2 id="steps-title" className="m-0 flex items-center gap-2.5 border-b-2 border-brand/20 pb-3 text-[24px] font-bold md:text-[28px]">
+          <h2 id="steps-title" className="m-0 flex items-center gap-2.5 border-b-2 border-brand/20 pb-3 text-[28px] font-bold md:text-[32px]">
             <ShieldCheck aria-hidden="true" size={26} className="text-brand" />
             เช็กก่อนโอน
           </h2>
@@ -116,15 +115,15 @@ export default function RedFlagsPage() {
             {STEPS.map((s, i) => (
               <li key={s.title} className="flex flex-col gap-1.5 rounded-2xl bg-brand-tint p-4">
                 <span className="text-[13px] font-bold text-brand">ขั้นที่ {i + 1}</span>
-                <b className="text-[17px] text-ink">{s.title}</b>
-                <span className="text-[15px] leading-relaxed text-ink-body">{s.text}</span>
+                <b className="text-[16px] text-ink">{s.title}</b>
+                <span className="text-[16px] leading-relaxed text-ink-body">{s.text}</span>
               </li>
             ))}
           </ol>
         </section>
 
         <section aria-labelledby="help-title" className="flex flex-col gap-4">
-          <h2 id="help-title" className="m-0 flex items-center gap-2.5 border-b-2 border-brand/20 pb-3 text-[24px] font-bold md:text-[28px]">
+          <h2 id="help-title" className="m-0 flex items-center gap-2.5 border-b-2 border-brand/20 pb-3 text-[28px] font-bold md:text-[32px]">
             <Phone aria-hidden="true" size={24} className="text-brand" />
             ถ้าสงสัยว่าโดนหลอก
           </h2>

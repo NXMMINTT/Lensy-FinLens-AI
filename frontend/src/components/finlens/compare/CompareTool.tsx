@@ -8,18 +8,16 @@ import { thaiDate } from "@/lib/dataStatus";
 import { FEE_PHASES } from "@/lib/feePhases";
 import { ESTIMATE_NOTE, NOT_FOUND, NOT_IN_DOCS, totalCostLabel } from "@/lib/disclaimer";
 import { baht, docPct, pct } from "@/lib/money";
-import { useTheme } from "@/lib/theme";
 import { ASSET_CLASS_LABEL, DEFAULT_ANNUAL_RETURN, defaultReturnFor, feeGapBaht, MAX_YEARS, MIN_YEARS, trueCost, type TrueCostResult } from "@/lib/trueCost";
 import { sourceRef } from "@/lib/sources";
 
 import { DataStatusBadge } from "../app/DataStatusBadge";
 import { SampleBadge } from "../SampleBadge";
 import { Icon } from "../Icon";
-import { Lensy } from "../Lensy";
 import { CompareOverview } from "./CompareOverview";
 import { feeBreakdown } from "@/lib/feeBreakdown";
 import { fundLinks } from "@/lib/fundLinks";
-import { CostChart, SERIES_COLORS, type ChartRow, type ChartSeries } from "./CostChart";
+import { CostChart, seriesColor, type ChartRow, type ChartSeries } from "./CostChart";
 import { searchFunds } from "@/lib/fundSearch";
 import { MAX_COMPARE_FUNDS } from "@/lib/limits";
 
@@ -35,8 +33,7 @@ const AMOUNT_PRESETS = [10_000, 100_000, 500_000, 1_000_000];
 type Selected = { code: string; slot: number };
 
 function Swatch({ slot }: { slot: number }) {
-  const { resolved } = useTheme();
-  return <i className="inline-block h-3 w-3 shrink-0 rounded-full" style={{ background: SERIES_COLORS[resolved][slot] }} aria-hidden="true" />;
+  return <i className="inline-block h-3 w-3 shrink-0 rounded-full" style={{ background: seriesColor(slot) }} aria-hidden="true" />;
 }
 
 /**
@@ -74,7 +71,7 @@ function FundPicker({
             const f = byCode.get(s.code);
             if (!f) return null;
             return (
-              <li key={s.code} className="inline-flex min-h-[44px] max-w-full items-center gap-2 rounded-full border border-brand/40 bg-brand-soft py-1 pl-3.5 pr-1.5 text-[15px] font-semibold text-ink">
+              <li key={s.code} className="inline-flex min-h-[44px] max-w-full items-center gap-2 rounded-btn border border-brand/40 bg-brand-soft py-1 pl-3.5 pr-1.5 text-[16px] font-semibold text-ink">
                 <Swatch slot={s.slot} />
                 <span className="min-w-0 truncate">{f.nameTh}</span>
                 <button
@@ -102,10 +99,10 @@ function FundPicker({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="ค้นหาชื่อหรือรหัสกอง"
             aria-label="ค้นหากอง"
-            className="min-h-[44px] w-full rounded-xl bg-line-subtle pl-11 pr-4 text-[15px] text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-brand/40"
+            className="min-h-[44px] w-full rounded-xl bg-line-subtle pl-11 pr-4 text-[16px] text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-brand/40"
           />
         </div>
-        <p className="m-0 px-2 text-[12.5px] text-ink-muted">
+        <p className="m-0 px-2 text-[13px] text-ink-muted">
           {searching
             ? total > options.length
               ? `พบ ${total.toLocaleString("th-TH")} กอง แสดง ${options.length} กองที่ตรงที่สุด พิมพ์เพิ่มเพื่อให้แคบลง`
@@ -138,10 +135,10 @@ function FundPicker({
                   </span>
                   <span className="flex min-w-0 flex-col">
                     {/* long fund names wrap to two lines inside the box instead of running past it */}
-                    <span className="line-clamp-2 break-words text-[14.5px] font-semibold leading-snug text-ink">
-                      {f.nameTh} {f.isSample && <span className="text-[11px] font-medium text-sun-ink">(ตัวอย่าง)</span>}
+                    <span className="line-clamp-2 break-words text-[14px] font-semibold leading-snug text-ink">
+                      {f.nameTh} {f.isSample && <span className="text-[13px] font-medium text-sun-ink">(ตัวอย่าง)</span>}
                     </span>
-                    <span className="truncate text-[12.5px] text-ink-muted">{f.code}</span>
+                    <span className="truncate text-[13px] text-ink-muted">{f.code}</span>
                   </span>
                 </button>
               </li>
@@ -156,7 +153,7 @@ function FundPicker({
             type="button"
             onClick={onStart}
             disabled={selected.length < min}
-            className="inline-flex min-h-[50px] items-center rounded-full bg-brand px-8 text-[16px] font-bold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-[50px] items-center rounded-btn bg-brand px-8 text-[16px] font-bold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-40"
           >
             {startLabel}
           </button>
@@ -210,7 +207,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
     const ref = item.value !== null ? item : rest ? rest.ter : null;
     const node =
       value === null || !ref ? (
-        <span className="text-[13.5px] text-ink-faint">{own.emptyText ? "ไม่มี (ลงทุนตรง)" : NOT_IN_DOCS}</span>
+        <span className="text-[14px] text-ink-faint">{own.emptyText ? "ไม่มี (ลงทุนตรง)" : NOT_IN_DOCS}</span>
       ) : (
         // the source of every figure shows on hover (title)
         <span className={insideTer ? "text-ink-muted" : "font-bold text-ink"} title={sourceRef(ref.page, ref.source)}>
@@ -317,7 +314,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
             step={1000}
             value={amount}
             onChange={(e) => setAmount(Number(e.target.value))}
-            className="min-h-[44px] rounded-xl border border-line bg-surface px-3 text-[17px] text-ink focus:border-brand"
+            className="min-h-[44px] rounded-xl border border-line bg-surface px-3 text-[16px] text-ink focus:border-brand"
           />
           <span className="flex flex-wrap gap-1.5">
             {AMOUNT_PRESETS.map((v) => (
@@ -336,7 +333,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
           <span className="flex justify-between font-semibold">
             จำนวนปี <b className="text-brand">{years} ปี</b>
           </span>
-          <input type="range" min={MIN_YEARS} max={MAX_YEARS} step={1} value={years} onChange={(e) => setYears(Number(e.target.value))} className="h-2 cursor-pointer accent-[#087653]" />
+          <input type="range" min={MIN_YEARS} max={MAX_YEARS} step={1} value={years} onChange={(e) => setYears(Number(e.target.value))} className="h-2 cursor-pointer accent-brand" />
           <span className="flex justify-between text-[12px] text-ink-faint">
             <span>{MIN_YEARS}</span>
             <span>{MAX_YEARS}</span>
@@ -356,9 +353,9 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
               setReturnPct(Number(e.target.value));
               setReturnTouched(true);
             }}
-            className="h-2 cursor-pointer accent-[#087653]"
+            className="h-2 cursor-pointer accent-brand"
           />
-          <span className="flex flex-wrap items-center gap-x-2 text-[12px] text-ink-faint">
+          <span className="flex flex-wrap items-center gap-x-2 text-[13px] text-ink-faint">
             สมมติฐาน ไม่ใช่การคาดการณ์ (ค่าเริ่มต้น {suggestedPct}%{defaultReason})
             {returnTouched && usedPct !== suggestedPct && (
               <button type="button" onClick={() => setReturnTouched(false)} className="font-semibold text-brand underline-offset-2 hover:underline">
@@ -471,13 +468,13 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
           <h2 id="table-title" className="m-0 text-[18px] font-bold">
             Fee X-Ray: ค่าใช้จ่ายทุกชั้น แยกตามช่วงที่จ่าย
           </h2>
-          <p className="m-0 text-[13.5px] text-ink-muted">ชี้ที่ตัวเลขเพื่อดูว่ามาจากเอกสารหน้าไหน · ช่องสีเหลืองคือค่าใช้จ่ายที่ Factsheet ไม่ได้แสดง</p>
+          <p className="m-0 text-[14px] text-ink-muted">ชี้ที่ตัวเลขเพื่อดูว่ามาจากเอกสารหน้าไหน · ช่องสีเหลืองคือค่าใช้จ่ายที่ Factsheet ไม่ได้แสดง</p>
         </div>
 
         <ul className="m-0 flex list-none flex-col gap-3 p-3 sm:hidden">
           {chosen.map((s) => (
             <li key={s.code} className="overflow-hidden rounded-2xl border border-line">
-              <div className="flex flex-col gap-1 bg-brand-dark px-4 py-3 text-white">
+              <div className="flex flex-col gap-1 bg-navy px-4 py-3 text-white">
                 <span className="flex items-center gap-1.5 text-[16px] font-bold">
                   <span className="flex rounded-full ring-2 ring-white">
                     <Swatch slot={s.slot} />
@@ -488,7 +485,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
                 {s.fund.status.kind !== "verified" && <DataStatusBadge status={s.fund.status} chipOnly />}
               </div>
               <div className="flex items-center justify-between gap-3 border-b-2 border-brand/20 bg-brand-soft px-4 py-3">
-                <span className="text-[15px] font-bold text-ink">{totalCostLabel(s.fund.costIsEstimate)}</span>
+                <span className="text-[16px] font-bold text-ink">{totalCostLabel(s.fund.costIsEstimate)}</span>
                 {s.fund.annualCostRate === null ? (
                   <span className="text-[13px] text-ink-muted">คำนวณไม่ได้</span>
                 ) : (
@@ -497,7 +494,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
               </div>
               {phaseRows.map(({ ph, layers }) => (
                 <Fragment key={ph.phase}>
-                  <div className="bg-brand px-4 py-1.5 text-[13.5px] font-bold text-white">
+                  <div className="bg-brand px-4 py-1.5 text-[14px] font-bold text-white">
                     {ph.title} <span className="font-normal text-white/80">· {ph.phase === "hold" ? "ต่อปี" : "ต่อครั้ง"}</span>
                   </div>
                   {layers.map((layer) => {
@@ -508,7 +505,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
                         className={`flex items-start justify-between gap-3 border-b border-line-subtle py-2.5 pr-4 last:border-0 ${c.insideTer ? "pl-8" : "pl-4"} ${c.hidden ? "bg-sun-soft" : ""}`}
                       >
                         <span className={`text-[14px] ${c.insideTer ? "text-ink-muted" : "text-ink"}`}>{c.label}</span>
-                        <span className="shrink-0 text-right text-[15px]">{c.node}</span>
+                        <span className="shrink-0 text-right text-[16px]">{c.node}</span>
                       </div>
                     );
                   })}
@@ -519,7 +516,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
         </ul>
 
         <div className="hidden overflow-x-auto px-3 pb-3 sm:block md:px-4">
-          <table className="w-full min-w-[620px] table-fixed border-collapse overflow-hidden rounded-2xl text-left text-[15px]">
+          <table className="w-full min-w-[620px] table-fixed border-collapse overflow-hidden rounded-2xl text-left text-[16px]">
             <colgroup>
               <col className="w-[30%]" />
               {chosen.map((s) => (
@@ -527,7 +524,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
               ))}
             </colgroup>
             <thead>
-              <tr className="bg-brand-dark text-white">
+              <tr className="bg-navy text-white">
                 <th className="p-3" aria-label="รายการ" />
                 {chosen.map((s) => (
                   <th key={s.code} className="p-3 align-top font-normal">
@@ -591,7 +588,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
             </tbody>
           </table>
         </div>
-        <p className="m-0 border-t border-line px-5 py-3 text-[13.5px] text-ink-muted md:px-6">
+        <p className="m-0 border-t border-line px-5 py-3 text-[14px] text-ink-muted md:px-6">
           ต้นทุนต่อปีรวม = ค่าใช้จ่ายรวมของกอง (TER) + ค่าใช้จ่ายของกองทุนหลัก ถ้าเอกสารระบุว่า TER ยังไม่รวม · เทียบเฉพาะค่าธรรมเนียม ไม่ได้บอกว่ากองไหนดีกว่า
           {chosen.some((s) => s.fund.costIsEstimate) && <> · {ESTIMATE_NOTE}</>}
         </p>
@@ -600,7 +597,6 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
       {/* next step: the same funds, in baht */}
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-brand/15 bg-gradient-to-r from-brand-soft to-brand-tint py-4 pl-4 pr-5 md:pl-5 md:pr-6">
         <div className="flex items-center gap-4">
-          <Lensy pose="coins" size={72} className="shrink-0 max-sm:!h-[56px] max-sm:!w-[56px]" />
           <div className="flex flex-col gap-0.5">
             <b className="text-[18px] text-ink">อยากรู้ว่าต่างกันกี่บาท?</b>
             <span className="text-[14px] text-ink-muted">ใช้กองที่เลือกไว้ ปรับเงินลงทุนและจำนวนปีได้เอง</span>
@@ -608,7 +604,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
         </div>
         <Link
           href={`/calculator?funds=${encodeURIComponent(selected.map((s) => s.code).join(","))}`}
-          className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-brand-dark px-6 font-bold text-white no-underline hover:bg-brand max-sm:w-full max-sm:justify-center"
+          className="group inline-flex min-h-[48px] items-center gap-2 rounded-btn bg-brand px-6 font-bold text-white no-underline hover:bg-brand-dark max-sm:w-full max-sm:justify-center"
         >
           คำนวณเป็นเงินบาท
           <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
@@ -623,7 +619,7 @@ export function CompareTool({ funds, initialCodes, mode }: { funds: CompareFund[
         <h2 id="assume-title" className="m-0 text-[17px] font-bold">
           สมมติฐานที่ใช้คำนวณ
         </h2>
-        <ul className="m-0 mt-2 flex flex-col gap-1 pl-5 text-[14.5px] text-ink-body">
+        <ul className="m-0 mt-2 flex flex-col gap-1 pl-5 text-[14px] text-ink-body">
           {assumptions.map((a) => (
             <li key={a}>{a}</li>
           ))}

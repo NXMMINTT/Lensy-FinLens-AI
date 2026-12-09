@@ -27,7 +27,7 @@ export default async function CheckoutPage({ searchParams }: Props) {
 
   return (
     <AppShell>
-      <PageHeader label="Checkout" title="สรุปยอด" mark="ก่อนชำระเงิน" text="ดูราคา รอบบิล การต่ออายุ การยกเลิก และการคืนเงินให้ครบก่อนตัดสินใจ หน้านี้เป็นหน้าสาธิต ยังไม่รับชำระเงินจริง" pose="coins" />
+      <PageHeader label="Checkout" title="สรุปยอด" mark="ก่อนชำระเงิน" text="ดูราคา รอบบิล การต่ออายุ การยกเลิก และการคืนเงินให้ครบก่อนตัดสินใจ หน้านี้เป็นหน้าสาธิต ยังไม่รับชำระเงินจริง" />
 
       <section aria-labelledby="sum-title" className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5 md:p-6">
         <h2 id="sum-title" className="m-0 flex flex-wrap items-center gap-2 text-[20px] font-bold">

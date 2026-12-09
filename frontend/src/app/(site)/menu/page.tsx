@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function MenuPage() {
   return (
     <AppShell>
-      <PageHeader label="เมนูเพิ่มเติม" title="ทุกหน้าของ FinLens" mark="ในที่เดียว" text="แยกตามหมวด และบอกสถานะของแต่ละหน้าตรง ๆ ว่าใช้งานได้จริง เป็นต้นแบบ หรืออยู่ในแผนงาน" pose="wave" />
+      <PageHeader label="เมนูเพิ่มเติม" title="ทุกหน้าของ FinLens" mark="ในที่เดียว" text="แยกตามหมวด และบอกสถานะของแต่ละหน้าตรง ๆ ว่าใช้งานได้จริง เป็นต้นแบบ หรืออยู่ในแผนงาน" />
 
       <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-3" aria-label="ความหมายของสถานะ">
         {(Object.keys(STATUS_LABEL) as PageStatus[]).map((s) => (

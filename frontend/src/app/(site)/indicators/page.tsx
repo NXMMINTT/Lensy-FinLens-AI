@@ -20,7 +20,6 @@ export default function IndicatorStorePage() {
         title="เลือกเครื่องมือ"
         mark="ให้ตรงกับสิ่งที่ต้องการวิเคราะห์"
         text="เครื่องมือวิเคราะห์และผลิตภัณฑ์จากพาร์ตเนอร์ ทุกตัวบอกเจ้าของ วิธีใช้ ข้อจำกัด และเงื่อนไขสิทธิก่อนเปิดให้ทดลองหรือจำหน่าย"
-        pose="chart"
         badge={<span className="rounded-full border border-white/40 px-2 py-0.5 text-[11.5px] font-bold uppercase tracking-wider text-white">Partner Collection · ข้อเสนอความร่วมมือ</span>}
       />
 

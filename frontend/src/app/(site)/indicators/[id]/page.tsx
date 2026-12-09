@@ -41,7 +41,7 @@ export default async function IndicatorPage({ params }: Props) {
       </nav>
 
       <header className="flex flex-col gap-2 rounded-2xl bg-navy p-6 text-white md:p-8">
-        <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-[#E3C48F]">Partner Collection · {i.partner}</span>
+        <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-gold">Partner Collection · {i.partner}</span>
         <StatusBadge className="self-start" />
         <h1 className="m-0 text-[30px] font-bold leading-tight md:text-[40px]">{i.name}</h1>
         <span className="self-start rounded-full bg-white/15 px-3 py-1 text-[13.5px] font-bold">สถานะ: {STATUS_LABEL[i.status]}</span>

@@ -40,7 +40,7 @@ function Slider({
         </span>
         <b className="text-brand">{shown}</b>
       </span>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="h-2 cursor-pointer accent-[#087653]" />
+      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="h-2 cursor-pointer accent-brand" />
       <span className="flex justify-between text-[12px] text-ink-faint">
         <span>{min}</span>
         <span>{max}</span>

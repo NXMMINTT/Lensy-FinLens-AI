@@ -114,7 +114,7 @@ function JoinButton({ room, agreed }: { room: PublicRoom; agreed: boolean }) {
     <a
       href={joinHref(room.id)}
       rel="nofollow"
-      className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-linegreen px-5 text-[14.5px] font-bold text-white no-underline hover:bg-[#05B34C]"
+      className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-linegreen px-5 text-[14px] font-bold text-obsidian no-underline hover:bg-linegreen-hover"
     >
       {room.access === "Free" ? "เข้าร่วมผ่าน LINE OpenChat" : "ตรวจสิทธิแล้วเข้าร่วม"}
     </a>

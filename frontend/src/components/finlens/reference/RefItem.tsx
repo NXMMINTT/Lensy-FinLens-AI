@@ -24,7 +24,7 @@ export function Linked({ text }: { text: string }) {
 /** A topic's sources: name as a link (when there is one) and how official the source is. */
 export function SourceList({ sources }: { sources: RefSource[] }) {
   return (
-    <ul className="m-0 flex flex-col gap-1.5 pl-5 text-[14.5px] text-ink-body">
+    <ul className="m-0 flex flex-col gap-1.5 pl-5 text-[14px] text-ink-body">
       {sources.map((s) => (
         <li key={s.key} className="break-words">
           {s.url ? (
@@ -34,7 +34,7 @@ export function SourceList({ sources }: { sources: RefSource[] }) {
           ) : (
             s.name
           )}
-          {s.tier && <span className="text-[12.5px] text-ink-muted"> · {s.tier}</span>}
+          {s.tier && <span className="text-[13px] text-ink-muted"> · {s.tier}</span>}
         </li>
       ))}
     </ul>

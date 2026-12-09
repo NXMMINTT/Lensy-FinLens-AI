@@ -50,7 +50,7 @@ export default function EvidenceReportPage() {
   return (
     <AppShell>
       <header className="flex flex-col gap-2 rounded-2xl bg-navy p-6 text-white md:p-8 print:bg-white print:p-0 print:text-ink">
-        <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-[#E3C48F] print:text-gold-dark">Professional · Evidence Report</span>
+        <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-gold print:text-gold-ink">Professional · Evidence Report</span>
         <StatusBadge className="self-start print:hidden" />
         <h1 className="m-0 text-[28px] font-bold leading-tight md:text-[36px]">ที่มาของตัวเลขสำคัญ ทุกกอง</h1>
         <p className="m-0 opacity-90">ค่า เลขหน้า เอกสาร วันที่ และสถานะการตรวจ ตามที่เอกสารของแต่ละกองระบุ</p>

@@ -77,7 +77,7 @@ export function LoginPanel({ next, demoAllowed }: { next: string; demoAllowed: b
   return (
     <div className="flex w-full flex-col gap-5">
       <div className="flex flex-col gap-1.5">
-        <span className="text-[15px] font-semibold text-brand">ยินดีต้อนรับค่ะ</span>
+        <span className="text-[16px] font-semibold text-brand">ยินดีต้อนรับค่ะ</span>
         <h1 id="login-title" className="m-0 text-[28px] font-bold leading-snug">
           เข้าสู่ระบบ
         </h1>
@@ -89,7 +89,7 @@ export function LoginPanel({ next, demoAllowed }: { next: string; demoAllowed: b
           type="button"
           onClick={lineLogin}
           disabled={busy}
-          className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-linegreen px-6 font-bold text-white shadow-[0_10px_24px_rgba(6,199,85,.3)] hover:bg-[#05B34C] disabled:opacity-60"
+          className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-btn bg-linegreen px-6 font-bold text-obsidian hover:bg-linegreen-hover disabled:opacity-60"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z" />
@@ -105,12 +105,12 @@ export function LoginPanel({ next, demoAllowed }: { next: string; demoAllowed: b
           type="button"
           onClick={demoLogin}
           disabled={busy}
-          className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full border-2 border-brand px-6 font-bold text-brand hover:bg-brand-soft disabled:opacity-60"
+          className="inline-flex min-h-[48px] w-full items-center justify-center rounded-btn border-2 border-brand px-6 font-bold text-brand hover:bg-brand-soft disabled:opacity-60"
         >
           เข้าโหมดทดลอง
         </button>
       )}
-      {demoAllowed && <p className="m-0 -mt-3 text-[12.5px] text-ink-muted">โหมดทดลองมีเฉพาะตอนพัฒนา หรือก่อนตั้งค่า LINE Login</p>}
+      {demoAllowed && <p className="m-0 -mt-3 text-[13px] text-ink-muted">โหมดทดลองมีเฉพาะตอนพัฒนา หรือก่อนตั้งค่า LINE Login</p>}
 
       {error && (
         <div role="alert" className="flex w-full flex-wrap items-center justify-between gap-2 rounded-xl bg-danger-soft px-3 py-2 text-[14px] text-danger-ink">
@@ -120,7 +120,7 @@ export function LoginPanel({ next, demoAllowed }: { next: string; demoAllowed: b
               type="button"
               onClick={retry}
               disabled={busy}
-              className="rounded-full border border-danger-line bg-surface px-3.5 py-1 text-[13.5px] font-bold text-danger-ink hover:bg-danger-soft disabled:opacity-60"
+              className="rounded-full border border-danger-line bg-surface px-3.5 py-1 text-[14px] font-bold text-danger-ink hover:bg-danger-soft disabled:opacity-60"
             >
               ลองใหม่
             </button>
@@ -137,7 +137,7 @@ export function LoginPanel({ next, demoAllowed }: { next: string; demoAllowed: b
               </svg>
             </span>
             <span className="flex flex-col leading-snug">
-              <b className="text-[14.5px]">{p.title}</b>
+              <b className="text-[14px]">{p.title}</b>
               <span className="text-[13px] text-ink-muted">{p.text}</span>
             </span>
           </li>

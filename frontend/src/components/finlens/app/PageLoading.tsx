@@ -7,7 +7,7 @@ import { LoadingState } from "./States";
  */
 export function PageLoading() {
   return (
-    <main className="min-h-[70svh] bg-cloud">
+    <main className="min-h-[70svh] bg-page">
       <div className="mx-auto max-w-[1100px] px-4 py-24 md:px-6">
         <LoadingState />
       </div>

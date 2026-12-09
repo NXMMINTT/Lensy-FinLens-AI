@@ -37,7 +37,6 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
         title="ลงทุนไม่จำเป็นต้อง"
         mark="เรียนรู้คนเดียว"
         text="พบเพื่อนที่สนใจเรื่องเดียวกัน แชร์ประสบการณ์ และเรียนรู้การใช้เครื่องมือไปด้วยกัน"
-        pose="heart"
         art={<CommunityPeople size={140} />}
       />
 

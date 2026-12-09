@@ -22,14 +22,14 @@ export default function StocksPage() {
 
   return (
     <AppShell>
-      <PageHeader label="สำรวจตลาดหุ้น" title="หุ้นไทย" mark="ตามกลุ่มอุตสาหกรรม" text="ดูรายชื่อบริษัทและกลุ่มอุตสาหกรรม แล้วเปิดหน้าหุ้นแต่ละตัวได้ ราคาและตัวเลขตลาดจะแสดงเมื่อเชื่อมแหล่งข้อมูลที่มีสิทธิเผยแพร่แล้ว" pose="chart" />
+      <PageHeader label="สำรวจตลาดหุ้น" title="หุ้นไทย" mark="ตามกลุ่มอุตสาหกรรม" text="ดูรายชื่อบริษัทและกลุ่มอุตสาหกรรม แล้วเปิดหน้าหุ้นแต่ละตัวได้ ราคาและตัวเลขตลาดจะแสดงเมื่อเชื่อมแหล่งข้อมูลที่มีสิทธิเผยแพร่แล้ว" />
 
       <p role="status" className="m-0 rounded-2xl border border-gold/40 bg-gold-soft px-4 py-3 text-[15px] font-semibold text-gold-ink">
         {MARKET_NOT_CONNECTED} · หน้านี้ยังไม่แสดงราคา มูลค่าตลาด หรือตัวเลขใด ๆ ของหุ้น
       </p>
 
       {stocks.length === 0 ? (
-        <EmptyState title="ยังไม่มีรายชื่อหุ้นในระบบ" text={MARKET_NOT_CONNECTED} pose="chart" />
+        <EmptyState title="ยังไม่มีรายชื่อหุ้นในระบบ" text={MARKET_NOT_CONNECTED} />
       ) : (
         industries.map((ind) => (
           <section key={ind} aria-labelledby={`ind-${ind}`} className="flex flex-col gap-2">

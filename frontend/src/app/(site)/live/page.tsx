@@ -29,7 +29,7 @@ export default function LivePage() {
 
   return (
     <AppShell>
-      <PageHeader label="Live" title="ดูการใช้เครื่องมือจริง" mark="แบบสด" text="สาธิตเครื่องมือ FinLens แบบสด พร้อมบทเรียนสั้น ๆ เพื่อการเรียนรู้เท่านั้น ไม่ชักชวนซื้อขาย" pose="laptop" />
+      <PageHeader label="Live" title="ดูการใช้เครื่องมือจริง" mark="แบบสด" text="สาธิตเครื่องมือ FinLens แบบสด พร้อมบทเรียนสั้น ๆ เพื่อการเรียนรู้เท่านั้น ไม่ชักชวนซื้อขาย" />
 
       <section aria-labelledby="live-title" className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5 md:p-6">
         <h2 id="live-title" className="m-0 text-[22px] font-bold">
@@ -37,7 +37,7 @@ export default function LivePage() {
         </h2>
         {sessions.length === 0 ? (
           <>
-            <EmptyState title="ยังไม่มีตาราง Live รอบถัดไป" text="เพิ่มเพื่อน LINE ของน้อง Lensy เพื่อรับประกาศเมื่อมีรอบใหม่ ระหว่างนี้ลองตามขั้นตอนด้านล่างได้เลย" pose="laptop" />
+            <EmptyState title="ยังไม่มีตาราง Live รอบถัดไป" text="เพิ่มเพื่อน LINE ของน้อง Lensy เพื่อรับประกาศเมื่อมีรอบใหม่ ระหว่างนี้ลองตามขั้นตอนด้านล่างได้เลย" />
             {LINE_ADD_FRIEND_URL !== "#" && <LineAddFriendButton label="เพิ่มเพื่อน LINE รับประกาศ" className="self-start" />}
           </>
         ) : (

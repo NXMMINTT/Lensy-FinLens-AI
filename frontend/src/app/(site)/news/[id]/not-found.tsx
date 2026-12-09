@@ -16,7 +16,6 @@ export default function NewsNotFound() {
       <EmptyState
         title="ไม่พบข่าวนี้"
         text="ตอนนี้ FinLens ยังไม่ได้เชื่อมแหล่งข่าว จึงยังไม่มีข่าวให้เปิดอ่าน และจะไม่แสดงข่าวจำลองหรือข่าวที่เดาขึ้น"
-        pose="magnifier"
         action={{ href: "/news", label: "กลับไปหน้าข่าว" }}
       />
     </AppShell>

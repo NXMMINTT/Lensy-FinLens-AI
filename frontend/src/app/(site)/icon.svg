@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <!-- Favicon: the FinLens mark (components/finlens/Logo.tsx) in the theme-v5 palette. A static file cannot read CSS variables. -->
+  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10" fill="#0B0F2B" stroke="#D4AF37" stroke-width="1.5"/>
+  <circle cx="17.5" cy="17.5" r="9" fill="none" stroke="#F7FAFF" stroke-width="2.75"/>
+  <path d="M12.6 20.6l3.1-3.1 2.6 2 4.1-4.7" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24.4 24.4l6.4 6.4" stroke="#E10600" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,28 +1,38 @@
+import {
+  BookOpen,
+  Calculator,
+  ChartCandlestick,
+  GitCompareArrows,
+  MessageCircle,
+  Newspaper,
+  Search,
+  ShieldAlert,
+  SpellCheck,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
 
-import { BookOpen, ChartCandlestick, Newspaper, ShieldAlert, SpellCheck, Users } from "lucide-react";
-
 import { LearnCard } from "../learn/LearnCard";
-import { Lensy, type LensyPose } from "../Lensy";
 
-type Tile = { title: string; text: string; pose: LensyPose; href: string };
+type Tile = { title: string; text: string; icon: LucideIcon; href: string };
 
 /** What people use most: four big tiles at the top. */
 const MAIN: Tile[] = [
-  { title: "เทียบกองทุน", text: "เห็นความแตกต่าง", pose: "magnifier", href: "/compare" },
-  { title: "ดูทีละกอง", text: "เข้าใจข้อมูลเชิงลึก", pose: "checklist", href: "/explain" },
-  { title: "คำนวณเป็นบาท", text: "รู้ผลกระทบของต้นทุน", pose: "coins", href: "/calculator" },
-  { title: "ถาม Lensy", text: "ตอบคำถามพร้อมหลักฐาน", pose: "idea", href: "/chat" },
+  { title: "เทียบกองทุน", text: "เห็นความแตกต่าง", icon: GitCompareArrows, href: "/compare" },
+  { title: "ดูทีละกอง", text: "เข้าใจข้อมูลเชิงลึก", icon: Search, href: "/explain" },
+  { title: "คำนวณเป็นบาท", text: "รู้ผลกระทบของต้นทุน", icon: Calculator, href: "/calculator" },
+  { title: "ถาม Lensy", text: "ตอบคำถามพร้อมหลักฐาน", icon: MessageCircle, href: "/chat" },
 ];
 
 /** Learning: small links at the bottom (FinLens Academy). */
-const LEARN_LINKS = [
-  { title: "พื้นฐาน", text: "กองทุนคืออะไร เริ่มต้นอย่างไร", href: "/learn", Icon: BookOpen },
-  { title: "ความเสี่ยง", text: "ความผันผวนและปัจจัยเสี่ยง", href: "/academy#risk", Icon: ShieldAlert },
-  { title: "คำศัพท์", text: "NAV, TER และศัพท์อื่น ๆ", href: "/glossary", Icon: SpellCheck },
-  { title: "บทความ", text: "เรียนรู้แล้วลองใช้เครื่องมือ", href: "/academy#articles", Icon: Newspaper },
+const LEARN_LINKS: Tile[] = [
+  { title: "พื้นฐาน", text: "กองทุนคืออะไร เริ่มต้นอย่างไร", href: "/learn", icon: BookOpen },
+  { title: "ความเสี่ยง", text: "ความผันผวนและปัจจัยเสี่ยง", href: "/academy#risk", icon: ShieldAlert },
+  { title: "คำศัพท์", text: "NAV, TER และศัพท์อื่น ๆ", href: "/glossary", icon: SpellCheck },
+  { title: "บทความ", text: "เรียนรู้แล้วลองใช้เครื่องมือ", href: "/academy#articles", icon: Newspaper },
   // brief V3 §3: Community sits under learning
-  { title: "Community", text: "ห้องคุยกับนักลงทุนบน LINE", href: "/community", Icon: Users },
+  { title: "Community", text: "ห้องคุยกับนักลงทุนบน LINE", href: "/community", icon: Users },
 ];
 
 /** Tools that were on this menu before: kept, as smaller links under the learning row. */
@@ -31,7 +41,20 @@ const MORE = [
   { title: "สัญญาณเตือนกลโกง", href: "/red-flags" },
 ];
 
-const CARD = "rounded-2xl border text-ink no-underline transition hover:-translate-y-0.5 hover:border-brand";
+/** Thin line icon in a hairline circle; on hover the circle fills with the text colour (works in light and dark). */
+function TileIcon({ icon: Icon, size = "md" }: { icon: LucideIcon; size?: "sm" | "md" | "lg" }) {
+  const box = { sm: "h-9 w-9", md: "h-12 w-12", lg: "h-14 w-14" }[size];
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex shrink-0 items-center justify-center rounded-full border border-line text-ink transition duration-base group-hover:border-ink group-hover:bg-ink group-hover:text-surface ${box}`}
+    >
+      <Icon size={{ sm: 17, md: 21, lg: 24 }[size]} strokeWidth={1.5} />
+    </span>
+  );
+}
+
+const CARD = "group rounded-card border border-line bg-surface text-ink no-underline transition duration-base hover:border-ink/30";
 
 export function FeatureMenu() {
   return (
@@ -42,10 +65,10 @@ export function FeatureMenu() {
         </h2>
         <div className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
           {MAIN.map((t) => (
-            <Link key={t.href} href={t.href} className={`${CARD} flex items-center gap-3 border-line bg-surface p-4 shadow-[0_4px_14px_rgba(20,46,34,.05)] lg:flex-col lg:items-start lg:p-5`}>
-              <Lensy pose={t.pose} size={76} />
-              <span className="flex flex-col gap-1">
-                <b className="text-[19px] leading-snug">{t.title}</b>
+            <Link key={t.href} href={t.href} className={`${CARD} flex items-center gap-4 p-5 lg:flex-col lg:items-start`}>
+              <TileIcon icon={t.icon} size="lg" />
+              <span className="flex min-w-0 flex-col gap-1">
+                <b className="text-[18px] leading-snug">{t.title}</b>
                 <span className="text-[14px] leading-snug text-ink-muted">{t.text}</span>
               </span>
             </Link>
@@ -54,17 +77,15 @@ export function FeatureMenu() {
       </section>
 
       <section className="grid gap-3 md:grid-cols-[1.4fr_1fr] md:gap-4" aria-label="ติดตามและเครื่องมือ">
-        <Link href="/watchlist" className={`${CARD} flex flex-col gap-1.5 border-brand/30 bg-brand-soft p-5`}>
-          <span className="text-[13px] font-bold uppercase tracking-wider text-brand">ติดตามการลงทุน</span>
+        <Link href="/watchlist" className={`${CARD} flex flex-col gap-1.5 bg-brand-soft p-5`}>
+          <span className="text-[13px] font-bold uppercase tracking-wider text-ink-muted">ติดตามการลงทุน</span>
           <b className="text-[20px] leading-snug">วันนี้มีอะไรเปลี่ยนไป?</b>
-          <span className="text-[14.5px] text-ink-body">ข่าวและข้อมูลของกองทุนที่คุณติดตาม</span>
+          <span className="text-[14px] text-ink-body">ข่าวและข้อมูลของกองทุนที่คุณติดตาม</span>
         </Link>
-        <Link href="/indicators" className={`${CARD} flex items-center gap-4 border-line bg-surface p-5`}>
-          <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy text-white">
-            <ChartCandlestick size={22} strokeWidth={1.9} />
-          </span>
+        <Link href="/indicators" className={`${CARD} flex items-center gap-4 p-5`}>
+          <TileIcon icon={ChartCandlestick} />
           <span className="flex flex-col gap-1">
-            <b className="text-[19px] leading-snug">Indicator Store</b>
+            <b className="text-[18px] leading-snug">Indicator Store</b>
             <span className="text-[14px] text-ink-muted">เครื่องมือวิเคราะห์และผลิตภัณฑ์พาร์ตเนอร์</span>
           </span>
         </Link>
@@ -75,19 +96,17 @@ export function FeatureMenu() {
           <h2 id="learn-title" className="m-0 text-[18px] font-bold">
             เรียนรู้เพิ่มเติม
           </h2>
-          <Link href="/academy" className="text-[14.5px] font-bold text-brand underline-offset-4 hover:underline">
+          <Link href="/academy" className="text-[14px] font-bold text-brand underline-offset-4 hover:underline">
             FinLens Academy →
           </Link>
         </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
-          {LEARN_LINKS.map(({ title, text, href, Icon }) => (
-            <Link key={href} href={href} className={`${CARD} flex items-center gap-3 border-line bg-surface px-3 py-3`}>
-              <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
-                <Icon size={18} strokeWidth={1.9} />
-              </span>
+          {LEARN_LINKS.map((t) => (
+            <Link key={t.href} href={t.href} className={`${CARD} flex items-center gap-3 px-3 py-3`}>
+              <TileIcon icon={t.icon} size="sm" />
               <span className="flex min-w-0 flex-col">
-                <b className="text-[15px] leading-snug">{title}</b>
-                <span className="text-[12.5px] leading-snug text-ink-muted">{text}</span>
+                <b className="text-[15px] leading-snug">{t.title}</b>
+                <span className="text-[13px] leading-snug text-ink-muted">{t.text}</span>
               </span>
             </Link>
           ))}
