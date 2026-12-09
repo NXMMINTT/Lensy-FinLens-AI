@@ -50,7 +50,7 @@ export default function LivePage() {
                     {new Date(s.startsAt).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Bangkok" })} · {s.host}
                   </span>
                 </span>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-bold text-brand">
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-bold text-ink">
                   ดู Live ↗
                 </a>
               </li>
@@ -66,7 +66,7 @@ export default function LivePage() {
         <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
           {DEMOS.map((d) => (
             <li key={d.href}>
-              <Link href={d.href} className="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface p-4 text-ink no-underline transition hover:border-brand">
+              <Link href={d.href} className="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface p-4 text-ink no-underline transition hover:border-ink/40">
                 <b className="text-[16.5px]">{d.title}</b>
                 <span className="text-[14px] text-ink-muted">{d.text}</span>
               </Link>
@@ -75,11 +75,11 @@ export default function LivePage() {
         </ul>
         <p className="m-0 text-[14px] text-ink-muted">
           อยากอ่านเป็นบทเรียนก่อน ไปที่{" "}
-          <Link href="/academy" className="font-semibold text-brand">
+          <Link href="/academy" className="font-semibold text-ink">
             FinLens Academy
           </Link>{" "}
           · คุยกับผู้ใช้คนอื่นที่{" "}
-          <Link href="/community" className="font-semibold text-brand">
+          <Link href="/community" className="font-semibold text-ink">
             Community
           </Link>
         </p>

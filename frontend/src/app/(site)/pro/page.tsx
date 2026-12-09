@@ -57,7 +57,7 @@ export default async function ProPage() {
 
       <nav aria-label="เครื่องมือ Professional" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {MENU.map(({ title, text, href, Icon }) => (
-          <Link key={title} href={href} className="flex flex-col gap-2 rounded-2xl border border-gold/40 bg-surface p-4 text-ink no-underline transition hover:-translate-y-0.5 hover:border-gold">
+          <Link key={title} href={href} className="flex flex-col gap-2 rounded-card border border-gold/40 bg-surface p-4 text-ink no-underline transition duration-base hover:-translate-y-0.5 hover:border-gold">
             <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-gold-soft text-gold-ink">
               <Icon size={20} strokeWidth={1.9} />
             </span>
@@ -79,7 +79,7 @@ export default async function ProPage() {
             <span key="locked" className="flex flex-col items-end gap-1 text-right">
               <span className="rounded-full bg-gold-soft px-3 py-1.5 text-[13px] font-semibold text-gold-ink">🔒 Export สำหรับสมาชิก Professional</span>
               {!access.signedIn && (
-                <Link href="/login?next=/pro" className="text-[13px] font-semibold text-brand">
+                <Link href="/login?next=/pro" className="text-[13px] font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                   เข้าสู่ระบบด้วย LINE
                 </Link>
               )}
@@ -88,7 +88,7 @@ export default async function ProPage() {
         }
       />
 
-      <section id="evidence" aria-labelledby="evidence-title" className="flex scroll-mt-24 flex-col gap-2 rounded-2xl border border-line bg-surface p-5 md:p-6">
+      <section id="evidence" aria-labelledby="evidence-title" className="flex scroll-mt-24 flex-col gap-2 rounded-card border border-line bg-surface p-5 md:p-6">
         <span className="text-[13px] font-bold uppercase tracking-wider text-gold">Evidence Report</span>
         <h2 id="evidence-title" className="m-0 text-[20px] font-bold">
           ที่มาของตัวเลขทุกตัว
@@ -103,7 +103,7 @@ export default async function ProPage() {
 
       <p className="m-0 text-[13.5px] text-ink-muted">
         ข้อมูลเพื่อประกอบการวิเคราะห์ ไม่ใช่คำแนะนำการลงทุน ผู้ประกอบวิชาชีพควรตรวจกับเอกสารต้นทางก่อนใช้ ·{" "}
-        <Link href="/pricing" className="font-semibold text-brand">
+        <Link href="/pricing" className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
           แพ็กเกจ Professional
         </Link>
       </p>

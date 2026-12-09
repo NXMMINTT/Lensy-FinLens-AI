@@ -58,8 +58,8 @@ export function priceText(p: Plan, billing: Billing): string {
 /* ── Brief V2 §6: membership plans (proposal prices, not on sale) ──────────────────────────────
  * PLANS above is the first brief's set and is kept as it was (its test checks that no paid price is
  * shown before it is confirmed). The pricing page now shows MEMBER_PLANS: the four plans and monthly
- * prices the V2 brief gives, all labelled PROPOSAL_LABEL. The brief gives no yearly prices, so every
- * paid yearly price is null ("รอยืนยัน"). Trinity Indicators stay a separate entry (PLANS' "indicator"),
+ * prices the V2 brief gives, all labelled PROPOSAL_LABEL. Yearly prices are the brief's prototype
+ * pricing table (12 × the monthly price). Trinity Indicators stay a separate entry (PLANS' "indicator"),
  * priced by Trinity. No payment is taken anywhere (lib/payments.ts). */
 
 export const PROPOSAL_LABEL = "ราคาข้อเสนอ ยังไม่เปิดขาย";
@@ -75,7 +75,7 @@ export type MemberPlan = {
   monthly: number | null;
   /** "฿49,000+": the brief's price is a starting point */
   from?: boolean;
-  /** baht per year: the brief gives none */
+  /** baht per year (brief §6 prototype pricing: 12 × monthly); null = not given */
   yearly: number | null;
   /** what the plan gives; null = not confirmed (RIGHTS_PENDING) */
   features: string[] | null;
@@ -84,15 +84,15 @@ export type MemberPlan = {
 
 export const MEMBER_PLANS: MemberPlan[] = [
   { id: "free", name: "Free", forWho: "นักลงทุนทั่วไป · ข้อมูลและเครื่องมือพื้นฐาน", monthly: 0, yearly: 0, features: PLANS[0].features },
-  { id: "premium", name: "Premium", forWho: "นักลงทุนที่ต้องการความสามารถขั้นสูง", monthly: 2490, yearly: null, features: null },
-  { id: "professional", name: "Professional", forWho: "ผู้ประกอบวิชาชีพ · คิดต่อคน", monthly: 4990, yearly: null, features: PLANS[1].features },
+  { id: "premium", name: "Premium", forWho: "นักลงทุนที่ต้องการความสามารถขั้นสูง", monthly: 2490, yearly: 29880, features: null },
+  { id: "professional", name: "Professional", forWho: "ผู้ประกอบวิชาชีพ · คิดต่อคน", monthly: 4990, yearly: 59880, features: PLANS[1].features },
   {
     id: "enterprise",
     name: "Enterprise",
     forWho: "บริษัทและสถาบันการเงิน · ตามสัญญา",
     monthly: 49000,
     from: true,
-    yearly: null,
+    yearly: 588000,
     features: ["อย่างน้อยเท่าแพ็กเกจ Professional", `จำนวนผู้ใช้และสิทธิเพิ่มเติม${BY_CONTRACT}`],
     note: BY_CONTRACT,
   },

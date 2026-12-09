@@ -16,12 +16,17 @@ export default function MenuPage() {
 
   return (
     <AppShell sampleNote={anySample}>
-      <header className="flex flex-wrap items-center justify-between gap-6 rounded-card bg-gradient-to-br from-navy to-obsidian px-6 py-7 text-white md:px-9 md:py-9">
-        <div className="flex max-w-[640px] flex-col gap-2">
+      {/* banner: the one place on this page with a glow (theme v5), faint lens rings on the right */}
+      <header className="theme-dark hero-glow relative isolate flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-card border border-gold/20 px-6 py-8 text-ink md:px-10 md:py-11">
+        <span aria-hidden="true" className="pointer-events-none absolute -right-24 top-1/2 -z-10 h-[360px] w-[360px] -translate-y-1/2 rounded-full border border-cloud/10 max-sm:hidden" />
+        <span aria-hidden="true" className="pointer-events-none absolute -right-8 top-1/2 -z-10 h-[220px] w-[220px] -translate-y-1/2 rounded-full border border-cloud/[0.07] max-sm:hidden" />
+        <div className="flex max-w-[640px] flex-col gap-2.5">
           <span className="text-[13px] font-bold uppercase tracking-[0.14em] text-gold">FinLens Fund Intelligence</span>
           <StatusBadge className="self-start" />
-          <h1 className="m-0 text-[28px] font-bold leading-tight md:text-[32px]">เข้าใจกองทุน ก่อนตัดสินใจลงทุน</h1>
-          <p className="m-0 opacity-90">เปรียบเทียบ คำนวณต้นทุน และตรวจสอบข้อมูลได้ในที่เดียว</p>
+          <h1 className="m-0 text-[28px] font-bold leading-tight md:text-[32px]">
+            <span className="whitespace-nowrap">เข้าใจกองทุน</span> <span className="whitespace-nowrap">ก่อนตัดสินใจลงทุน</span>
+          </h1>
+          <p className="m-0 text-ink-muted">เปรียบเทียบ คำนวณต้นทุน และตรวจสอบข้อมูลได้ในที่เดียว</p>
         </div>
       </header>
 

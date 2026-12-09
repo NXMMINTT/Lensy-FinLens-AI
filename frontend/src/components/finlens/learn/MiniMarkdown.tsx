@@ -61,7 +61,7 @@ export function MiniMarkdown({ text, className = "gap-3 text-[16px]" }: { text: 
       while (i < lines.length && (ordered ? /^\d+\. /.test(lines[i]) : /^- /.test(lines[i]))) items.push(lines[i++].replace(/^(- |\d+\. )/, ""));
       const List = ordered ? "ol" : "ul";
       out.push(
-        <List key={key} className={`m-0 flex flex-col gap-1 pl-5 text-ink-body ${ordered ? "list-decimal" : "list-disc"} marker:text-brand`}>
+        <List key={key} className={`m-0 flex flex-col gap-1 pl-5 text-ink-body ${ordered ? "list-decimal" : "list-disc"} marker:text-ink-faint`}>
           {items.map((it, ii) => (
             <li key={ii}>{inline(it)}</li>
           ))}
@@ -69,7 +69,7 @@ export function MiniMarkdown({ text, className = "gap-3 text-[16px]" }: { text: 
       );
     } else if (line.startsWith("> ")) {
       out.push(
-        <blockquote key={key} className="m-0 border-l-4 border-brand/40 pl-3 text-ink-body">
+        <blockquote key={key} className="m-0 border-l-4 border-line pl-3 text-ink-body">
           {inline(line.slice(2))}
         </blockquote>,
       );

@@ -1,8 +1,9 @@
 room_id,room_name,category,cover_image,description,invite_url,access_level,room_status,moderator,rules_version,partner_approved,join_click_count
-market-room,Market Room,stock,,ห้องพูดคุยเรื่องตลาดหุ้นและข่าว แลกเปลี่ยนวิธีอ่านข้อมูลที่บอกที่มาและวันที่ ไม่ใช่ห้องส่งสัญญาณซื้อขาย,,Free,pending,,draft-1,false,
+starter-club,FinLens Starter Club,,,ห้องสำหรับมือใหม่ ถามคำศัพท์ พื้นฐานการลงทุน และวิธีใช้ FinLens,,Free,roadmap,,draft-1,false,
+market-room,FinLens Market Room,stock,,ห้องพูดคุยเรื่องตลาดหุ้นและข่าว แลกเปลี่ยนวิธีอ่านข้อมูลที่บอกที่มาและวันที่ ไม่ใช่ห้องส่งสัญญาณซื้อขาย,,Free,pending,,draft-1,false,
 indicator-lab,FinLens Indicator Lab,indicator,,เรียนรู้วิธีใช้ Indicator ด้วยกัน มีบทเรียน การถามตอบ และการอ่านสูตรกับข้อมูลต้นทาง ไม่ใช่สัญญาณซื้อขาย,,Free,pending,,draft-1,false,
-fund-club,Fund Club,fund,,สำหรับนักลงทุนกองทุน คุยเรื่องค่าธรรมเนียม ความเสี่ยง และการอ่าน Factsheet,,Free,roadmap,,draft-1,false,
-premium-room,ห้อง Premium,,,ห้องสำหรับสมาชิก Premium รอทีมแจ้งชื่อห้องและรายละเอียด,,Premium,roadmap,,draft-1,false,
-professional-room,ห้อง Professional,,,ห้องสำหรับสมาชิก Professional รอทีมแจ้งชื่อห้องและรายละเอียด,,Professional,roadmap,,draft-1,false,
+fund-club,FinLens Fund Club,fund,,เปรียบเทียบกองทุน ค่าธรรมเนียม และประสบการณ์ลงทุน คุยเรื่องความเสี่ยงและการอ่าน Factsheet,,Free,roadmap,,draft-1,false,
+premium-room,FinLens Premium Club,,,ห้องสำหรับสมาชิกที่ชำระเงิน Workshop การถามตอบ และการสนับสนุนการใช้ผลิตภัณฑ์,,Premium,roadmap,,draft-1,false,
+professional-room,FinLens Professional Network,,,ห้องผู้ประกอบวิชาชีพ แลกเปลี่ยนวิธีวิเคราะห์และประสบการณ์การทำงาน,,Professional,roadmap,,draft-1,false,
 trinity-signal-room,Trinity Signal Room,,,แนวคิดเท่านั้น ยังไม่เปิดให้บริการสัญญาณซื้อขาย จนกว่า Trinity จะยืนยันรูปแบบบริการ ผู้รับผิดชอบ และขอบเขตใบอนุญาต,,Partner,closed,,draft-1,false,
 trinity-indicator-club,Trinity Indicator Club,indicator,,แนวคิดห้องเฉพาะลูกค้า Trinity เป็นสิทธิประโยชน์หลังการซื้อ เปิดได้เมื่อ Trinity อนุมัติเท่านั้น,,Partner,closed,,draft-1,false,

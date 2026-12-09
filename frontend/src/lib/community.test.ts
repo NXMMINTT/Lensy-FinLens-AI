@@ -28,13 +28,14 @@ describe("rooms.csv (brief V3 §8)", () => {
     expect(header()).toEqual([...ROOM_COLUMNS]);
   });
 
-  it("lists the brief's rooms, plus the Premium and Professional cards waiting for their names", () => {
+  it("lists the brief's rooms by their names in the brief", () => {
     expect(rooms.map((r) => r.name)).toEqual([
-      "Market Room",
+      "FinLens Starter Club",
+      "FinLens Market Room",
       "FinLens Indicator Lab",
-      "Fund Club",
-      "ห้อง Premium",
-      "ห้อง Professional",
+      "FinLens Fund Club",
+      "FinLens Premium Club",
+      "FinLens Professional Network",
       "Trinity Signal Room",
       "Trinity Indicator Club",
     ]);
@@ -73,6 +74,12 @@ describe("rooms.csv (brief V3 §8)", () => {
     }
     // clicks are not counted yet (no database)
     for (const line of raw.trim().split(/\r?\n/).slice(1)) expect(line.endsWith(","), line).toBe(true);
+  });
+
+  it("Trinity Signal Room stays in the file but is shown on no page", () => {
+    expect(rooms.some((r) => r.id === "trinity-signal-room")).toBe(true);
+    expect(publicRooms().map((r) => r.id)).not.toContain("trinity-signal-room");
+    expect(publicRooms().map((r) => r.id)).toContain("trinity-indicator-club");
   });
 
   it("the rooms sent to a page carry no link", () => {
@@ -125,7 +132,7 @@ describe("rights and filters", () => {
     expect(ROOM_FILTERS.map((f) => f.label)).toEqual(["ทั้งหมด", "ฟรี", "สมาชิก", "พาร์ตเนอร์"]);
     expect(ROOM_FILTERS.find((f) => f.id === "partner")?.ready).toBe(false);
     expect(filterRooms(rooms, "all")).toHaveLength(rooms.length);
-    expect(filterRooms(rooms, "free").map((r) => r.id)).toEqual(["market-room", "indicator-lab", "fund-club"]);
+    expect(filterRooms(rooms, "free").map((r) => r.id)).toEqual(["starter-club", "market-room", "indicator-lab", "fund-club"]);
     expect(filterRooms(rooms, "member").map((r) => r.id)).toEqual(["premium-room", "professional-room"]);
     expect(filterRooms(rooms, "partner").every(isTrinityRoom)).toBe(true);
   });
@@ -139,6 +146,14 @@ describe("the Community Hub page (brief V3 §4)", () => {
   it("has the brief's wording, the room list, and the private-AI box", () => {
     for (const t of ["FINLENS COMMUNITY", "ลงทุนไม่จำเป็นต้อง", "เรียนรู้คนเดียว", "พบเพื่อนที่สนใจเรื่องเดียวกัน แชร์ประสบการณ์ และเรียนรู้การใช้เครื่องมือไปด้วยกัน", "ต้องการถาม AI แบบส่วนตัว?", "CommunityPeople"]) expect(page, t).toContain(t);
     for (const t of ["ค้นหาชุมชนของคุณ", "ห้องทั้งหมดเป็นชื่อที่เสนอให้ทีมสร้าง ยังไม่มีลิงก์เข้าร่วมจริง", "รอเปิด", "แผนต่อยอด"]) expect(browser, t).toContain(t);
+  });
+
+  it("counts each join click in one log line: room, outcome and Thai date, never who clicked", () => {
+    const route = src("app", "api", "community", "join", "[room]", "route.ts");
+    expect(route).toContain('event: "community_join_click"');
+    expect(route).toContain('timeZone: "Asia/Bangkok"');
+    const line = route.slice(route.indexOf("console.info"), route.indexOf("\n", route.indexOf("console.info")));
+    expect(line).not.toMatch(/session|sub|req\.|ip/i);
   });
 
   it("gets the rooms without links, and joins only through the server after the rules are ticked", () => {

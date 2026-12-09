@@ -26,7 +26,7 @@ export function LearnCard({ wide = false, quiet = false }: { wide?: boolean; qui
             <li key={g.id}>
               <Link
                 href={`/learn/${g.id}`}
-                className="inline-flex rounded-full border border-line bg-surface px-2.5 py-1 text-[14px] text-ink-body no-underline hover:border-brand hover:text-brand"
+                className="inline-flex rounded-full border border-line bg-surface px-2.5 py-1 text-[14px] text-ink-body no-underline hover:border-ink/40 hover:text-ink"
               >
                 {chapterTitle(g)}
               </Link>

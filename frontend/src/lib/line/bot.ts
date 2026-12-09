@@ -8,7 +8,8 @@ import { classifyQuestion, EXAMPLE_QUESTIONS, type AskResponse } from "../ask";
 import { topicsInText, type RefItem } from "../reference";
 import { matchFunds, stripFundNames } from "../subjects";
 import type { Fund } from "../schema";
-import { answerCard, appUrl, compareMessages, fundCard, quickReplies, textMessage } from "./flex";
+import { roomHref } from "../community";
+import { answerCard, appUrl, communityInvite, compareMessages, fundCard, quickReplies, textMessage } from "./flex";
 import { MAX_COMPARE_FUNDS } from "../limits";
 
 type Message = messagingApi.Message;
@@ -45,8 +46,37 @@ export function welcome(funds: Fund[]): Message[] {
 
 export { matchFunds } from "../subjects";
 
+/** Asking for other people to talk to: the Community Hub, not this private chat. */
+const COMMUNITY_ASK = /community|คอมมูนิตี้|ชุมชน|open\s?chat|โอเพ่?นแชท|กลุ่มไลน์|กลุ่มแชท|คุยกับคนอื่น|คุยกับเพื่อน|หาเพื่อนคุย|หาคนคุย/i;
+const INDICATOR = /indicator|อินดิเคเตอร์|\brsi\b|\bmacd\b|ribbon|mcdx/i;
+
+/** The room that fits what the message is about, and who the person would meet there. */
+function communityFor(text: string): { path: string; question: string } {
+  if (INDICATOR.test(text)) return { path: roomHref("indicator-lab"), question: "อยากพูดคุยกับคนที่ใช้ Indicator เหมือนกันไหมคะ?" };
+  if (/หุ้น|ตลาด|กราฟ/.test(text)) return { path: roomHref("market-room"), question: "อยากพูดคุยกับคนที่สนใจตลาดหุ้นเหมือนกันไหมคะ?" };
+  if (/กองทุน|factsheet/i.test(text)) return { path: roomHref("fund-club"), question: "อยากพูดคุยกับคนที่ลงทุนกองทุนเหมือนกันไหมคะ?" };
+  return { path: "/community", question: "อยากพูดคุยกับนักลงทุนคนอื่นๆ ไหมคะ?" };
+}
+
+/** LINE takes at most 5 messages in one reply. */
+const MAX_REPLY_MESSAGES = 5;
+
 export async function handleText(raw: string, funds: Fund[], ask: Answerer): Promise<Message[]> {
   const text = raw.trim();
+  if (COMMUNITY_ASK.test(text)) {
+    const c = communityFor(text);
+    return [communityInvite(c.question, c.path)];
+  }
+  const out = await reply(text, funds, ask);
+  // after an answer about indicators, offer the room where people learn them together
+  if (INDICATOR.test(text) && out.length < MAX_REPLY_MESSAGES) {
+    const c = communityFor(text);
+    out.push(communityInvite(c.question, c.path));
+  }
+  return out;
+}
+
+async function reply(text: string, funds: Fund[], ask: Answerer): Promise<Message[]> {
   if (!text || GREETING.test(text)) return welcome(funds);
 
   if (text === MENU.fees || text === MENU.risks) {

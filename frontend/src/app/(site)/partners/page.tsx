@@ -44,7 +44,7 @@ export default function PartnersPage() {
             {p.touches.map((t, i) => (
               <span key={t.href}>
                 {i > 0 && " · "}
-                <Link href={t.href} className="font-semibold text-brand">
+                <Link href={t.href} className="font-semibold text-ink">
                   {t.label}
                 </Link>
               </span>

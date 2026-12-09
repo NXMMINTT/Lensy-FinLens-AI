@@ -2,7 +2,6 @@ import { CommunityEntry } from "@/components/finlens/community/CommunityEntry";
 import { FeatureBento } from "@/components/finlens/home/FeatureBento";
 import { FeeSlider } from "@/components/finlens/home/FeeSlider";
 import { LineDemo } from "@/components/finlens/home/LineDemo";
-import { TodaySection } from "@/components/finlens/home/TodaySection";
 import { TypingChat } from "@/components/finlens/home/TypingChat";
 import { LandingHeader } from "@/components/finlens/LandingHeader";
 import {
@@ -26,7 +25,6 @@ export default function HomePage() {
       <main>
         <Hero />
         <AboutSection />
-        <TodaySection />
         <FeatureBento />
         <TypingChat bot="รู้ไหมคะว่ากองที่ถืออยู่ เสียค่าใช้จ่ายกี่ชั้น?" user="ไม่รู้เลย ช่วยส่องให้หน่อย" />
         <LineDemo />

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { BookOpen, Newspaper, ShieldAlert, SpellCheck } from "lucide-react";
+import { BookOpen, ChevronRight, Newspaper, ShieldAlert, SpellCheck } from "lucide-react";
 
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { PageHeader } from "@/components/finlens/app/PageHeader";
@@ -39,17 +39,17 @@ const RISK_TERMS = new Set(["risk-level", "fx-hedge", "concentration", "settleme
 function Chapter({ g }: { g: LearnGroup }) {
   const t = TRY[g.id];
   return (
-    <li className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
-      <Link href={`/learn/${g.id}`} className="text-[17px] font-bold leading-snug text-ink no-underline hover:text-brand">
+    <li className="flex flex-col gap-2 rounded-card border border-line bg-surface p-5 transition duration-base hover:border-ink/30">
+      <Link href={`/learn/${g.id}`} className="text-[17px] font-bold leading-snug text-ink no-underline hover:underline hover:decoration-ink/30 hover:underline-offset-4">
         {chapterTitle(g)}
       </Link>
       <p className="m-0 line-clamp-2 text-[14px] text-ink-muted">{g.items.slice(0, 2).map((it) => it.q).join(" · ")}</p>
       <span className="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
-        <Link href={`/learn/${g.id}`} className="font-semibold text-brand underline-offset-4 hover:underline">
+        <Link href={`/learn/${g.id}`} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
           อ่านบทเรียน
         </Link>
         {t && (
-          <Link href={t.href} className="font-semibold text-brand underline-offset-4 hover:underline">
+          <Link href={t.href} className="font-semibold text-ink-muted no-underline transition duration-base hover:text-ink">
             {t.label} →
           </Link>
         )}
@@ -85,16 +85,23 @@ export default function AcademyPage() {
     <AppShell>
       <PageHeader label="FinLens Academy" title="เปลี่ยนข้อมูลยาก" mark="ให้กลายเป็นบทเรียนสั้น" text="พื้นฐาน ความเสี่ยง คำศัพท์ และบทความ อ่านจบได้เร็ว แล้วลองใช้เครื่องมือจริงต่อได้ทันที" />
 
-      <nav aria-label="หมวดของ Academy" className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {CARDS.map(({ id, title, text, Icon }) => (
-          <a key={id} href={`#${id}`} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4 text-ink no-underline transition hover:-translate-y-0.5 hover:border-brand">
-            <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-soft text-brand">
-              <Icon size={20} strokeWidth={1.9} />
-            </span>
-            <b className="text-[17px] leading-snug">{title}</b>
-            <span className="text-[13.5px] leading-snug text-ink-muted">{text}</span>
-          </a>
-        ))}
+      <nav aria-label="หมวดของ Academy">
+        <ul className="m-0 grid list-none overflow-hidden rounded-card border border-line bg-surface p-0 md:grid-cols-2">
+          {CARDS.map(({ id, title, text, Icon }, i) => (
+            <li key={id} className={`border-line ${i > 0 ? "border-t" : ""} ${i === 1 ? "md:border-t-0" : ""} ${i % 2 === 1 ? "md:border-l" : ""}`}>
+              <a href={`#${id}`} className="group flex items-center gap-4 px-5 py-4 text-ink no-underline transition duration-base hover:bg-ink/[0.03]">
+                <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-ink transition duration-base group-hover:border-ink group-hover:bg-ink group-hover:text-surface">
+                  <Icon size={20} strokeWidth={1.5} />
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <b className="text-[16px] leading-snug">{title}</b>
+                  <span className="text-[14px] leading-snug text-ink-muted">{text}</span>
+                </span>
+                <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-ink-faint transition duration-base group-hover:translate-x-0.5 group-hover:text-ink" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
 
       <Section id="basics" title="ข้อมูลพื้นฐาน">
@@ -105,7 +112,7 @@ export default function AcademyPage() {
         </ul>
         <p className="m-0 text-[14px] text-ink-muted">
           ก่อนซื้อกองแรก ลองใช้{" "}
-          <Link href="/checklist" className="font-semibold text-brand">
+          <Link href="/checklist" className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
             เช็กลิสต์ก่อนซื้อ
           </Link>
         </p>
@@ -119,8 +126,8 @@ export default function AcademyPage() {
         </ul>
         <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {riskTerms.map((t) => (
-            <li key={t.id} className="rounded-2xl bg-brand-tint p-3.5">
-              <Link href={`/glossary#${t.id}`} className="font-bold text-ink no-underline hover:text-brand">
+            <li key={t.id} className="rounded-card border border-line bg-surface p-4">
+              <Link href={`/glossary#${t.id}`} className="font-bold text-ink no-underline hover:underline hover:decoration-ink/30 hover:underline-offset-4">
                 {t.term}
               </Link>
               <p className="m-0 mt-1 text-[14px] text-ink-body">{t.text}</p>
@@ -129,7 +136,7 @@ export default function AcademyPage() {
         </ul>
         <p className="m-0 text-[14px] text-ink-muted">
           ดูระดับและปัจจัยเสี่ยงของกองจริงได้ที่หน้ากองทุน แท็บ &quot;ความเสี่ยง&quot; · ระวังการชวนลงทุนที่ผิดปกติที่{" "}
-          <Link href="/red-flags" className="font-semibold text-brand">
+          <Link href="/red-flags" className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
             สัญญาณเตือนกลโกง
           </Link>
         </p>
@@ -139,7 +146,10 @@ export default function AcademyPage() {
         id="glossary"
         title="คำศัพท์"
         aside={
-          <Link href="/glossary" className="text-[14.5px] font-bold text-brand underline-offset-4 hover:underline">
+          <Link
+            href="/glossary"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-line px-4 text-[14px] font-semibold text-ink-body no-underline transition duration-base hover:border-ink/40 hover:text-ink"
+          >
             ดูคลังศัพท์ทั้งหมด →
           </Link>
         }
@@ -154,9 +164,9 @@ export default function AcademyPage() {
             <Chapter key={g.id} g={g} />
           ))}
         </ul>
-        <p className="m-0 rounded-xl bg-brand-tint px-4 py-3 text-[14px] text-ink-body">
+        <p className="m-0 rounded-card border border-line px-4 py-3 text-[14px] text-ink-body">
           ยังไม่มีวิดีโอ · บทเรียนในหน้านี้เป็นความรู้ทั่วไป แยกจากข่าวตลาด ติดตามข่าวและการเปลี่ยนแปลงได้ที่{" "}
-          <Link href="/news" className="font-semibold text-brand">
+          <Link href="/news" className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
             FinLens News Intelligence
           </Link>
         </p>

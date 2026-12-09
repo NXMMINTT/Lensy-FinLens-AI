@@ -28,7 +28,7 @@ export function SignupDemo({ initialPlan }: { initialPlan: MemberPlanId }) {
         <span className="self-start rounded-full bg-gold-soft px-2.5 py-0.5 text-[12px] font-bold text-gold-ink">{PROPOSAL_LABEL}</span>
         <div className="grid gap-2 sm:grid-cols-3">
           {paid.map((p) => (
-            <label key={p.id} className={`flex min-h-[64px] cursor-pointer flex-col justify-center rounded-xl border px-4 py-2 ${plan === p.id ? "border-brand bg-brand-soft" : "border-line"}`}>
+            <label key={p.id} className={`flex min-h-[64px] cursor-pointer flex-col justify-center rounded-xl border px-4 py-2 ${plan === p.id ? "border-ink bg-ink/[0.04]" : "border-line"}`}>
               <span className="flex items-center gap-2 font-bold">
                 <input type="radio" name="plan" checked={plan === p.id} onChange={() => setPlan(p.id)} className="accent-brand" />
                 {p.name}
@@ -75,7 +75,7 @@ export function SignupDemo({ initialPlan }: { initialPlan: MemberPlanId }) {
             <input type="checkbox" checked={Boolean(ticks[c.id])} onChange={(e) => setTicks({ ...ticks, [c.id]: e.target.checked })} className="mt-1 h-5 w-5 shrink-0 accent-brand" />
             <span className="text-[15px]">
               {c.label}{" "}
-              <Link href={c.href} target="_blank" className="text-[13.5px] font-semibold text-brand">
+              <Link href={c.href} target="_blank" className="text-[13.5px] font-semibold text-ink">
                 อ่าน
               </Link>
               {c.required && <span className="text-[12.5px] text-danger-ink"> · จำเป็น</span>}

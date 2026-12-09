@@ -7,6 +7,7 @@ import { SESSION_COOKIE, verifySession } from "@/lib/session";
 
 import { LandingHeader } from "../LandingHeader";
 import { LandingFooter } from "../LandingSections";
+import { AppSidebar } from "./AppSidebar";
 import { AppTabBar } from "./AppTabBar";
 
 /** Frame for the dashboard pages: header, content, footer with the disclaimer, phone tab bar. */
@@ -17,8 +18,10 @@ export async function AppShell({ children }: { children: React.ReactNode; sample
   return (
     <div className="overflow-x-clip text-ink">
       <LandingHeader signedIn={signedIn} inApp />
-      <main className="min-h-[70svh] bg-page pb-24 md:pb-0">
-        <div className="mx-auto flex max-w-[1100px] flex-col gap-6 px-4 py-8 md:px-6 md:py-10">
+      {/* desktop: every feature in a left menu (the top bar can no longer hold them all) */}
+      <main className="min-h-[70svh] bg-page pb-24 md:pb-0 lg:flex">
+        <AppSidebar />
+        <div className="mx-auto flex w-full min-w-0 max-w-[1100px] flex-col gap-6 px-4 py-8 md:px-6 md:py-10 lg:px-10">
           {children}
           {/* every app page, phones included: not advice, the investment risk, the PDPA page and the Trust Center */}
           <p className="m-0 border-t border-line pt-4 text-[12.5px] leading-relaxed text-ink-muted">

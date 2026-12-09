@@ -70,19 +70,19 @@ export default function ChecklistPage() {
                 <input id={`check-${i}`} type="checkbox" className="peer absolute inset-0 z-10 h-11 w-11 cursor-pointer opacity-0" />
                 <span
                   aria-hidden="true"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-brand/30 bg-surface text-[16px] font-bold text-brand transition peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-[16px] font-bold text-ink transition peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2"
                 >
                   <span className="group-has-[:checked]:hidden">{i + 1}</span>
                   <Check size={20} strokeWidth={3} className="hidden group-has-[:checked]:block" />
                 </span>
               </span>
               <div className="flex min-w-0 flex-1 flex-col gap-2 pt-1.5">
-                <label htmlFor={`check-${i}`} className="cursor-pointer text-[19px] font-bold leading-snug text-ink group-has-[:checked]:text-brand">
+                <label htmlFor={`check-${i}`} className="cursor-pointer text-[19px] font-bold leading-snug text-ink group-has-[:checked]:text-ink">
                   {it.q}
                 </label>
                 <p className="m-0 text-[16px] leading-[1.75] text-ink-body">{it.why}</p>
                 <p className="m-0 mt-1 flex gap-2.5 rounded-xl bg-brand-tint px-3.5 py-2.5 text-[14px] leading-relaxed text-ink-body">
-                  <FileText aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-brand" />
+                  <FileText aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-ink" />
                   <span>
                     <b className="text-ink">ดูตรงไหนในเอกสาร</b> · {it.where}
                   </span>

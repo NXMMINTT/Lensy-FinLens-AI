@@ -45,7 +45,7 @@ export function FundTabs({ tabs, aliases = {} }: { tabs: FundTab[]; aliases?: Re
         ref={listRef}
         role="tablist"
         aria-label="ข้อมูลของกองนี้"
-        className="sticky top-[72px] z-10 -mx-4 flex gap-1 overflow-x-auto border-b border-line bg-page/95 px-4 backdrop-blur [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden"
+        className="sticky top-[72px] z-10 -mx-4 flex gap-2 overflow-x-auto bg-page/95 px-4 py-3 backdrop-blur [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {tabs.map((t, i) => {
           const on = t.id === active;
@@ -60,8 +60,8 @@ export function FundTabs({ tabs, aliases = {} }: { tabs: FundTab[]; aliases?: Re
               tabIndex={on ? 0 : -1}
               onClick={() => choose(t.id)}
               onKeyDown={(e) => onKey(e, i)}
-              className={`min-h-[48px] shrink-0 border-b-[3px] px-4 text-[15.5px] transition ${
-                on ? "border-brand font-bold text-brand" : "border-transparent font-semibold text-ink-muted hover:text-ink"
+              className={`min-h-[44px] shrink-0 rounded-full border px-5 text-[15px] transition duration-base ${
+                on ? "border-ink bg-ink font-bold text-surface" : "border-line font-semibold text-ink-muted hover:border-ink/40 hover:text-ink"
               }`}
             >
               {t.label}

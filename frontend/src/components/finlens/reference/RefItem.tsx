@@ -10,7 +10,7 @@ export function Linked({ text }: { text: string }) {
       {parts.map((p, i) => {
         const m = p.match(/^ดู(?:หัวข้อ)? (\d+\.\d+)$/);
         return m ? (
-          <Link key={i} href={refHref(m[1])} className="font-semibold text-brand underline-offset-4 hover:underline">
+          <Link key={i} href={refHref(m[1])} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
             ดูหัวข้อ {m[1]}
           </Link>
         ) : (
@@ -28,7 +28,7 @@ export function SourceList({ sources }: { sources: RefSource[] }) {
       {sources.map((s) => (
         <li key={s.key} className="break-words">
           {s.url ? (
-            <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-brand underline-offset-4 hover:underline">
+            <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
               {s.name}
             </a>
           ) : (

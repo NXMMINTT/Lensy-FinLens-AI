@@ -23,7 +23,7 @@ export function AppTabBar() {
               <Link
                 href={t.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 text-[13px] font-semibold no-underline ${active ? "text-brand" : "text-ink-muted"}`}
+                className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 text-[13px] font-semibold no-underline ${active ? "text-ink" : "text-ink-muted"}`}
               >
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={t.icon} />

@@ -28,9 +28,9 @@ function walk(steps: Step[]) {
 }
 
 describe("user journeys", () => {
-  it("a new investor: home → today's tools → one fund → compare or ask Lensy → calculator", () => {
+  it("a new investor: home → feature cards → one fund → compare or ask Lensy → calculator", () => {
     walk([
-      { at: "/", source: comp("home", "TodaySection.tsx"), linksTo: /href: "\/explain"/, next: "/explain" },
+      { at: "/", source: comp("home", "FeatureBento.tsx"), linksTo: /href="\/explain"/, next: "/explain" },
       { at: "/explain", source: comp("app", "FundBrowser.tsx"), linksTo: /`\/funds\/\$\{encodeURIComponent\(f\.code\)\}`/, next: fundLinks.page("KFUS-A") },
       { at: "/funds/KFUS-A", source: site("funds", "[code]"), linksTo: /fundLinks\.compare\(/, next: fundLinks.compare(["KFUS-A"]) },
       { at: "/funds/KFUS-A", source: site("funds", "[code]"), linksTo: /fundLinks\.ask\(/, next: fundLinks.ask(["KFUS-A"]) },

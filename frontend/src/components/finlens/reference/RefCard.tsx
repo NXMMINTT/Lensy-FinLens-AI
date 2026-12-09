@@ -25,7 +25,7 @@ export function RefStatusBadge({ status }: { status: RefStatus }) {
 export function RefCard({ item, catTitle }: { item: RefCardData; catTitle?: string }) {
   const pointer = !item.headline && /^ดู(?:หัวข้อ|หมวด)? \d/.test(item.summary);
   return (
-    <li className="group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface transition hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_14px_30px_-18px_rgb(var(--shadow)/.45)]">
+    <li className="group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface transition hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-[0_14px_30px_-18px_rgb(var(--shadow)/.45)]">
       <div className="flex flex-col gap-2 px-5 pb-4 pt-5">
         <span className="flex items-center justify-between gap-2">
           <span className="rounded-full bg-sky px-2.5 py-0.5 text-[13px] font-bold tracking-wide text-ink-body">{item.id}</span>
@@ -44,7 +44,7 @@ export function RefCard({ item, catTitle }: { item: RefCardData; catTitle?: stri
         {item.headline ? (
           <>
             <span className="text-[13px] text-ink-muted">ตัวเลขล่าสุด</span>
-            <b className="text-[26px] leading-tight text-brand">{item.headline.value}</b>
+            <b className="font-logo text-[26px] leading-tight text-ink">{item.headline.value}</b>
             <span className="line-clamp-2 text-[13px] text-ink-body">{item.headline.label}</span>
           </>
         ) : (
@@ -56,9 +56,9 @@ export function RefCard({ item, catTitle }: { item: RefCardData; catTitle?: stri
         {item.asOf && <span className="mt-1 truncate text-[13px] text-ink-muted">ข้อมูล ณ {shortAsOf(item.asOf)}</span>}
       </div>
 
-      <div className="flex items-center justify-between border-t border-line-subtle bg-brand-tint/60 px-5 py-3 text-[14px] font-bold text-brand">
+      <div className="flex items-center justify-between border-t border-line-subtle px-5 py-3 text-[14px] font-semibold text-ink">
         ดูรายละเอียด
-        <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-white transition-transform group-hover:translate-x-0.5">
+        <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full border border-line text-ink transition duration-base group-hover:translate-x-0.5 group-hover:border-ink group-hover:bg-ink group-hover:text-surface">
           →
         </span>
       </div>

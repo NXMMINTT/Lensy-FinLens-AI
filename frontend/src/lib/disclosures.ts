@@ -6,10 +6,17 @@
  */
 import { PENDING, type Indicator } from "./indicators";
 
-export type Disclosure = { title: string; points: string[]; trustId: string };
+export type Disclosure = {
+  title: string;
+  /** one line shown while the box is closed (the full points open on click) */
+  short?: string;
+  points: string[];
+  trustId: string;
+};
 
 export const AI_DISCLOSURE: Disclosure = {
   title: "ก่อนถาม: น้อง Lensy ใช้ AI อย่างไร",
+  short: "AI อาจอธิบายผิดได้ · ไม่แนะนำซื้อขาย · อย่าพิมพ์ข้อมูลส่วนตัว",
   points: [
     "คำอธิบายบางส่วนเขียนโดย AI (Google Gemini) จากข้อมูลที่ทีมตรวจแล้วเท่านั้น และทุกคำตอบบอกที่มา",
     "ตัวเลขเงินคิดด้วยสูตรในระบบ ไม่ได้ให้ AI คิด ตัวเลขหุ้นบอกวันที่และที่มาของข้อมูลทุกครั้ง และไม่ใช่ราคาปัจจุบัน",

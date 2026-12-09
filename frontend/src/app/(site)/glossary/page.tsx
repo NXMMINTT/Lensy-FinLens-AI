@@ -37,7 +37,7 @@ export default function GlossaryPage() {
               <li key={g.title}>
                 <a href={`#group-${i}`} className="group flex items-baseline gap-3 py-1.5 no-underline">
                   <span className="w-5 shrink-0 text-[13px] font-semibold text-ink-faint tabular-nums">{i + 1}</span>
-                  <span className="flex-1 text-[16px] font-semibold text-ink group-hover:text-brand">{g.title}</span>
+                  <span className="flex-1 text-[16px] font-semibold text-ink group-hover:text-ink">{g.title}</span>
                 </a>
               </li>
             ))}
@@ -46,8 +46,8 @@ export default function GlossaryPage() {
 
         {GLOSSARY.map((g, i) => (
           <section key={g.title} id={`group-${i}`} aria-labelledby={`group-${i}-title`} className="flex scroll-mt-24 flex-col">
-            <h2 id={`group-${i}-title`} className="m-0 flex items-baseline gap-3 border-b-2 border-brand/20 pb-3 text-[28px] font-bold md:text-[32px]">
-              <span className="text-brand/60 tabular-nums">{i + 1}</span>
+            <h2 id={`group-${i}-title`} className="m-0 flex items-baseline gap-3 border-b-2 border-line pb-3 text-[28px] font-bold md:text-[32px]">
+              <span className="text-ink-faint tabular-nums">{i + 1}</span>
               {g.title}
             </h2>
             <dl className="m-0">
@@ -64,7 +64,7 @@ export default function GlossaryPage() {
                         const [label, text] = tipParts(t.tip);
                         return (
                           <p className="m-0 text-[16px] leading-relaxed text-ink-muted">
-                            <span className="font-bold text-brand">{label}</span> · {text}
+                            <span className="font-bold text-ink">{label}</span> · {text}
                           </p>
                         );
                       })()}

@@ -43,7 +43,7 @@ export default function StocksPage() {
                   <li key={s.symbol}>
                     <Link
                       href={stockLinks.page(s.symbol)}
-                      className="flex min-h-[64px] flex-col justify-center rounded-2xl border border-line bg-surface px-4 py-3 text-ink no-underline hover:border-brand"
+                      className="flex min-h-[64px] flex-col justify-center rounded-2xl border border-line bg-surface px-4 py-3 text-ink no-underline hover:border-ink/40"
                     >
                       <b>{s.symbol}</b>
                       <span className="text-[13.5px] text-ink-muted">{s.companyName}</span>

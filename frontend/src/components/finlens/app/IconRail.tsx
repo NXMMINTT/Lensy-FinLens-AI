@@ -39,18 +39,18 @@ export function IconRail({ items, active, onSelect, label }: { items: RailItem[]
             const on = it.key === active;
             const Icon = ICONS[it.key] ?? PiggyBank;
             const cls = `group flex h-full w-full items-center gap-3.5 rounded-card border p-4 text-left no-underline transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-              on ? "border-brand bg-brand-soft" : "border-line bg-surface hover:border-brand/50 hover:bg-brand-tint"
+              on ? "border-ink bg-surface" : "border-line bg-surface hover:border-ink/40"
             }`;
             const body = (
               <>
                 <span
                   aria-hidden="true"
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition ${on ? "bg-brand text-white" : "bg-brand-soft text-brand"}`}
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition ${on ? "bg-ink text-surface" : "border border-line text-ink"}`}
                 >
                   <Icon size={22} strokeWidth={1.9} />
                 </span>
                 <span className="flex min-w-0 flex-col gap-0.5">
-                  <span className={`text-[16px] leading-snug ${on ? "font-bold text-brand" : "font-semibold text-ink"}`}>{it.label}</span>
+                  <span className={`text-[16px] leading-snug ${on ? "font-bold text-ink" : "font-semibold text-ink"}`}>{it.label}</span>
                   {it.hint && <span className="text-[13px] leading-snug text-ink-muted">{it.hint}</span>}
                 </span>
               </>
@@ -88,12 +88,12 @@ export function IconRail({ items, active, onSelect, label }: { items: RailItem[]
               <span
                 aria-hidden="true"
                 className={`flex h-11 w-11 items-center justify-center rounded-full transition sm:h-12 sm:w-12 ${
-                  on ? "bg-brand text-white" : "bg-brand-soft text-brand group-hover:bg-sky-deep"
+                  on ? "bg-ink text-surface" : "border border-line text-ink group-hover:border-ink"
                 }`}
               >
                 <Icon size={22} strokeWidth={1.9} />
               </span>
-              <span className={`whitespace-nowrap text-[13px] leading-none sm:text-[14px] ${on ? "font-bold text-brand" : "font-medium text-ink-body group-hover:text-ink"}`}>{name}</span>
+              <span className={`whitespace-nowrap text-[13px] leading-none sm:text-[14px] ${on ? "font-bold text-ink" : "font-medium text-ink-body group-hover:text-ink"}`}>{name}</span>
             </>
           );
           return (

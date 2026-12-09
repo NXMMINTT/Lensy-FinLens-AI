@@ -101,6 +101,38 @@ describe("handleText", () => {
   });
 });
 
+describe("from the private chat to Community (brief V3 §6)", () => {
+  it("asking for people to talk to gets the room that fits, through the hub, never a LINE link", async () => {
+    vi.stubEnv("NEXT_PUBLIC_LIFF_ID", "");
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://finlens.example");
+    const ind = json(await handleText("อยากหาคนคุยเรื่อง Indicator", funds, ask));
+    expect(ind).toContain("อยากพูดคุยกับคนที่ใช้ Indicator เหมือนกันไหมคะ?");
+    expect(ind).toContain("ค้นหาห้อง Community");
+    expect(ind).toContain("https://finlens.example/community#room-indicator-lab");
+    expect(ind).not.toContain("line.me");
+    expect(calls).toHaveLength(0);
+    expect(json(await handleText("มีกลุ่มไลน์คุยเรื่องหุ้นไหม", funds, ask))).toContain("#room-market-room");
+    expect(json(await handleText("มี community ไหม", funds, ask))).toContain('"uri":"https://finlens.example/community"');
+  });
+
+  it("after an answer about indicators, offers Indicator Lab as a second message", async () => {
+    vi.stubEnv("NEXT_PUBLIC_LIFF_ID", "");
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://finlens.example");
+    const out = await handleText("RSI คืออะไร", funds, ask);
+    expect(out).toHaveLength(2);
+    expect(json(out[1])).toContain("#room-indicator-lab");
+    expect(await handleText("TER คืออะไร", funds, ask)).toHaveLength(1);
+  });
+
+  it("without a site URL, points to the rich menu's Community button instead of a dead link", async () => {
+    vi.stubEnv("NEXT_PUBLIC_LIFF_ID", "");
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
+    const s = json(await handleText("อยากเข้าชุมชน", funds, ask));
+    expect(s).toContain("ปุ่ม Community ในเมนูด้านล่าง");
+    expect(s).not.toContain('"uri"');
+  });
+});
+
 describe("flex cards", () => {
   it("fund card: total cost with pages, hidden-fee warning, risks, sample label, disclaimer", () => {
     const s = json(fundCard(funds.find((f) => f.code === "SAMPLE-GLOBAL")!));

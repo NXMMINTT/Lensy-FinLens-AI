@@ -34,7 +34,7 @@ export default async function ReferencePage({ params }: Props) {
   return (
     <AppShell>
       <nav aria-label="breadcrumb" className="text-[14px] text-ink-muted">
-        <Link href="/explain" className="text-ink-muted no-underline hover:text-brand">
+        <Link href="/explain" className="text-ink-muted no-underline hover:text-ink">
           ดูทีละกอง
         </Link>{" "}
         / {cat.num}. {cat.title} / <span className="text-ink-body">{item.id}</span>
@@ -69,7 +69,7 @@ export default async function ReferencePage({ params }: Props) {
           </Link>
           <Link
             href="/explain"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-btn border-2 border-brand px-5 font-bold text-brand no-underline hover:bg-brand-soft"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-btn border border-line px-5 font-semibold text-ink no-underline hover:border-ink/40"
           >
             ดูหัวข้ออื่น
           </Link>
@@ -81,7 +81,7 @@ export default async function ReferencePage({ params }: Props) {
         <Card id="facts">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-[13px] font-bold uppercase tracking-wider text-brand">Latest Figures</span>
+              <span className="text-[13px] font-bold uppercase tracking-wider text-gold-ink">Latest Figures</span>
               <h2 className="m-0 text-[22px] font-bold">ตัวเลขล่าสุด</h2>
             </div>
           </div>
@@ -89,7 +89,7 @@ export default async function ReferencePage({ params }: Props) {
           {item.showFigures && item.headline && (
             <div className="mt-4 rounded-2xl bg-brand-tint p-4">
               <div className="text-[14px] text-ink-muted">{item.headline.label}</div>
-              <div className="font-heading text-[44px] font-bold leading-none text-brand">{item.headline.value}</div>
+              <div className="font-heading text-[44px] font-bold leading-none text-ink">{item.headline.value}</div>
               {item.asOf && <p className="m-0 mt-2 text-[14px] text-ink-muted">ข้อมูล ณ {item.asOf}</p>}
             </div>
           )}
@@ -135,7 +135,7 @@ export default async function ReferencePage({ params }: Props) {
           <Card id="risks">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="text-[13px] font-bold uppercase tracking-wider text-brand">Risk Alert</span>
+                <span className="text-[13px] font-bold uppercase tracking-wider text-gold-ink">Risk Alert</span>
                 <h2 className="m-0 text-[22px] font-bold">ความเสี่ยงที่ควรรู้</h2>
               </div>
             </div>
@@ -154,7 +154,7 @@ export default async function ReferencePage({ params }: Props) {
             <ol className="m-0 mt-2 flex list-none flex-col p-0">
               {item.check.map((t, n) => (
                 <li key={t} className="flex gap-3 border-b border-line-subtle py-2.5 text-[14px] text-ink-body last:border-0">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[13px] font-bold text-brand">{n + 1}</span>
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line text-[13px] font-bold text-ink">{n + 1}</span>
                   <span>
                     <Linked text={t} />
                   </span>
@@ -169,14 +169,14 @@ export default async function ReferencePage({ params }: Props) {
       {(prev || next) && (
         <nav aria-label="หัวข้ออื่นในหมวดเดียวกัน" className="flex flex-wrap justify-between gap-3">
           {prev ? (
-            <Link href={refHref(prev.id)} className="rounded-full border border-line bg-surface px-4 py-2 font-semibold text-ink-body no-underline hover:border-brand hover:text-brand">
+            <Link href={refHref(prev.id)} className="rounded-full border border-line bg-surface px-4 py-2 font-semibold text-ink-body no-underline hover:border-ink/40 hover:text-ink">
               ← {prev.id} {prev.title}
             </Link>
           ) : (
             <span />
           )}
           {next && (
-            <Link href={refHref(next.id)} className="rounded-full border border-line bg-surface px-4 py-2 font-semibold text-ink-body no-underline hover:border-brand hover:text-brand">
+            <Link href={refHref(next.id)} className="rounded-full border border-line bg-surface px-4 py-2 font-semibold text-ink-body no-underline hover:border-ink/40 hover:text-ink">
               {next.id} {next.title} →
             </Link>
           )}

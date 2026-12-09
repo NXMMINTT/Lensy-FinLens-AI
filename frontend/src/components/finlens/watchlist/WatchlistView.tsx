@@ -40,7 +40,7 @@ export function WatchlistView({ funds }: { funds: WatchFund[] }) {
         {rows.map(({ item, fund }) => {
           const ch = changesSince(item.seen, fund, thaiDate);
           return (
-            <li key={fund.code} className={`flex flex-col gap-2.5 rounded-2xl border bg-surface p-4 ${ch.length ? "border-brand" : "border-line"}`}>
+            <li key={fund.code} className={`flex flex-col gap-2.5 rounded-2xl border bg-surface p-4 ${ch.length ? "border-gold/60" : "border-line"}`}>
               <div className="flex items-start justify-between gap-2">
                 <Link href={`/funds/${encodeURIComponent(fund.code)}`} className="flex min-w-0 flex-col no-underline">
                   <b className="text-ink">{fund.code}</b>
@@ -79,20 +79,20 @@ export function WatchlistView({ funds }: { funds: WatchFund[] }) {
                   <button
                     type="button"
                     onClick={() => markSeen(fund.code, { asOf: fund.asOf, cost: fund.cost, risk: fund.risk })}
-                    className="self-start text-[13px] font-semibold text-brand underline-offset-2 hover:underline"
+                    className="self-start text-[13px] font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
                   >
                     รับทราบแล้ว
                   </button>
                 </div>
               )}
               <span className="flex flex-wrap gap-x-4 gap-y-1 text-[13.5px]">
-                <Link href={`/funds/${encodeURIComponent(fund.code)}#news`} className="font-semibold text-brand">
+                <Link href={`/funds/${encodeURIComponent(fund.code)}#news`} className="font-semibold text-ink">
                   ข่าว
                 </Link>
-                <Link href={`/funds/${encodeURIComponent(fund.code)}#sources`} className="font-semibold text-brand">
+                <Link href={`/funds/${encodeURIComponent(fund.code)}#sources`} className="font-semibold text-ink">
                   ที่มา
                 </Link>
-                <Link href={`/chat?fund=${encodeURIComponent(fund.code)}`} className="font-semibold text-brand">
+                <Link href={`/chat?fund=${encodeURIComponent(fund.code)}`} className="font-semibold text-ink">
                   ถาม Lensy
                 </Link>
               </span>
@@ -103,7 +103,7 @@ export function WatchlistView({ funds }: { funds: WatchFund[] }) {
       {rows.length >= 2 && (
         <Link
           href={`/compare?funds=${encodeURIComponent(rows.slice(0, 4).map((r) => r.fund.code).join(","))}`}
-          className="self-start font-bold text-brand underline-offset-4 hover:underline"
+          className="self-start font-bold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
         >
           เทียบกองที่ติดตาม →
         </Link>

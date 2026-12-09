@@ -37,7 +37,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
         title="ลงทุนไม่จำเป็นต้อง"
         mark="เรียนรู้คนเดียว"
         text="พบเพื่อนที่สนใจเรื่องเดียวกัน แชร์ประสบการณ์ และเรียนรู้การใช้เครื่องมือไปด้วยกัน"
-        art={<CommunityPeople size={140} />}
+        art={<CommunityPeople size={180} />}
       />
 
       {refused && (
@@ -47,13 +47,27 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
           {join === "signin" && (
             <>
               {" "}
-              <Link href="/login?next=/community" className="text-brand">
+              <Link href="/login?next=/community" className="text-ink">
                 เข้าสู่ระบบ
               </Link>
             </>
           )}
         </p>
       )}
+
+      <RoomBrowser rooms={rooms} />
+
+      <section aria-labelledby="ask-ai-title" className="flex flex-col gap-2 rounded-2xl border border-line bg-brand-tint p-5 md:p-6">
+        <h2 id="ask-ai-title" className="m-0 text-[20px] font-bold">
+          ต้องการถาม AI แบบส่วนตัว?
+        </h2>
+        <p className="m-0 text-[15px] text-ink-body">
+          ใช้ LINE Lensy AI ซึ่งแยกจากห้องชุมชน ถามเรื่องกองทุน ข่าว และ Indicator ได้แบบส่วนตัว ห้องชุมชนเป็นที่คุยระหว่างสมาชิก ส่วนน้อง Lensy ตอบคุณคนเดียว
+        </p>
+        <Link href="/chat" className="inline-flex min-h-[44px] items-center justify-center self-start rounded-full bg-brand px-5 font-bold text-white no-underline hover:bg-brand-dark">
+          ถาม Lensy
+        </Link>
+      </section>
 
       <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-3" aria-label="ประโยชน์ของการเข้าร่วม">
         {[
@@ -68,23 +82,9 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
         ))}
       </ul>
 
-      <RoomBrowser rooms={rooms} />
-
-      <section aria-labelledby="ask-ai-title" className="flex flex-col gap-2 rounded-2xl border border-brand/20 bg-brand-tint p-5 md:p-6">
-        <h2 id="ask-ai-title" className="m-0 text-[20px] font-bold">
-          ต้องการถาม AI แบบส่วนตัว?
-        </h2>
-        <p className="m-0 text-[15px] text-ink-body">
-          ใช้ LINE Lensy AI ซึ่งแยกจากห้องชุมชน ถามเรื่องกองทุน ข่าว และ Indicator ได้แบบส่วนตัว ห้องชุมชนเป็นที่คุยระหว่างสมาชิก ส่วนน้อง Lensy ตอบคุณคนเดียว
-        </p>
-        <Link href="/chat" className="inline-flex min-h-[44px] items-center justify-center self-start rounded-full bg-brand px-5 font-bold text-white no-underline hover:bg-brand-dark">
-          ถาม Lensy
-        </Link>
-      </section>
-
       <p className="m-0 rounded-2xl border border-line bg-surface p-4 text-[14.5px] text-ink-body">
         {next ? `Live รอบถัดไป: ${next.title}` : "ยังไม่มีตาราง Live รอบถัดไป"} ·{" "}
-        <Link href="/live" className="font-semibold text-brand">
+        <Link href="/live" className="font-semibold text-ink">
           ดูหน้า Live
         </Link>
       </p>

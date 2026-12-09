@@ -49,7 +49,7 @@ export function CompareOverview({ funds }: { funds: CompareFund[] }) {
           {totalCostLabel(anyEstimate)} <GlossaryTip id="ter" />
         </>
       ),
-      cell: (f) => (f.annualCostRate === null ? <span className="text-[13.5px] text-ink-faint">คำนวณไม่ได้</span> : <b className="text-[18px] text-brand">{pct(f.annualCostRate)}</b>),
+      cell: (f) => (f.annualCostRate === null ? <span className="text-[13.5px] text-ink-faint">คำนวณไม่ได้</span> : <b className="font-logo text-[18px] text-ink">{pct(f.annualCostRate)}</b>),
     },
     {
       label: (
@@ -108,12 +108,12 @@ export function CompareOverview({ funds }: { funds: CompareFund[] }) {
             ))}
           </colgroup>
           <thead>
-            <tr className="border-b-2 border-brand/25">
+            <tr className="border-b border-line">
               <th className="p-2.5 text-[13px] font-semibold text-ink-muted">ข้อมูล</th>
               {funds.map((f, i) => (
                 <th key={f.code} className="p-2.5 align-top">
                   <span className="block text-[12px] font-semibold text-ink-muted">กองทุนที่ {i + 1}</span>
-                  <Link href={fundLinks.page(f.code)} className="block font-bold text-ink underline-offset-4 hover:text-brand hover:underline">
+                  <Link href={fundLinks.page(f.code)} className="block font-bold text-ink underline-offset-4 hover:text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                     {f.code}
                   </Link>
                   <span className="line-clamp-2 text-[12.5px] font-normal leading-snug text-ink-muted">{f.nameTh}</span>
@@ -139,7 +139,7 @@ export function CompareOverview({ funds }: { funds: CompareFund[] }) {
         </table>
       </div>
 
-      <div className="grid gap-4 rounded-2xl bg-brand-soft p-4 md:grid-cols-[1fr_1.2fr] md:items-center md:p-5">
+      <div className="grid gap-4 rounded-card border border-line bg-ink/[0.03] p-4 md:grid-cols-[1fr_1.2fr] md:items-center md:p-5">
         <label className="flex flex-col gap-2">
           <span className="font-semibold">เงินลงทุนสมมติ (บาท)</span>
           <input
@@ -149,7 +149,7 @@ export function CompareOverview({ funds }: { funds: CompareFund[] }) {
             step={1000}
             value={amount}
             onChange={(e) => setAmount(Number(e.target.value))}
-            className="min-h-[44px] rounded-xl border border-line bg-surface px-3 text-[17px] text-ink focus:border-brand"
+            className="min-h-[44px] rounded-xl border border-line bg-surface px-3 text-[17px] text-ink focus:border-ink"
           />
           <span className="flex flex-wrap gap-1.5">
             {AMOUNT_PRESETS.map((v) => (
@@ -157,7 +157,7 @@ export function CompareOverview({ funds }: { funds: CompareFund[] }) {
                 key={v}
                 type="button"
                 onClick={() => setAmount(v)}
-                className={`rounded-full border px-2.5 py-0.5 text-[13px] ${amount === v ? "border-brand bg-surface text-brand" : "border-line bg-surface/60 text-ink-muted hover:border-brand"}`}
+                className={`rounded-full border px-2.5 py-0.5 text-[13px] ${amount === v ? "border-ink bg-ink text-surface" : "border-line text-ink-muted hover:border-ink/40"}`}
               >
                 {v.toLocaleString("th-TH")}
               </button>
@@ -169,7 +169,7 @@ export function CompareOverview({ funds }: { funds: CompareFund[] }) {
           {gap === null ? (
             <span className="text-[14px] text-ink-muted">ต้องมีต้นทุนต่อปีรวมอย่างน้อย 2 กองจึงหาส่วนต่างได้</span>
           ) : (
-            <b className="font-heading text-[32px] leading-tight text-brand">{baht(gap)}</b>
+            <b className="font-logo text-[32px] font-extrabold leading-tight tracking-[-0.02em] text-ink">{baht(gap)}</b>
           )}
           <span className="text-[12.5px] text-ink-muted">
             เงินลงทุน × ต้นทุนต่อปีรวมของแต่ละกอง{funds.length > 2 ? " (กองที่สูงสุดเทียบกับต่ำสุด)" : ""} · สมมติเงินลงทุนคงที่ตลอดปี ไม่ใช่ค่าธรรมเนียมที่เกิดขึ้นจริง

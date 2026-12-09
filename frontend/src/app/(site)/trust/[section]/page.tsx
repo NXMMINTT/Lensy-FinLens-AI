@@ -60,7 +60,7 @@ export default async function TrustSectionPage({ params }: { params: Promise<{ s
           <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
             {s.links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="inline-flex min-h-[44px] items-center rounded-full border border-line px-4 text-[14.5px] font-semibold text-brand no-underline hover:border-brand">
+                <Link href={l.href} className="inline-flex min-h-[44px] items-center rounded-full border border-line px-4 text-[14.5px] font-semibold text-ink no-underline hover:border-ink/40">
                   {l.label} →
                 </Link>
               </li>
@@ -70,13 +70,13 @@ export default async function TrustSectionPage({ params }: { params: Promise<{ s
       </article>
 
       <nav aria-label="หมวดอื่นใน Trust Center" className="flex flex-col gap-2">
-        <Link href="/trust" className="self-start font-semibold text-brand">
+        <Link href="/trust" className="self-start font-semibold text-ink">
           ← Trust Center ทุกหมวด
         </Link>
         <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
           {TRUST_SECTIONS.filter((o) => o.id !== s.id).map((o) => (
             <li key={o.id}>
-              <Link href={trustHref(o.id)} className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-surface px-4 text-[14px] text-ink-body no-underline hover:border-brand hover:text-brand">
+              <Link href={trustHref(o.id)} className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-surface px-4 text-[14px] text-ink-body no-underline hover:border-ink/40 hover:text-ink">
                 {o.title}
               </Link>
             </li>

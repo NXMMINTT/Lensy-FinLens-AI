@@ -24,7 +24,7 @@ export default function LearnPage() {
         <div className="mx-auto flex max-w-[760px] flex-col gap-10 px-5 py-12 md:px-6 md:py-16">
           <header className="flex items-center justify-between gap-6">
             <div className="flex flex-col gap-3">
-              <span className="text-[14px] font-bold tracking-wide text-brand">ความรู้ก่อนลงทุน</span>
+              <span className="text-[14px] font-bold tracking-wide text-ink">ความรู้ก่อนลงทุน</span>
               <StatusBadge className="self-start" />
               <h1 className="m-0 text-[32px] font-bold leading-tight">คำถามที่ควรรู้ก่อนลงทุน</h1>
               <p className="m-0 text-[16px] leading-relaxed text-ink-body">
@@ -43,7 +43,7 @@ export default function LearnPage() {
                   <Link href={`/learn/${g.id}`} className="group flex items-start gap-5 py-5 no-underline md:gap-7">
                     <span className="w-16 shrink-0 pt-1 text-[13px] font-semibold text-ink-faint">บทที่ {i + 1}</span>
                     <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                      <span className="text-[20px] font-bold leading-snug text-ink group-hover:text-brand md:text-[22px]">{chapterTitle(g)}</span>
+                      <span className="text-[20px] font-bold leading-snug text-ink group-hover:text-ink md:text-[22px]">{chapterTitle(g)}</span>
                       <span className="line-clamp-2 text-[16px] leading-relaxed text-ink-muted">
                         {g.items
                           .slice(0, 3)

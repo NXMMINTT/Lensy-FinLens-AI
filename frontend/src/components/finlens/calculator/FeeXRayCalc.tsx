@@ -38,10 +38,19 @@ function Slider({
         <span className="flex items-center gap-1.5">
           {label} {tip}
         </span>
-        <b className="text-brand">{shown}</b>
+        <b className="font-logo text-ink">{shown}</b>
       </span>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="h-2 cursor-pointer accent-brand" />
-      <span className="flex justify-between text-[12px] text-ink-faint">
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="range my-2 w-full"
+        style={{ "--fill": `${((value - min) / (max - min)) * 100}%` } as React.CSSProperties}
+      />
+      <span className="flex justify-between text-[13px] text-ink-faint">
         <span>{min}</span>
         <span>{max}</span>
       </span>
@@ -69,7 +78,7 @@ export function FeeXRayCalc({ fund }: { fund: FeeXRayFund | null }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <section aria-label="ปรับตัวเลข" className="grid gap-5 rounded-2xl border border-line bg-surface p-5 md:grid-cols-2 md:p-6">
+      <section aria-label="ปรับตัวเลข" className="grid gap-x-10 gap-y-6 rounded-card border border-line bg-surface p-5 md:grid-cols-2 md:p-7">
         <label className="flex flex-col gap-2">
           <span className="font-semibold">เงินลงทุนเริ่มต้น (บาท)</span>
           <input
@@ -79,7 +88,7 @@ export function FeeXRayCalc({ fund }: { fund: FeeXRayFund | null }) {
             step={1000}
             value={amount}
             onChange={(e) => setAmount(Number(e.target.value))}
-            className="min-h-[44px] rounded-xl border border-line bg-surface px-3 text-[17px] text-ink focus:border-brand"
+            className="min-h-[44px] rounded-btn border border-line bg-surface px-3 font-logo text-[17px] text-ink focus:border-ink focus:outline-none"
           />
           <span className="flex flex-wrap gap-1.5">
             {AMOUNT_PRESETS.map((v) => (
@@ -87,7 +96,7 @@ export function FeeXRayCalc({ fund }: { fund: FeeXRayFund | null }) {
                 key={v}
                 type="button"
                 onClick={() => setAmount(v)}
-                className={`rounded-full border px-2.5 py-0.5 text-[13px] ${amount === v ? "border-brand bg-brand-soft text-brand" : "border-line text-ink-muted hover:border-brand"}`}
+                className={`rounded-full border px-2.5 py-0.5 text-[13px] ${amount === v ? "border-ink bg-ink text-surface" : "border-line text-ink-muted hover:border-ink/40"}`}
               >
                 {v.toLocaleString("th-TH")}
               </button>
@@ -116,9 +125,9 @@ export function FeeXRayCalc({ fund }: { fund: FeeXRayFund | null }) {
           tip={<GlossaryTip id="ter" />}
         />
         {fund && (
-          <p className="m-0 rounded-xl bg-brand-tint px-3 py-2 text-[13.5px] text-ink-body md:col-span-2">
+          <p className="m-0 rounded-btn bg-ink/[0.04] px-3 py-2 text-[14px] text-ink-body md:col-span-2">
             เริ่มจากต้นทุนต่อปีรวม{fund.isEstimate ? " (ประมาณ)" : ""} ของ{" "}
-            <Link href={`/funds/${encodeURIComponent(fund.code)}`} className="font-bold text-brand">
+            <Link href={`/funds/${encodeURIComponent(fund.code)}`} className="font-bold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
               {fund.nameTh}
             </Link>{" "}
             {fund.costPct.toFixed(2)}% ต่อปี · เลื่อนเพื่อลองค่าอื่นได้
@@ -126,27 +135,35 @@ export function FeeXRayCalc({ fund }: { fund: FeeXRayFund | null }) {
         )}
       </section>
 
-      <section aria-labelledby="xray-result" aria-live="polite" className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 md:p-6">
+      <section aria-labelledby="xray-result" aria-live="polite" className="flex flex-col gap-5 rounded-card border border-line bg-surface p-5 md:p-7">
         <h2 id="xray-result" className="m-0 text-[20px] font-bold">
           มูลค่าเงินลงทุนเมื่อสิ้นสุดระยะเวลา
         </h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="flex flex-col gap-1 rounded-2xl border border-line p-4">
-            <span className="text-[14px] text-ink-muted">ก่อนหักค่าใช้จ่าย</span>
-            <b className="font-heading text-[28px] leading-tight text-ink">{baht(r.gross)}</b>
-          </div>
-          <div className="flex flex-col gap-1 rounded-2xl border border-line p-4">
-            <span className="text-[14px] text-ink-muted">หลังหักค่าใช้จ่าย</span>
-            <b className="font-heading text-[28px] leading-tight text-ink">{baht(r.end)}</b>
-          </div>
+        <div className="flex flex-col gap-4">
+          {[
+            { label: "ก่อนหักค่าใช้จ่าย", value: r.gross, share: 1 },
+            { label: "หลังหักค่าใช้จ่าย", value: r.end, share: r.gross > 0 ? r.end / r.gross : 0 },
+          ].map((row, i) => (
+            <div key={row.label} className="flex flex-col gap-2">
+              <span className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-[14px] text-ink-muted">{row.label}</span>
+                <b className="font-logo text-[24px] leading-tight text-ink md:text-[28px]">{baht(row.value)}</b>
+              </span>
+              {/* one scale for both bars; on the second, the missing end is what the costs took (gold) */}
+              <span aria-hidden="true" className="flex h-2.5 gap-0.5 overflow-hidden rounded-full">
+                <span className="h-full rounded-full bg-ink/80 transition-[width] duration-slow" style={{ width: `${row.share * 100}%` }} />
+                {i > 0 && <span className="h-full flex-1 rounded-full bg-gold" />}
+              </span>
+            </div>
+          ))}
         </div>
-        <div className="flex flex-col gap-3 rounded-2xl bg-brand-soft p-4 md:p-5">
+        <div className="flex flex-col gap-3 rounded-card border border-gold/30 bg-gold/[0.06] p-4 md:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="font-semibold text-ink">ส่วนต่างมูลค่าจากค่าใช้จ่ายและผลของการทบต้น</span>
-            <b className="font-heading text-[32px] leading-tight text-brand">{baht(r.feeCost)}</b>
+            <b className="font-logo text-[32px] font-extrabold leading-tight tracking-[-0.02em] text-gold-ink">{baht(r.feeCost)}</b>
           </div>
           <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[14.5px]">
-            <li className="flex flex-wrap justify-between gap-2 border-t border-brand/15 pt-2">
+            <li className="flex flex-wrap justify-between gap-2 border-t border-gold/20 pt-2">
               <span className="text-ink-body">ค่าใช้จ่ายที่ถูกหักจริงตลอด {years} ปี</span>
               <b className="text-ink">{baht(b.paid)}</b>
             </li>

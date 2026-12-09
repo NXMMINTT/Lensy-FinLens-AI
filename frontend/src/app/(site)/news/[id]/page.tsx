@@ -35,7 +35,7 @@ export default async function NewsDetailPage({ params }: Props) {
         </Link>{" "}
         / รายละเอียดข่าว
       </nav>
-      <article className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 md:p-7">
+      <article className="flex flex-col gap-4 rounded-card border border-line bg-surface p-5 md:p-7">
         <StatusBadge className="self-start" />
         <h1 className="m-0 text-[26px] font-bold leading-snug md:text-[32px]">
           {n.title}
@@ -57,7 +57,7 @@ export default async function NewsDetailPage({ params }: Props) {
         />
         <section
           aria-labelledby="know"
-          className="rounded-2xl bg-brand-soft p-4"
+          className="rounded-card border-l-2 border-gold/70 bg-ink/[0.03] p-4"
         >
           <h2 id="know" className="m-0 text-[17px] font-bold">
             สิ่งที่ต้องรู้
@@ -75,7 +75,7 @@ export default async function NewsDetailPage({ params }: Props) {
           </a>
           <Link
             href={`/chat?q=${encodeURIComponent(`ช่วยอธิบายข่าวนี้: ${n.title}`)}`}
-            className="inline-flex min-h-[44px] items-center rounded-full border-2 border-brand px-5 font-bold text-brand no-underline hover:bg-brand-soft"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-line px-5 font-semibold text-ink no-underline transition duration-base hover:border-ink/40"
           >
             ให้ Lensy อธิบายข่าวนี้
           </Link>

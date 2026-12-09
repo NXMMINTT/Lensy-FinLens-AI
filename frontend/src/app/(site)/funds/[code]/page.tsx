@@ -89,7 +89,7 @@ export default async function FundPage({ params }: Props) {
   return (
     <AppShell sampleNote={f.meta.isSample}>
       <nav aria-label="breadcrumb" className="text-[14px] text-ink-muted">
-        <Link href="/explain" className="text-ink-muted no-underline hover:text-brand">
+        <Link href="/explain" className="text-ink-muted no-underline hover:text-ink">
           ดูทีละกอง
         </Link>{" "}
         / <span className="text-ink-body">{f.code}</span>
@@ -98,7 +98,7 @@ export default async function FundPage({ params }: Props) {
       {/* header: Fund OneView */}
       <header className="flex flex-wrap items-start justify-between gap-5 rounded-2xl border border-line bg-surface p-5 md:p-7">
         <div className="flex min-w-0 max-w-[700px] flex-col gap-2">
-          <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-brand">Fund OneView</span>
+          <span className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-gold-ink">Fund OneView</span>
           <div className="flex flex-wrap items-center gap-2 text-[13px] text-ink-muted">
             <span className="font-semibold">{f.code}</span>
             {f.isFeeder.value && <span className="rounded-md bg-sky px-1.5 py-0.5 text-[13px] font-semibold text-ink-body">Feeder Fund</span>}
@@ -130,7 +130,7 @@ export default async function FundPage({ params }: Props) {
           </Link>
           <Link
             href={fundLinks.compare([f.code, otherCode].filter((c): c is string => Boolean(c)))}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-brand px-5 font-bold text-brand no-underline hover:bg-brand-soft"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-line px-5 font-semibold text-ink no-underline transition duration-base hover:border-ink/40"
           >
             เทียบค่าธรรมเนียมกับกองอื่น
           </Link>
@@ -147,11 +147,11 @@ export default async function FundPage({ params }: Props) {
             <NavValue nav={f.nav} navDate={f.navDate} size="lg" />
           </dd>
         </div>
-        <div className="flex flex-col gap-1 rounded-2xl border border-brand/25 bg-brand-soft p-3 md:p-4">
+        <div className="flex flex-col gap-1 rounded-card border border-line bg-surface p-3 md:p-4">
           <dt className="flex items-center gap-1 text-[12.5px] text-ink-muted md:text-[13.5px]">
             ค่าใช้จ่าย/ปี{c.costIsEstimate ? " (ประมาณ)" : ""} <GlossaryTip id="ter" />
           </dt>
-          <dd className="m-0 font-heading text-[22px] font-bold leading-none text-brand md:text-[30px]">
+          <dd className="m-0 font-logo text-[22px] font-bold leading-none text-ink md:text-[30px]">
             {total === null ? <span className="text-[14px] font-normal text-ink-muted">{NOT_FOUND}</span> : pct(total)}
           </dd>
         </div>
@@ -211,15 +211,15 @@ export default async function FundPage({ params }: Props) {
                     </li>
                   </ul>
                   <div className="mt-4 flex flex-wrap gap-2 text-[14.5px]">
-                    <a href="#fees" className="rounded-full border border-line px-3.5 py-1.5 font-semibold text-brand no-underline hover:border-brand">
+                    <a href="#fees" className="rounded-full border border-line px-3.5 py-1.5 font-semibold text-ink-body no-underline transition duration-base hover:border-ink/40 hover:text-ink">
                       ค่าธรรมเนียมทุกชั้น →
                     </a>
-                    <a href="#risks" className="rounded-full border border-line px-3.5 py-1.5 font-semibold text-brand no-underline hover:border-brand">
+                    <a href="#risks" className="rounded-full border border-line px-3.5 py-1.5 font-semibold text-ink-body no-underline transition duration-base hover:border-ink/40 hover:text-ink">
                       ความเสี่ยง →
                     </a>
                     <Link
                       href={fundLinks.calculator([f.code])}
-                      className="rounded-full border border-line px-3.5 py-1.5 font-semibold text-brand no-underline hover:border-brand"
+                      className="rounded-full border border-line px-3.5 py-1.5 font-semibold text-ink-body no-underline transition duration-base hover:border-ink/40 hover:text-ink"
                     >
                       คำนวณเป็นบาท →
                     </Link>
@@ -279,10 +279,10 @@ export default async function FundPage({ params }: Props) {
                   <Card id="reference">
                     <div className="flex flex-wrap items-end justify-between gap-2">
                       <div>
-                        <span className="text-[13px] font-bold uppercase tracking-wider text-brand">ข้อมูลอ้างอิง</span>
+                        <span className="text-[13px] font-bold uppercase tracking-wider text-gold-ink">ข้อมูลอ้างอิง</span>
                         <h2 className="m-0 text-[20px] font-bold">เรื่องที่เกี่ยวกับกองนี้</h2>
                       </div>
-                      <Link href="/explain" className="font-bold text-brand underline-offset-4 hover:underline">
+                      <Link href="/explain" className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                         ดูทั้ง 10 หมวด →
                       </Link>
                     </div>
@@ -305,7 +305,7 @@ export default async function FundPage({ params }: Props) {
                 <Card id="fees">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="text-[13px] font-bold uppercase tracking-wider text-brand">Hidden Fee Detector</span>
+                      <span className="text-[13px] font-bold uppercase tracking-wider text-gold-ink">Hidden Fee Detector</span>
                       <h2 className="m-0 text-[22px] font-bold">ค่าใช้จ่ายทุกชั้น</h2>
                     </div>
                   </div>
@@ -316,7 +316,7 @@ export default async function FundPage({ params }: Props) {
                       <p className="m-0 text-ink-body">{NOT_FOUND} (ค่าใช้จ่ายรวมของกอง) จึงรวมไม่ได้</p>
                     ) : (
                       <>
-                        <div className="font-heading text-[44px] font-bold leading-none text-brand">{pct(total)}</div>
+                        <div className="font-logo text-[44px] font-extrabold leading-none tracking-[-0.02em] text-ink">{pct(total)}</div>
                         <div className="mt-3 flex h-4 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={yearly.map((y) => `${y.label} ${y.s.value}%`).join(", ")}>
                           {yearly.map((y, i) => (
                             <span
@@ -335,7 +335,7 @@ export default async function FundPage({ params }: Props) {
                           ))}
                           {rebate.value !== null && (
                             <li className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                              <i className="inline-block h-2.5 w-2.5 rounded-full border-2 border-brand" aria-hidden="true" />
+                              <i className="inline-block h-2.5 w-2.5 rounded-full border border-line" aria-hidden="true" />
                               {REBATE_LABEL} <b>-{docPct(rebate.value)}</b>
                             </li>
                           )}
@@ -379,10 +379,10 @@ export default async function FundPage({ params }: Props) {
                       </li>
                     ))}
                   </ul>
-                  <Link href={fundLinks.calculator([f.code])} className="mt-3 inline-block font-bold text-brand underline-offset-4 hover:underline">
+                  <Link href={fundLinks.calculator([f.code])} className="mt-3 inline-block font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                     ดูเป็นเงินบาทตามจำนวนปี →
                   </Link>
-            <Link href={fundLinks.feeXRay(f.code)} className="mt-3 ml-4 inline-block font-bold text-brand underline-offset-4 hover:underline">
+            <Link href={fundLinks.feeXRay(f.code)} className="mt-3 ml-4 inline-block font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
               ลองปรับสมมติฐานเอง (Fee X-Ray) →
             </Link>
                 </Card>
@@ -405,7 +405,7 @@ export default async function FundPage({ params }: Props) {
                 <Card id="risks">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="text-[13px] font-bold uppercase tracking-wider text-brand">Risk Alert</span>
+                      <span className="text-[13px] font-bold uppercase tracking-wider text-gold-ink">Risk Alert</span>
                       <h2 className="m-0 text-[22px] font-bold">ความเสี่ยงที่อาจถูกมองข้าม</h2>
                     </div>
                   </div>
@@ -436,13 +436,13 @@ export default async function FundPage({ params }: Props) {
             content: (
               <>
                 <Card>
-                  <span className="text-[13px] font-bold uppercase tracking-wider text-brand">News Intelligence</span>
+                  <span className="text-[13px] font-bold uppercase tracking-wider text-gold-ink">News Intelligence</span>
                   <h2 className="m-0 text-[20px] font-bold">ข่าวและการเปลี่ยนแปลงของกองนี้</h2>
                   <p className="m-0 mt-2 text-ink-body">ยังไม่ได้เชื่อมแหล่งข่าว จึงยังไม่มีข่าวของกองนี้ ข่าวที่จะแสดงต้องมีแหล่งที่มา เวลาเผยแพร่ และสิทธิการใช้งาน</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Link
                       href={fundLinks.news(f.code)}
-                      className="inline-flex min-h-[44px] items-center rounded-full border-2 border-brand px-5 font-bold text-brand no-underline hover:bg-brand-soft"
+                      className="inline-flex min-h-[44px] items-center rounded-full border border-line px-5 font-semibold text-ink no-underline transition duration-base hover:border-ink/40"
                     >
                       ไปหน้าข่าว
                     </Link>
@@ -451,7 +451,7 @@ export default async function FundPage({ params }: Props) {
                         href={factsheetUrl(f)!}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center rounded-full border border-line px-5 font-semibold text-ink-body no-underline hover:border-brand"
+                        className="inline-flex min-h-[44px] items-center rounded-full border border-line px-5 font-semibold text-ink no-underline transition duration-base hover:border-ink/40"
                       >
                         ตรวจสอบ Factsheet ฉบับล่าสุด ↗
                       </a>
@@ -467,7 +467,7 @@ export default async function FundPage({ params }: Props) {
             content: (
               <>
                 <Card>
-                  <span className="text-[13px] font-bold uppercase tracking-wider text-brand">FinLens X-Ray</span>
+                  <span className="text-[13px] font-bold uppercase tracking-wider text-gold-ink">FinLens X-Ray</span>
                   <h2 className="m-0 text-[20px] font-bold">ตรวจสอบข้อมูล</h2>
                   <dl className="m-0 mt-3 flex flex-col">
                     <div className="flex flex-wrap justify-between gap-2 border-b border-line-subtle py-2.5">
@@ -480,7 +480,7 @@ export default async function FundPage({ params }: Props) {
                       <dt className="text-[14.5px] text-ink-body">Factsheet</dt>
                       <dd className="m-0 text-right">
                         {factsheetUrl(f) ? (
-                          <a href={factsheetUrl(f)!} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand underline-offset-4 hover:underline">
+                          <a href={factsheetUrl(f)!} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                             เปิดเอกสารต้นทาง ↗
                           </a>
                         ) : (

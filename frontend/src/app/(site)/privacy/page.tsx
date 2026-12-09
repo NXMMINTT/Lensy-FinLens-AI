@@ -58,7 +58,7 @@ export default function PrivacyPage() {
         <div className="mx-auto flex max-w-[860px] flex-col gap-10 px-5 py-12 md:px-6">
           <header className="flex flex-wrap items-center justify-between gap-6">
             <div className="flex max-w-[600px] flex-col gap-3">
-              <span className="self-start rounded-md bg-brand-soft px-2.5 py-1 text-[14px] font-bold text-brand">ความเป็นส่วนตัว</span>
+              <span className="self-start rounded-md border border-line px-2.5 py-1 text-[14px] font-bold text-ink">ความเป็นส่วนตัว</span>
               <StatusBadge className="self-start" />
               <h1 className="m-0 text-[28px] font-bold leading-tight md:text-[32px]">
                 เก็บเท่าที่จำเป็น <span className="marker-brand">และบอกตรง ๆ</span>

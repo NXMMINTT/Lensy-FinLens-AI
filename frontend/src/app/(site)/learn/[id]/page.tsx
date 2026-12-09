@@ -34,13 +34,13 @@ export default async function LearnChapterPage({ params }: Props) {
       <main className="bg-surface">
         <article className="mx-auto flex max-w-[720px] flex-col px-5 py-12 md:px-6 md:py-16">
           <nav aria-label="breadcrumb" className="text-[14px] text-ink-muted">
-            <Link href="/learn" className="text-ink-muted no-underline hover:text-brand">
+            <Link href="/learn" className="text-ink-muted no-underline hover:text-ink">
               ← สารบัญ
             </Link>
           </nav>
 
           <header className="mt-8 flex flex-col gap-3 border-b border-line pb-8">
-            <span className="text-[14px] font-bold tracking-wide text-brand">
+            <span className="text-[14px] font-bold tracking-wide text-ink">
               บทที่ {i + 1} จาก {LEARN.length}
             </span>
             <StatusBadge className="self-start" />
@@ -52,7 +52,7 @@ export default async function LearnChapterPage({ params }: Props) {
             {g.items.map((it) => (
               <section key={it.n} id={`q${it.n}`} className="scroll-mt-24 border-b border-line-subtle py-9 last:border-0">
                 <h2 className="m-0 flex gap-3 text-[21px] font-bold leading-snug md:text-[23px]">
-                  <span className="shrink-0 text-brand/60 tabular-nums">{it.n}.</span>
+                  <span className="shrink-0 text-ink-faint tabular-nums">{it.n}.</span>
                   <span>{it.q}</span>
                 </h2>
                 <div className="mt-4">
@@ -66,7 +66,7 @@ export default async function LearnChapterPage({ params }: Props) {
 
           <nav aria-label="บทอื่น" className="mt-12 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
             {prev ? (
-              <Link href={`/learn/${prev.id}`} className="flex flex-col gap-1 rounded-2xl border border-line p-4 no-underline hover:border-brand">
+              <Link href={`/learn/${prev.id}`} className="flex flex-col gap-1 rounded-2xl border border-line p-4 no-underline hover:border-ink/40">
                 <span className="text-[13px] text-ink-muted">← บทก่อนหน้า</span>
                 <b className="text-[16px] text-ink">{chapterTitle(prev)}</b>
               </Link>
@@ -74,7 +74,7 @@ export default async function LearnChapterPage({ params }: Props) {
               <span />
             )}
             {next && (
-              <Link href={`/learn/${next.id}`} className="flex flex-col items-end gap-1 rounded-2xl border border-line p-4 text-right no-underline hover:border-brand">
+              <Link href={`/learn/${next.id}`} className="flex flex-col items-end gap-1 rounded-2xl border border-line p-4 text-right no-underline hover:border-ink/40">
                 <span className="text-[13px] text-ink-muted">บทถัดไป →</span>
                 <b className="text-[16px] text-ink">{chapterTitle(next)}</b>
               </Link>

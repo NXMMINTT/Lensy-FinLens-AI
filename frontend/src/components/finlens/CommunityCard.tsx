@@ -22,10 +22,10 @@ export function CommunityCard() {
   return (
     <section
       aria-labelledby="community-title"
-      className="relative overflow-hidden rounded-card border border-brand/15 bg-gradient-to-br from-brand-soft via-brand-tint to-surface px-6 py-7 md:px-9 md:py-8"
+      className="relative overflow-hidden rounded-card border border-line bg-gradient-to-br from-brand-soft via-brand-tint to-surface px-6 py-7 md:px-9 md:py-8"
     >
       <div className="relative flex max-w-[600px] flex-col gap-3">
-        <span className="text-[13px] font-bold uppercase tracking-wider text-brand">FinLens Community</span>
+        <span className="text-[13px] font-bold uppercase tracking-wider text-gold-ink">FinLens Community</span>
         <h2 id="community-title" className="m-0 text-[28px] font-bold leading-snug text-ink md:text-[32px]">
           <span className="whitespace-nowrap">ลงทุนแนวเดียวกัน</span> <span className="whitespace-nowrap">เรียนรู้ไปด้วยกัน</span>
         </h2>

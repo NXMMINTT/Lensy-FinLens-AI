@@ -47,7 +47,7 @@ export function GlossaryTip({ id, label }: { id: string; label?: string }) {
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={`${name} คืออะไร`}
-        className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full border border-brand/40 bg-brand-soft px-1 text-[12px] font-bold leading-none text-brand hover:bg-brand hover:text-white"
+        className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full border border-line border border-line px-1 text-[12px] font-bold leading-none text-ink hover:bg-brand hover:text-white"
       >
         ?
       </button>
@@ -65,10 +65,10 @@ export function GlossaryTip({ id, label }: { id: string; label?: string }) {
           <span>{term.text}</span>
           {term.tip && <span className="rounded-lg bg-sun-soft px-2 py-1 text-[13px] text-sun-ink">{term.tip}</span>}
           <span className="flex flex-wrap gap-x-3 pt-0.5 text-[13px]">
-            <Link href={`/glossary#${term.id}`} className="font-semibold text-brand underline-offset-2 hover:underline">
+            <Link href={`/glossary#${term.id}`} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
               ดูในคลังศัพท์
             </Link>
-            <Link href={`/chat?q=${encodeURIComponent(term.ask)}`} className="font-semibold text-brand underline-offset-2 hover:underline">
+            <Link href={`/chat?q=${encodeURIComponent(term.ask)}`} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
               ถามน้อง Lensy
             </Link>
           </span>

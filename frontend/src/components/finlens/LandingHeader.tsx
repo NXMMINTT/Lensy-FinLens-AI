@@ -24,7 +24,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { LINE_ADD_FRIEND_URL } from "@/components/brand/LineAddFriendButton";
-import { LineIcon } from "@/components/ui/LineIcon";
 import { MORE_LINKS } from "@/lib/siteLinks";
 import { useTheme } from "@/lib/theme";
 
@@ -52,21 +51,6 @@ const NAV_APP: NavItem[] = [
   { href: "/chat", label: "ถาม Lensy", icon: MessageCircle },
 ];
 
-function ThemeToggle({ display = "inline-flex" }: { display?: string }) {
-  const { resolved, setMode } = useTheme();
-  const dark = resolved === "dark";
-  return (
-    <button
-      type="button"
-      onClick={() => setMode(dark ? "light" : "dark")}
-      className={`${display} min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-ink-muted transition duration-base hover:bg-cloud/5 hover:text-ink`}
-      aria-label={dark ? "เปลี่ยนเป็นโหมดสว่าง" : "เปลี่ยนเป็นโหมดมืด"}
-    >
-      <LineIcon name={dark ? "sun" : "moon"} size={18} />
-    </button>
-  );
-}
-
 async function logout() {
   // load the LINE SDK only when needed, so the promo page stays light
   const { signOut } = await import("@/lib/liff");
@@ -86,7 +70,7 @@ function ThemeSwitch() {
         onClick={() => setMode(mode)}
         className={`flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-btn text-[14px] font-semibold transition ${
           on
-            ? "bg-surface text-brand shadow-[0_4px_12px_-6px_rgb(var(--shadow)/.4)]"
+            ? "bg-surface text-ink shadow-[0_4px_12px_-6px_rgb(var(--shadow)/.4)]"
             : "text-ink-muted hover:text-ink"
         }`}
       >
@@ -190,11 +174,11 @@ function MobileMenu({
                   aria-current={on ? "page" : undefined}
                   className={`flex min-h-[92px] flex-col items-center justify-center gap-2 rounded-2xl border text-center text-[16px] font-semibold no-underline transition ${
                     on
-                      ? "border-brand bg-brand-soft text-brand"
-                      : "border-line bg-surface text-ink-body hover:border-brand/50 hover:bg-brand-tint"
+                      ? "border-ink bg-ink/[0.06] text-ink"
+                      : "border-line bg-surface text-ink-body hover:border-ink/40 hover:bg-brand-tint"
                   }`}
                 >
-                  <n.icon size={24} className="text-brand" />
+                  <n.icon size={24} className="text-ink" />
                   {n.label}
                 </Link>
               </li>
@@ -209,7 +193,7 @@ function MobileMenu({
                 href={n.href}
                 onClick={onClose}
                 aria-current={current(n.href)}
-                className="inline-flex min-h-[44px] items-center rounded-full border border-line px-3.5 text-[14px] font-semibold text-ink-body no-underline hover:border-brand hover:text-brand aria-[current=page]:border-brand aria-[current=page]:text-brand"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-line px-3.5 text-[14px] font-semibold text-ink-body no-underline hover:border-ink/40 hover:text-ink aria-[current=page]:border-ink aria-[current=page]:text-ink"
               >
                 {n.label}
               </Link>
@@ -217,14 +201,14 @@ function MobileMenu({
           ))}
         </ul>
 
-        <Link href="/menu" onClick={onClose} className="self-start text-[14.5px] font-bold text-brand underline-offset-4 hover:underline">
+        <Link href="/menu" onClick={onClose} className="self-start text-[14.5px] font-bold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
           ดูเมนูทั้งหมด พร้อมสถานะของแต่ละหน้า →
         </Link>
 
         {/* theme and sign in / out sit at the bottom of the screen */}
         <div className="mt-auto flex flex-col gap-3 pt-2">
           <ThemeSwitch />
-          <Link href="/privacy" onClick={onClose} className="self-center text-[14px] font-semibold text-ink-muted no-underline hover:text-brand">
+          <Link href="/privacy" onClick={onClose} className="self-center text-[14px] font-semibold text-ink-muted no-underline hover:text-ink">
             ความเป็นส่วนตัว
           </Link>
 
@@ -302,7 +286,8 @@ export function LandingHeader({
       } ${overlay ? "-mb-[68px]" : ""}`}
     >
       {!clear && <span aria-hidden="true" className="gold-rule absolute inset-x-0 bottom-0 h-px" />}
-      <div className="relative mx-auto flex h-[68px] max-w-[1200px] items-center justify-between gap-2 px-4 md:px-6">
+      {/* in the app the bar spans the full width, so the logo lines up with the left menu */}
+      <div className={`relative mx-auto flex h-[68px] items-center justify-between gap-2 px-4 md:px-6 ${signedIn || inApp ? "max-w-none lg:pl-7" : "max-w-[1200px]"}`}>
         <Link
           href="/"
           className="shrink-0 rounded-btn no-underline"
@@ -312,7 +297,7 @@ export function LandingHeader({
         </Link>
         <nav
           aria-label="เมนูหลัก"
-          className={`hidden items-center gap-6 text-[13px] md:flex ${signedIn || inApp ? "lg:gap-7" : "lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:gap-10"}`}
+          className={`hidden items-center gap-6 text-[13px] md:flex ${signedIn || inApp ? "lg:hidden" : "lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:gap-10"}`}
         >
           {nav.map((n) => (
             <Link
@@ -326,8 +311,20 @@ export function LandingHeader({
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-1.5">
-          {(signedIn || inApp) && <AudienceSwitch className="hidden xl:inline-flex" />}
-          <ThemeToggle display="hidden md:inline-flex" />
+          {(signedIn || inApp) && <AudienceSwitch className="hidden lg:absolute lg:left-1/2 lg:inline-flex lg:-translate-x-1/2" />}
+          {(signedIn || inApp) &&
+            [
+              ["/pricing", "ราคา"],
+              ["/account", "บัญชี"],
+            ].map(([href, label]) => (
+              <Link
+                key={href}
+                href={href}
+                className="hidden min-h-[44px] items-center rounded-full border border-line px-4 text-[14px] font-semibold text-ink-body no-underline transition duration-base hover:border-ink/40 hover:text-ink lg:inline-flex"
+              >
+                {label}
+              </Link>
+            ))}
           {signedIn && (
             <button
               type="button"

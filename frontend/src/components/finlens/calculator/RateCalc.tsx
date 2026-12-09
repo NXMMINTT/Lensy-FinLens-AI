@@ -46,7 +46,7 @@ export function RateCalc({ rows, compoundByDefault, topicsHref }: { rows: RateRo
             step={1000}
             value={amount}
             onChange={(e) => setAmount(Number(e.target.value))}
-            className="min-h-[44px] rounded-xl border border-line bg-surface px-3 text-[16px] text-ink focus:border-brand"
+            className="min-h-[44px] rounded-xl border border-line bg-surface px-3 text-[16px] text-ink focus:border-ink"
           />
           <span className="flex flex-wrap gap-1.5">
             {AMOUNTS.map((v) => (
@@ -54,7 +54,7 @@ export function RateCalc({ rows, compoundByDefault, topicsHref }: { rows: RateRo
                 key={v}
                 type="button"
                 onClick={() => setAmount(v)}
-                className={`rounded-full border px-2.5 py-0.5 text-[13px] ${amount === v ? "border-brand bg-brand-soft text-brand" : "border-line text-ink-muted hover:border-brand"}`}
+                className={`rounded-full border px-2.5 py-0.5 text-[13px] ${amount === v ? "border-ink bg-ink text-surface" : "border-line text-ink-muted hover:border-ink/40"}`}
               >
                 {v.toLocaleString("th-TH")}
               </button>
@@ -63,7 +63,7 @@ export function RateCalc({ rows, compoundByDefault, topicsHref }: { rows: RateRo
         </label>
         <label className="flex flex-col gap-2">
           <span className="flex justify-between font-semibold">
-            จำนวนปี <b className="text-brand">{years} ปี</b>
+            จำนวนปี <b className="text-ink">{years} ปี</b>
           </span>
           <input type="range" min={1} max={10} step={1} value={years} onChange={(e) => setYears(Number(e.target.value))} className="h-2 cursor-pointer accent-brand" />
           <span className="flex justify-between text-[13px] text-ink-faint">
@@ -78,7 +78,7 @@ export function RateCalc({ rows, compoundByDefault, topicsHref }: { rows: RateRo
           ได้ดอกเบี้ยหรือผลตอบแทนประมาณกี่บาท ใน {years} ปี
         </h2>
         {/* the rate the person was offered */}
-        <div className="grid gap-4 rounded-card border-2 border-brand/30 bg-brand-tint p-5 md:grid-cols-[1fr_1.2fr]">
+        <div className="grid gap-4 rounded-card border border-line bg-brand-tint p-5 md:grid-cols-[1fr_1.2fr]">
           <div className="flex flex-col gap-3">
             <label className="flex flex-col gap-2">
               <span className="font-semibold">อัตราที่คุณได้รับ (% ต่อปี)</span>
@@ -88,7 +88,7 @@ export function RateCalc({ rows, compoundByDefault, topicsHref }: { rows: RateRo
                 placeholder="เช่น 1.5"
                 value={ownRate}
                 onChange={(e) => setOwnRate(e.target.value)}
-                className="min-h-[44px] rounded-xl border border-line bg-surface px-3 text-[16px] text-ink focus:border-brand"
+                className="min-h-[44px] rounded-xl border border-line bg-surface px-3 text-[16px] text-ink focus:border-ink"
               />
             </label>
             <span className="flex flex-wrap gap-2 text-[14px]">
@@ -101,7 +101,7 @@ export function RateCalc({ rows, compoundByDefault, topicsHref }: { rows: RateRo
                   type="button"
                   aria-pressed={compound === o.on}
                   onClick={() => setCompound(o.on)}
-                  className={`rounded-full border px-3 py-1 ${compound === o.on ? "border-brand bg-brand-soft font-semibold text-brand" : "border-line bg-surface text-ink-muted hover:border-brand"}`}
+                  className={`rounded-full border px-3 py-1 ${compound === o.on ? "border-ink bg-ink font-semibold text-surface" : "border-line bg-surface text-ink-muted hover:border-ink/40"}`}
                 >
                   {o.label}
                 </button>
@@ -110,7 +110,7 @@ export function RateCalc({ rows, compoundByDefault, topicsHref }: { rows: RateRo
           </div>
           <div className="flex flex-col justify-center gap-1">
             <div className="text-[13px] text-ink-muted">ได้ประมาณ (ก่อนหักภาษี)</div>
-            <div className="font-heading text-[34px] font-bold leading-tight text-brand">{rateOk ? baht(earned(principal, rate, years, compound)) : "–"}</div>
+            <div className="font-heading text-[34px] font-bold leading-tight text-ink">{rateOk ? baht(earned(principal, rate, years, compound)) : "–"}</div>
             <p className="m-0 text-[13px] text-ink-muted">
               {rateOk ? `${rate}% ต่อปี · ${compound ? "ทบต้นปีละครั้ง" : "ดอกเบี้ยไม่ทบต้น"} · ${years} ปี` : "ใส่อัตราจากธนาคารหรือหนังสือชี้ชวนของคุณ (0–30%)"}
             </p>
@@ -120,7 +120,7 @@ export function RateCalc({ rows, compoundByDefault, topicsHref }: { rows: RateRo
         {rows.length === 0 && (
           <p className="m-0 text-[14px] text-ink-body">
             อัตราจากตารางอ้างอิงของหมวดนี้ยังไม่ได้เทียบกับเอกสารต้นทาง จึงยังไม่ใส่ให้ ดูคำอธิบายและแหล่งที่มาได้ที่{" "}
-            <Link href={topicsHref} className="font-semibold text-brand">
+            <Link href={topicsHref} className="font-semibold text-ink">
               หัวข้อของหมวดนี้
             </Link>
           </p>
@@ -131,18 +131,18 @@ export function RateCalc({ rows, compoundByDefault, topicsHref }: { rows: RateRo
             <li key={r.key} className="flex flex-col gap-2 rounded-card border border-line bg-surface p-5">
               <div className="flex items-start justify-between gap-3">
                 <b className="text-[16px] leading-snug text-ink">{r.label}</b>
-                <span className="shrink-0 rounded-full bg-brand-soft px-2.5 py-0.5 text-[13px] font-bold text-brand">{r.ratePct}% ต่อปี</span>
+                <span className="shrink-0 rounded-full border border-line px-2.5 py-0.5 text-[13px] font-bold text-ink">{r.ratePct}% ต่อปี</span>
               </div>
               <div>
                 <div className="text-[13px] text-ink-muted">ได้ประมาณ (ก่อนหักภาษี)</div>
-                <div className="font-heading text-[30px] font-bold leading-tight text-brand">{baht(earned(principal, r.ratePct, years, r.compound))}</div>
+                <div className="font-heading text-[30px] font-bold leading-tight text-ink">{baht(earned(principal, r.ratePct, years, r.compound))}</div>
               </div>
               <p className="m-0 text-[14px] leading-relaxed text-ink-body">{r.note}</p>
               <p className="m-0 flex flex-wrap items-center justify-between gap-2 border-t border-line-subtle pt-2 text-[13px] text-ink-muted">
                 <span>
                   {r.compound ? "สมมติทบต้นปีละครั้ง" : "ดอกเบี้ยไม่ทบต้น"} · ข้อมูล ณ {r.asOf.split(" / ")[0]} · {REF_STATUS_LABEL[r.status]}
                 </span>
-                <Link href={refPath(r.topic, r.status)} className="font-semibold text-brand no-underline hover:underline">
+                <Link href={refPath(r.topic, r.status)} className="font-semibold text-ink no-underline hover:underline">
                   ที่มา
                 </Link>
               </p>

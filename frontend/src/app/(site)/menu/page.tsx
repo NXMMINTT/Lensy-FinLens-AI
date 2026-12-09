@@ -39,7 +39,7 @@ export default function MenuPage() {
                 <li key={p.href}>
                   <Link
                     href={p.href}
-                    className="flex min-h-[56px] flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-3 font-semibold text-ink no-underline hover:border-brand hover:text-brand"
+                    className="flex min-h-[56px] flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-3 font-semibold text-ink no-underline hover:border-ink/40 hover:text-ink"
                   >
                     {p.label}
                     <StatusBadge status={p.status} />

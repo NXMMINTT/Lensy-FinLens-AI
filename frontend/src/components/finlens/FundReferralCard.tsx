@@ -44,7 +44,7 @@ export function FundReferralCard({ code, nameTh, factsheetUrl }: { code: string;
   return (
     <section aria-labelledby="referral-title" className="flex flex-col gap-4 rounded-card border border-line bg-surface px-6 py-6 md:px-8">
       <div className="flex flex-col gap-1">
-        <span className="text-[13px] font-bold uppercase tracking-wider text-brand">สมัครเพื่อลงทุน</span>
+        <span className="text-[13px] font-bold uppercase tracking-wider text-gold-ink">สมัครเพื่อลงทุน</span>
         <h2 id="referral-title" className="m-0 text-[20px] font-bold leading-snug text-ink">
           สนใจ {code}?
         </h2>
@@ -57,10 +57,10 @@ export function FundReferralCard({ code, nameTh, factsheetUrl }: { code: string;
             href={factsheetUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[64px] flex-col justify-center rounded-2xl border border-line px-4 py-3 no-underline transition hover:border-brand hover:bg-brand-tint"
+            className="flex min-h-[64px] flex-col justify-center rounded-2xl border border-line px-4 py-3 no-underline transition hover:border-ink/40"
           >
             <span className="text-[13px] text-ink-muted">ลิงก์กองทุน</span>
-            <span className="font-bold text-brand">Factsheet {nameTh} ↗</span>
+            <span className="font-bold text-ink">Factsheet {nameTh} ↗</span>
           </a>
         ) : (
           <div className="flex min-h-[64px] flex-col justify-center rounded-2xl border border-dashed border-line px-4 py-3">
@@ -78,7 +78,7 @@ export function FundReferralCard({ code, nameTh, factsheetUrl }: { code: string;
             type="button"
             onClick={copy}
             disabled={!ref}
-            className="min-h-[44px] shrink-0 rounded-btn bg-brand px-4 py-2 text-[14px] font-bold text-white hover:bg-brand-dark disabled:opacity-50"
+            className="min-h-[44px] shrink-0 rounded-full border border-line px-4 py-2 text-[14px] font-semibold text-ink transition duration-base hover:border-ink hover:bg-ink hover:text-surface disabled:opacity-50"
           >
             {copied ? "คัดลอกแล้ว" : "คัดลอก"}
           </button>

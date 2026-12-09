@@ -2,7 +2,8 @@
  * GET /api/community/join/[room] -> the room's LINE OpenChat, or back to the hub with the reason.
  * The only place a room's link leaves the server: the room is read from data/community/rooms.csv,
  * the session cookie verified and the rights checked here, on every click (lib/communityRooms.ts).
- * A refusal never carries the link. Clicks are not counted yet (README: join_click_count).
+ * A refusal never carries the link. Every click writes one log line (join_click_count, README): the
+ * room, the outcome and the date only, never who clicked. Count them from the Vercel logs.
  */
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
@@ -21,6 +22,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ room: st
   const session = await verifySession((await cookies()).get(SESSION_COOKIE)?.value);
   const room = getRooms().find((r) => r.id === id);
   const target = joinTarget(room, roomRightsFor(session), !!session);
+  console.info(JSON.stringify({ event: "community_join_click", room: room?.id ?? "unknown", result: target.ok ? "joined" : target.reason, date: new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Bangkok" }) }));
   if (target.ok) return NextResponse.redirect(target.url, { status: 302, headers: HEADERS });
 
   const back = new URL(room ? roomHref(room.id) : "/community", req.url);

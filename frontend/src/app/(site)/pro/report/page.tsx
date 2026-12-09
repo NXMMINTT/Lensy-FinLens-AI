@@ -68,7 +68,7 @@ export default function EvidenceReportPage() {
         return (
           <section key={f.code} aria-labelledby={`ev-${f.code}`} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4 md:p-5 print:break-inside-avoid">
             <h2 id={`ev-${f.code}`} className="m-0 flex flex-wrap items-baseline gap-x-2 text-[18px] font-bold">
-              <Link href={fundLinks.page(f.code)} className="text-ink no-underline hover:text-brand">
+              <Link href={fundLinks.page(f.code)} className="text-ink no-underline hover:text-ink">
                 {f.code}
               </Link>
               <span className="text-[14px] font-normal text-ink-muted">{f.nameTh.value}</span>
@@ -103,7 +103,7 @@ export default function EvidenceReportPage() {
               </table>
             </div>
             {fs && (
-              <a href={fs} target="_blank" rel="noopener noreferrer" className="self-start break-all text-[13.5px] font-semibold text-brand">
+              <a href={fs} target="_blank" rel="noopener noreferrer" className="self-start break-all text-[13.5px] font-semibold text-ink">
                 Factsheet ↗
               </a>
             )}

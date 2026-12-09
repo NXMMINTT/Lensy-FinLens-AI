@@ -13,7 +13,7 @@ export default function NotFound() {
           <Link href="/compare" className="inline-flex min-h-[48px] items-center rounded-btn bg-brand px-6 font-bold text-white no-underline hover:bg-brand-dark">
             เทียบกองทุน
           </Link>
-          <Link href="/" className="inline-flex min-h-[48px] items-center rounded-btn border-2 border-sky-line px-6 font-bold text-brand no-underline hover:border-brand">
+          <Link href="/" className="inline-flex min-h-[48px] items-center rounded-btn border-2 border-sky-line px-6 font-bold text-ink no-underline hover:border-ink/40">
             หน้าแรก
           </Link>
         </div>

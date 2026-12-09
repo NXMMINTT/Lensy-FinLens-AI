@@ -25,12 +25,12 @@ export function GlossarySearch() {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="ค้นหา NAV, TER, RSI และศัพท์อื่น ๆ"
-        className="min-h-[48px] w-full rounded-full border border-line bg-surface px-5 text-[16px] text-ink placeholder:text-ink-faint focus:border-brand"
+        className="min-h-[48px] w-full rounded-full border border-line bg-surface px-5 text-[16px] text-ink placeholder:text-ink-faint focus:border-ink"
       />
       {!want && (
         <span className="flex flex-wrap gap-1.5">
           {SUGGEST.map((s) => (
-            <button key={s} type="button" onClick={() => setQ(s)} className="rounded-full border border-line px-3 py-1 text-[13.5px] text-ink-body hover:border-brand hover:text-brand">
+            <button key={s} type="button" onClick={() => setQ(s)} className="rounded-full border border-line px-3 py-1 text-[13.5px] text-ink-body hover:border-ink/40 hover:text-ink">
               {s}
             </button>
           ))}
@@ -41,7 +41,7 @@ export function GlossarySearch() {
         <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-live="polite">
           {hits.map((t) => (
             <li key={t.id} className="rounded-2xl border border-line bg-surface p-3.5">
-              <Link href={`/glossary#${t.id}`} className="font-bold text-ink no-underline hover:text-brand">
+              <Link href={`/glossary#${t.id}`} className="font-bold text-ink no-underline hover:text-ink">
                 {t.term}
                 {t.en && <span className="font-normal text-ink-muted"> · {t.en}</span>}
               </Link>

@@ -84,7 +84,7 @@ export default function RedFlagsPage() {
 
       <div className="mx-auto flex w-full max-w-[760px] flex-col gap-12">
         <section aria-labelledby="flags-title" className="flex flex-col">
-          <h2 id="flags-title" className="m-0 flex items-center gap-2.5 border-b-2 border-brand/20 pb-3 text-[28px] font-bold md:text-[32px]">
+          <h2 id="flags-title" className="m-0 flex items-center gap-2.5 border-b-2 border-line pb-3 text-[28px] font-bold md:text-[32px]">
             <TriangleAlert aria-hidden="true" size={26} className="text-sun-ink" />
             สัญญาณที่ควรสงสัย
           </h2>
@@ -107,14 +107,14 @@ export default function RedFlagsPage() {
         </section>
 
         <section aria-labelledby="steps-title" className="flex flex-col gap-4">
-          <h2 id="steps-title" className="m-0 flex items-center gap-2.5 border-b-2 border-brand/20 pb-3 text-[28px] font-bold md:text-[32px]">
-            <ShieldCheck aria-hidden="true" size={26} className="text-brand" />
+          <h2 id="steps-title" className="m-0 flex items-center gap-2.5 border-b-2 border-line pb-3 text-[28px] font-bold md:text-[32px]">
+            <ShieldCheck aria-hidden="true" size={26} className="text-ink" />
             เช็กก่อนโอน
           </h2>
           <ol className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
             {STEPS.map((s, i) => (
               <li key={s.title} className="flex flex-col gap-1.5 rounded-2xl bg-brand-tint p-4">
-                <span className="text-[13px] font-bold text-brand">ขั้นที่ {i + 1}</span>
+                <span className="text-[13px] font-bold text-ink">ขั้นที่ {i + 1}</span>
                 <b className="text-[16px] text-ink">{s.title}</b>
                 <span className="text-[16px] leading-relaxed text-ink-body">{s.text}</span>
               </li>
@@ -123,11 +123,11 @@ export default function RedFlagsPage() {
         </section>
 
         <section aria-labelledby="help-title" className="flex flex-col gap-4">
-          <h2 id="help-title" className="m-0 flex items-center gap-2.5 border-b-2 border-brand/20 pb-3 text-[28px] font-bold md:text-[32px]">
-            <Phone aria-hidden="true" size={24} className="text-brand" />
+          <h2 id="help-title" className="m-0 flex items-center gap-2.5 border-b-2 border-line pb-3 text-[28px] font-bold md:text-[32px]">
+            <Phone aria-hidden="true" size={24} className="text-ink" />
             ถ้าสงสัยว่าโดนหลอก
           </h2>
-          <ol className="m-0 flex flex-col gap-2.5 pl-6 text-[16px] leading-[1.75] text-ink-body marker:font-bold marker:text-brand">
+          <ol className="m-0 flex flex-col gap-2.5 pl-6 text-[16px] leading-[1.75] text-ink-body marker:font-bold marker:text-gold-ink">
             {IF_SCAMMED.map((t) => (
               <li key={t}>{t}</li>
             ))}

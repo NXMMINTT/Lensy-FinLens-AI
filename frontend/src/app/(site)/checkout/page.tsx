@@ -49,21 +49,21 @@ export default async function CheckoutPage({ searchParams }: Props) {
               <dd className={`m-0 ${t.value === null ? "text-ink-muted" : "font-semibold text-ink"}`}>{t.value ?? PRICE_PENDING}</dd>
             </div>
           ))}
-          <div className="flex flex-wrap justify-between gap-2 border-t-2 border-brand/25 py-2.5">
+          <div className="flex flex-wrap justify-between gap-2 border-t-2 border-line py-2.5">
             <dt className="font-bold text-ink">ราคาสุทธิที่ต้องชำระ</dt>
             <dd className="m-0 font-bold text-ink-muted">{price === PRICE_PENDING ? PRICE_PENDING : `${price} · ภาษีมูลค่าเพิ่มรอยืนยัน`}</dd>
           </div>
         </dl>
         <p className="m-0 text-[13.5px] text-ink-muted">
           เงื่อนไขรอบบิล การต่ออายุ การยกเลิก และการคืนเงิน ({COMPLIANCE_DRAFT}):{" "}
-          <Link href="/trust/billing" className="font-semibold text-brand">
+          <Link href="/trust/billing" className="font-semibold text-ink">
             Trust Center หมวด Billing
           </Link>
         </p>
         <button type="button" disabled={!PAYMENTS_ENABLED} className="min-h-[52px] cursor-not-allowed rounded-full bg-line px-6 font-bold text-ink-muted">
           {PAYMENTS_OFF}
         </button>
-        <Link href="/pricing" className="self-start font-semibold text-brand">
+        <Link href="/pricing" className="self-start font-semibold text-ink">
           ← กลับไปดูแพ็กเกจ
         </Link>
       </section>

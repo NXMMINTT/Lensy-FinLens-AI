@@ -68,10 +68,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           </Link>
           <LoginPanel next={next} demoAllowed={demoLoginAllowed()} />
           <div className="mt-auto flex flex-wrap items-center justify-between gap-3 text-[14px]">
-            <Link href="/" className="text-ink-muted no-underline hover:text-brand">
+            <Link href="/" className="text-ink-muted no-underline hover:text-ink">
               ← กลับหน้าแรก
             </Link>
-            <Link href="/privacy" className="font-semibold text-brand no-underline hover:underline">
+            <Link href="/privacy" className="font-semibold text-ink no-underline hover:underline">
               ความเป็นส่วนตัว: เก็บอะไรบ้าง
             </Link>
           </div>

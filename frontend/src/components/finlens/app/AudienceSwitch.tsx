@@ -14,7 +14,7 @@ export function AudienceSwitch({ className = "" }: { className?: string }) {
   const half = "inline-flex min-h-[40px] items-center rounded-full px-3.5 text-[13.5px] font-bold no-underline transition";
   return (
     <nav aria-label="เลือกพื้นที่ใช้งาน" className={`items-center gap-0.5 rounded-full bg-line-subtle p-0.5 ${className}`}>
-      <Link href="/funds" aria-current={pro ? undefined : "page"} className={`${half} ${pro ? "text-ink-muted hover:text-brand" : "bg-surface text-brand shadow-sm"}`}>
+      <Link href="/funds" aria-current={pro ? undefined : "page"} className={`${half} ${pro ? "text-ink-muted hover:text-ink" : "bg-surface text-ink shadow-sm"}`}>
         Investor
       </Link>
       <Link href="/pro" aria-current={pro ? "page" : undefined} className={`${half} ${pro ? "bg-gold text-obsidian shadow-sm" : "text-ink-muted hover:text-gold-ink"}`}>

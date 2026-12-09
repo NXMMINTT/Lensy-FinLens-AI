@@ -19,7 +19,7 @@ import path from "node:path";
 import { parseCsv } from "./csv";
 import { entitlementsFor, memberPlansFor } from "./entitlement";
 import type { Session } from "./session";
-import { ACCESS_LEVELS, CATEGORIES, isTrinityRoom, ROOM_COLUMNS, ROOM_STATUSES, hasRights, type AccessLevel, type JoinRefusal, type PublicRoom, type RoomCategory, type RoomRights, type RoomStatus } from "./community";
+import { ACCESS_LEVELS, CATEGORIES, HIDDEN_ROOMS, isTrinityRoom, ROOM_COLUMNS, ROOM_STATUSES, hasRights, type AccessLevel, type JoinRefusal, type PublicRoom, type RoomCategory, type RoomRights, type RoomStatus } from "./community";
 
 export const ROOMS_FILE = path.join(process.cwd(), "data", "community", "rooms.csv");
 
@@ -70,7 +70,8 @@ export function toPublic(r: Room, env: Record<string, string | undefined> = proc
   return { ...pub, ready: joinTarget(r, all, true, env).ok };
 }
 
-export const publicRooms = (rooms: Room[] = getRooms(), env: Record<string, string | undefined> = process.env): PublicRoom[] => rooms.map((r) => toPublic(r, env));
+export const publicRooms = (rooms: Room[] = getRooms(), env: Record<string, string | undefined> = process.env): PublicRoom[] =>
+  rooms.filter((r) => !HIDDEN_ROOMS.includes(r.id)).map((r) => toPublic(r, env));
 
 export const inviteEnvName = (id: string) => `COMMUNITY_INVITE_${id.toUpperCase().replace(/-/g, "_")}`;
 

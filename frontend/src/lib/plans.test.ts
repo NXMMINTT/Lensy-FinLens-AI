@@ -48,9 +48,9 @@ describe("brief V2 membership plans", () => {
 });
 
 describe("monthly / yearly", () => {
-  it("the brief gives no yearly price: every paid plan reads 'รอยืนยัน' yearly, Free stays free", async () => {
+  it("yearly prices follow the brief's prototype table (12 × monthly), Free stays free", async () => {
     const { MEMBER_PLANS, memberPriceText } = await import("./plans");
-    expect(MEMBER_PLANS.map((p) => memberPriceText(p, "yearly"))).toEqual(["ฟรี", PRICE_PENDING, PRICE_PENDING, PRICE_PENDING]);
+    expect(MEMBER_PLANS.map((p) => memberPriceText(p, "yearly"))).toEqual(["ฟรี", "฿29,880 / ปี", "฿59,880 / ปี", "฿588,000+ / ปี"]);
   });
 
   it("formats a yearly price once one is set, keeping Enterprise's '+'", async () => {
@@ -81,6 +81,9 @@ describe("price accuracy across the site (checklist 40)", () => {
     const { MEMBER_PLANS, memberPriceText, PRICE_PENDING } = await import("./plans");
     const checkout = fs.readFileSync(path.join(root, "app", "(site)", "checkout", "page.tsx"), "utf8");
     expect(checkout).toMatch(/memberPriceText\(plan, billing\)/);
-    for (const p of MEMBER_PLANS.filter((x) => x.id !== "free")) expect(memberPriceText(p, "yearly")).toContain(PRICE_PENDING);
+    for (const p of MEMBER_PLANS.filter((x) => x.id !== "free")) {
+      expect(p.yearly).toBe(p.monthly === null ? null : p.monthly * 12);
+      expect(memberPriceText(p, "yearly")).not.toContain(PRICE_PENDING);
+    }
   });
 });

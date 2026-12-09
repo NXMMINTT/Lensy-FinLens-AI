@@ -12,7 +12,7 @@ export function SourceChip({ page, source, quote, className = "" }: { page: numb
   if (!quote) return <span className={`inline-flex rounded-md bg-line-subtle px-1.5 py-0.5 text-[13px] text-ink-muted ${className}`}>{label}</span>;
   return (
     <details className={`group relative inline-block align-middle ${className}`}>
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-md bg-line-subtle px-1.5 py-0.5 text-[13px] text-ink-muted hover:bg-brand-soft hover:text-brand [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-md bg-line-subtle px-1.5 py-0.5 text-[13px] text-ink-muted hover:border border-line hover:text-ink [&::-webkit-details-marker]:hidden">
         {label}
         <span aria-hidden="true" className="text-[10px] transition-transform group-open:rotate-180">
           ▾

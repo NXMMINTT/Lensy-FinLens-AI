@@ -60,17 +60,17 @@ export default async function AccountPage() {
         </h2>
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {plans.map((p) => (
-            <li key={p.name} className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3 ${p.on ? "border-brand/40 bg-brand-soft" : "border-line"}`}>
+            <li key={p.name} className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3 ${p.on ? "border-ink/30 bg-ink/[0.04]" : "border-line"}`}>
               <span className="flex flex-col">
                 <b className="text-ink">{p.name}</b>
                 <span className="text-[13.5px] text-ink-muted">{p.text}</span>
               </span>
-              <span className={`text-[14px] font-bold ${p.on ? "text-brand" : "text-ink-muted"}`}>{p.on ? "ใช้งานได้" : "ยังไม่มีสิทธิ"}</span>
+              <span className={`text-[14px] font-bold ${p.on ? "text-ink" : "text-ink-muted"}`}>{p.on ? "ใช้งานได้" : "ยังไม่มีสิทธิ"}</span>
             </li>
           ))}
         </ul>
         {session.demo && <p className="m-0 text-[13.5px] text-ink-muted">บัญชีทดลอง (demo) ไม่มีสิทธิแพ็กเกจที่เสียเงิน</p>}
-        <Link href="/pricing" className="self-start font-semibold text-brand">
+        <Link href="/pricing" className="self-start font-semibold text-ink">
           ดูแพ็กเกจและเปรียบเทียบสิทธิ →
         </Link>
       </section>
@@ -82,7 +82,7 @@ export default async function AccountPage() {
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {myRooms.map((r) => (
             <li key={r.id}>
-              <Link href={roomHref(r.id)} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line px-4 py-3 text-ink no-underline hover:border-brand">
+              <Link href={roomHref(r.id)} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line px-4 py-3 text-ink no-underline hover:border-ink/40">
                 <span className="flex flex-col">
                   <b>{r.name}</b>
                   <span className="text-[13.5px] text-ink-muted">{ACCESS_LABEL[r.access]}</span>
@@ -115,7 +115,7 @@ export default async function AccountPage() {
         </dl>
         <p className="m-0 text-[14px] text-ink-muted">
           รายการกองที่ติดตามเก็บในเบราว์เซอร์นี้เท่านั้น ·{" "}
-          <Link href="/privacy#pdpa" className="font-semibold text-brand">
+          <Link href="/privacy#pdpa" className="font-semibold text-ink">
             สิทธิตาม PDPA และการลบข้อมูล
           </Link>
         </p>

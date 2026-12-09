@@ -18,7 +18,7 @@ export function SubjectLinks({ n, known }: { n: NewsItem; known: KnownAssets }) 
       เกี่ยวกับ:
       {links.map((l) =>
         l.href ? (
-          <Link key={l.label} href={l.href} className="inline-flex min-h-[32px] items-center rounded-full border border-line px-2.5 font-semibold text-brand no-underline hover:border-brand">
+          <Link key={l.label} href={l.href} className="inline-flex min-h-[32px] items-center rounded-full border border-line px-2.5 font-semibold text-ink-body no-underline transition duration-base hover:border-ink/40 hover:text-ink">
             {l.label}
           </Link>
         ) : (
@@ -34,27 +34,27 @@ export function SubjectLinks({ n, known }: { n: NewsItem; known: KnownAssets }) 
 function NewsCard({ n, known }: { n: NewsItem; known: KnownAssets }) {
   const fund = n.kind === "fund" ? n.subjects[0] : undefined;
   return (
-    <li className="flex flex-col gap-2.5 rounded-2xl border border-line bg-surface p-4 md:p-5">
-      <span className="self-start rounded-full bg-brand-soft px-2.5 py-0.5 text-[12.5px] font-bold text-brand">
+    <li className="flex flex-col gap-2.5 rounded-card border border-line bg-surface p-4 md:p-5">
+      <span className="self-start rounded-full border border-line px-2.5 py-0.5 text-[13px] font-semibold text-ink-muted">
         {KIND_LABEL[n.kind]}
       </span>
       <SubjectLinks n={n} known={known} />
-      <Link href={newsHref(n.id)} className="text-[18px] font-bold leading-snug text-ink no-underline hover:text-brand">
+      <Link href={newsHref(n.id)} className="text-[18px] font-bold leading-snug text-ink no-underline hover:underline hover:decoration-ink/30 hover:underline-offset-4">
         {n.title}
       </Link>
-      <p className="m-0 rounded-xl bg-brand-tint px-3 py-2 text-[14.5px] text-ink-body">
+      <p className="m-0 rounded-btn border-l-2 border-gold/70 bg-ink/[0.03] px-3 py-2 text-[14px] text-ink-body">
         <b className="text-ink">สิ่งที่ต้องรู้:</b> {n.whatToKnow}
       </p>
       <span className="text-[12.5px] text-ink-muted">
         {n.sourceName} · เผยแพร่ {new Date(n.publishedAt).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" })} · {n.license}
       </span>
       <span className="flex flex-wrap gap-2">
-        <a href={n.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full bg-brand px-4 font-bold text-white no-underline hover:bg-brand-dark">
+        <a href={n.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full border border-line px-4 font-semibold text-ink no-underline transition duration-base hover:border-ink/40">
           ตรวจสอบเอกสารต้นทาง ↗
         </a>
         <Link
           href={`/chat?${fund ? `fund=${encodeURIComponent(fund)}&` : ""}q=${encodeURIComponent(`ช่วยอธิบายข่าวนี้: ${n.title}`)}`}
-          className="inline-flex min-h-[44px] items-center rounded-full border-2 border-brand px-4 font-bold text-brand no-underline hover:bg-brand-soft"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-line px-4 font-semibold text-ink no-underline transition duration-base hover:border-ink/40"
         >
           ให้ Lensy อธิบายข่าวนี้
         </Link>
@@ -84,7 +84,7 @@ export function NewsFeed({ items, fund, known }: { items: NewsItem[]; fund: stri
             role="tab"
             aria-selected={filter === f.key}
             onClick={() => setFilter(f.key)}
-            className={`min-h-[44px] shrink-0 rounded-full px-4 text-[14.5px] font-semibold ${filter === f.key ? "bg-brand text-white" : "border border-line bg-surface text-ink-body hover:border-brand"}`}
+            className={`min-h-[44px] shrink-0 rounded-full px-4 text-[14.5px] font-semibold ${filter === f.key ? "border border-ink bg-ink text-surface" : "border border-line bg-surface text-ink-body hover:border-ink/40"}`}
           >
             {f.label}
           </button>
@@ -102,7 +102,7 @@ export function NewsFeed({ items, fund, known }: { items: NewsItem[]; fund: stri
           ))}
         </ul>
       ) : (
-        <div className="flex flex-col gap-2 rounded-2xl border border-dashed border-line bg-surface p-6">
+        <div className="flex flex-col gap-2 rounded-card border border-dashed border-line bg-surface p-6">
           <b className="text-[17px] text-ink">{items.length === 0 ? "ยังไม่ได้เชื่อมแหล่งข่าว" : "ยังไม่มีข่าวในหมวดนี้"}</b>
           <p className="m-0 text-[14.5px] text-ink-body">
             {items.length === 0
@@ -110,7 +110,7 @@ export function NewsFeed({ items, fund, known }: { items: NewsItem[]; fund: stri
               : "ลองเลือกหมวดอื่น หรือติดตามกองเพิ่มจากหน้ากองทุน"}
           </p>
           {fund && (
-            <Link href={`/funds/${encodeURIComponent(fund)}#sources`} className="self-start font-semibold text-brand underline-offset-4 hover:underline">
+            <Link href={`/funds/${encodeURIComponent(fund)}#sources`} className="self-start font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
               ดูเอกสารต้นทางของ {fund} →
             </Link>
           )}

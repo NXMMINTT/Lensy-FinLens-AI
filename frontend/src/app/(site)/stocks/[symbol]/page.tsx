@@ -47,7 +47,7 @@ export default async function StockPage({ params }: Props) {
       </nav>
 
       <header className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-5 md:p-7">
-        <span className="text-[13px] font-bold uppercase tracking-[0.14em] text-brand">Stock OneView</span>
+        <span className="text-[13px] font-bold uppercase tracking-[0.14em] text-gold-ink">Stock OneView</span>
         <StatusBadge className="self-start" />
         <h1 className="m-0 text-[28px] font-bold leading-tight md:text-[36px]">
           {s.symbol} <span className="block text-[18px] font-semibold text-ink-body md:text-[20px]">{s.companyName}</span>
@@ -94,7 +94,7 @@ export default async function StockPage({ params }: Props) {
                     <ul className="m-0 flex flex-col gap-1.5 pl-5">
                       {news.map((n) => (
                         <li key={n.id}>
-                          <Link href={newsHref(n.id)} className="font-semibold text-brand">
+                          <Link href={newsHref(n.id)} className="font-semibold text-ink">
                             {n.title}
                           </Link>
                         </li>
@@ -103,7 +103,7 @@ export default async function StockPage({ params }: Props) {
                   ) : (
                     <Pending>
                       ยังไม่ได้เชื่อมแหล่งข่าว ·{" "}
-                      <Link href="/news" className="font-semibold text-brand">
+                      <Link href="/news" className="font-semibold text-ink">
                         ไปหน้าข่าว
                       </Link>
                     </Pending>
@@ -121,7 +121,7 @@ export default async function StockPage({ params }: Props) {
                 <div className="mt-3">
                   <Pending>
                     ยังไม่มี Indicator ที่เปิดใช้กับหุ้นนี้ ·{" "}
-                    <Link href="/indicators" className="font-semibold text-brand">
+                    <Link href="/indicators" className="font-semibold text-ink">
                       ดู Indicator Store
                     </Link>
                   </Pending>
@@ -140,7 +140,7 @@ export default async function StockPage({ params }: Props) {
                   <li>ราคาและตัวเลขตลาด: {MARKET_NOT_CONNECTED} หน้านี้จึงไม่แสดงตัวเลขใด ๆ</li>
                   <li>
                     การใช้ข้อมูลตลาด: ดูหมวด{" "}
-                    <Link href="/trust/data-licensing" className="font-semibold text-brand">
+                    <Link href="/trust/data-licensing" className="font-semibold text-ink">
                       สิทธิการใช้ข้อมูล (Data Licensing)
                     </Link>
                   </li>

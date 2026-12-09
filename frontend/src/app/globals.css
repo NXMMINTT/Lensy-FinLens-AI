@@ -91,30 +91,30 @@ button:focus:not(:focus-visible) {
   background: linear-gradient(180deg, rgb(var(--v5-cloud) / 0.045), rgb(var(--v5-cloud) / 0.015));
   border: 1px solid rgb(var(--v5-cloud) / 0.09);
 }
-/* Range slider on the dark home page: thin track filled to the thumb (--fill), white thumb */
+/* Range slider: thin track filled to the thumb (--fill), thumb in the text colour (white on dark, ink on light) */
 .range {
   -webkit-appearance: none;
   appearance: none;
   height: 4px;
   border-radius: 999px;
   cursor: pointer;
-  background: linear-gradient(90deg, rgb(var(--v5-cloud) / 0.85) var(--fill, 0%), rgb(var(--v5-cloud) / 0.12) var(--fill, 0%));
+  background: linear-gradient(90deg, rgb(var(--ink) / 0.85) var(--fill, 0%), rgb(var(--ink) / 0.12) var(--fill, 0%));
 }
 .range::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: rgb(var(--v5-cloud));
-  box-shadow: 0 0 0 5px rgb(var(--v5-cloud) / 0.12), 0 4px 10px rgb(var(--shadow) / 0.5);
+  background: rgb(var(--ink));
+  box-shadow: 0 0 0 5px rgb(var(--ink) / 0.12), 0 4px 10px rgb(var(--shadow) / 0.3);
 }
 .range::-moz-range-thumb {
   width: 20px;
   height: 20px;
   border: 0;
   border-radius: 50%;
-  background: rgb(var(--v5-cloud));
-  box-shadow: 0 0 0 5px rgb(var(--v5-cloud) / 0.12), 0 4px 10px rgb(var(--shadow) / 0.5);
+  background: rgb(var(--ink));
+  box-shadow: 0 0 0 5px rgb(var(--ink) / 0.12), 0 4px 10px rgb(var(--shadow) / 0.3);
 }
 .range:focus-visible {
   outline: 2px solid rgb(var(--v5-gold));

@@ -61,7 +61,7 @@ export function TopicCompare({ catNum, catTitle, items, initialIds }: { catNum: 
     {
       label: "แหล่งที่มา",
       render: (t) => (
-        <Link href={refPath(t.id, t.status)} className="font-semibold text-brand underline-offset-4 hover:underline">
+        <Link href={refPath(t.id, t.status)} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
           {t.sourceCount} แหล่ง · ดูรายละเอียด →
         </Link>
       ),
@@ -94,7 +94,7 @@ export function TopicCompare({ catNum, catTitle, items, initialIds }: { catNum: 
                 >
                   <span
                     aria-hidden="true"
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 text-[13px] font-bold ${sel ? "border-brand bg-brand text-white" : "border-line"}`}
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 text-[13px] font-bold ${sel ? "border-ink bg-ink text-surface" : "border-line"}`}
                   >
                     {sel ? n + 1 : ""}
                   </span>
@@ -144,11 +144,11 @@ export function TopicCompare({ catNum, catTitle, items, initialIds }: { catNum: 
                   </span>
                   <span className="text-[14px] leading-snug text-white/85">{t.title}</span>
                 </div>
-                <div className="flex flex-col gap-0.5 border-b-2 border-brand/20 bg-brand-soft px-4 py-3">
+                <div className="flex flex-col gap-0.5 border-b-2 border-line bg-brand-soft px-4 py-3">
                   <span className="text-[13px] font-bold text-ink">ตัวเลขล่าสุด</span>
                   {t.headline ? (
                     <>
-                      <b className="text-[22px] leading-tight text-brand">{t.headline.value}</b>
+                      <b className="text-[22px] leading-tight text-ink">{t.headline.value}</b>
                       <span className="text-[13px] text-ink-body">{t.headline.label}</span>
                       {t.asOf && <span className="text-[13px] text-ink-muted">ณ {shortAsOf(t.asOf)}</span>}
                     </>
@@ -190,7 +190,7 @@ export function TopicCompare({ catNum, catTitle, items, initialIds }: { catNum: 
                   ))}
                 </tr>
                 {/* the number that matters, first */}
-                <tr className="border-b-2 border-brand/20 bg-brand-soft">
+                <tr className="border-b-2 border-ink/30 bg-ink/[0.04]">
                   <th scope="row" className="p-3 text-left font-bold text-ink">
                     ตัวเลขล่าสุด
                   </th>
@@ -198,7 +198,7 @@ export function TopicCompare({ catNum, catTitle, items, initialIds }: { catNum: 
                     <td key={t.id} className="p-3 align-top">
                       {t.headline ? (
                         <span className="flex flex-col gap-0.5">
-                          <b className="text-[22px] leading-tight text-brand">{t.headline.value}</b>
+                          <b className="text-[22px] leading-tight text-ink">{t.headline.value}</b>
                           <span className="text-[13px] text-ink-body">{t.headline.label}</span>
                           {t.asOf && <span className="text-[13px] text-ink-muted">ณ {shortAsOf(t.asOf)}</span>}
                         </span>

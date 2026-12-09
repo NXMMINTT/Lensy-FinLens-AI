@@ -77,7 +77,7 @@ export function LoginPanel({ next, demoAllowed }: { next: string; demoAllowed: b
   return (
     <div className="flex w-full flex-col gap-5">
       <div className="flex flex-col gap-1.5">
-        <span className="text-[16px] font-semibold text-brand">ยินดีต้อนรับค่ะ</span>
+        <span className="text-[16px] font-semibold text-ink">ยินดีต้อนรับค่ะ</span>
         <h1 id="login-title" className="m-0 text-[28px] font-bold leading-snug">
           เข้าสู่ระบบ
         </h1>
@@ -105,7 +105,7 @@ export function LoginPanel({ next, demoAllowed }: { next: string; demoAllowed: b
           type="button"
           onClick={demoLogin}
           disabled={busy}
-          className="inline-flex min-h-[48px] w-full items-center justify-center rounded-btn border-2 border-brand px-6 font-bold text-brand hover:bg-brand-soft disabled:opacity-60"
+          className="inline-flex min-h-[48px] w-full items-center justify-center rounded-btn border border-line px-6 font-semibold text-ink hover:border-ink/40 disabled:opacity-60"
         >
           เข้าโหมดทดลอง
         </button>
@@ -131,7 +131,7 @@ export function LoginPanel({ next, demoAllowed }: { next: string; demoAllowed: b
       <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
         {PRIVACY.map((p) => (
           <li key={p.title} className="flex items-start gap-3 rounded-2xl bg-brand-tint px-3.5 py-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand" aria-hidden="true">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-ink" aria-hidden="true">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d={p.icon} />
               </svg>

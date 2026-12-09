@@ -68,6 +68,13 @@ export function hasRights(access: AccessLevel, rights: RoomRights): boolean {
 /** Trinity rooms are shown as an idea only, closed, with no link (brief §2). */
 export const isTrinityRoom = (r: { id: string }) => r.id.startsWith("trinity-");
 
+/**
+ * Rooms kept in rooms.csv but not shown on any page. Trinity Signal Room stays off the site until
+ * Trinity confirms the service, who is responsible and the licence: a "signal" room on show would
+ * contradict the hub's own rule that FinLens runs no signal room.
+ */
+export const HIDDEN_ROOMS: readonly string[] = ["trinity-signal-room"];
+
 /** The filter on the hub (brief §4): ทั้งหมด / ฟรี / สมาชิก / พาร์ตเนอร์. Partner is not ready yet. */
 export const ROOM_FILTERS = [
   { id: "all", label: "ทั้งหมด", ready: true },

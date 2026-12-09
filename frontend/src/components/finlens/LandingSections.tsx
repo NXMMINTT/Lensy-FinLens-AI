@@ -10,6 +10,7 @@ import { SOURCE_LABEL, sourceRef } from "@/lib/sources";
 
 import { Icon } from "./Icon";
 import { HeroLens } from "./home/HeroLens";
+import { HomePricing } from "./home/HomePricing";
 import { SectionHead } from "./home/SectionHead";
 import { TermShowcase } from "./home/TermShowcase";
 import { FinLensWordmark } from "./Logo";
@@ -199,68 +200,6 @@ export function HowItWorks() {
   );
 }
 
-/* ── Pricing: the free plan as one wide receipt ── */
-
-const FREE_FEATURES: [string, string][] = [
-  ["เทียบค่าใช้จ่ายทุกชั้นของหลายกอง", "รวมชั้นของกองทุนหลักที่ Factsheet ไม่ได้แสดง"],
-  ["คำนวณส่วนต่างเป็นเงินบาท", "ปรับเงินลงทุนและจำนวนปีได้เอง"],
-  ["อธิบายทีละกอง พร้อมความเสี่ยง", "ทุกตัวเลขบอกที่มาและเลขหน้า"],
-  ["ถามน้อง Lensy เรื่องการเงิน", "ภาษาง่าย ทั้งใน LINE และบนเว็บ"],
-];
-
-function Check() {
-  return (
-    <span aria-hidden="true" className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-cloud/35 text-ink">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M5 12.5 10 17.5 19 7" />
-      </svg>
-    </span>
-  );
-}
-
-function FreeReceipt() {
-  return (
-    <article className="w-full max-w-[820px]">
-      <div className="panel relative grid overflow-hidden rounded-card md:grid-cols-[0.9fr_1.1fr]">
-        {/* left: plan and price */}
-        <div className="relative flex flex-col gap-4 bg-cloud/[0.03] px-7 pb-7 pt-8 md:px-9">
-          <span className="absolute right-6 top-7 rounded-full border border-cloud/30 px-3 py-0.5 text-[13px] font-semibold text-ink-muted">
-            ใช้ฟรี
-          </span>
-          <div className="flex flex-col gap-1">
-            <h3 className="m-0 text-[26px] font-bold text-ink">Free</h3>
-            <p className="m-0 text-[16px] text-ink-muted">ฟีเจอร์หลักครบ ใช้ได้ทั้ง LINE และเว็บ</p>
-          </div>
-          <div className="flex items-end gap-2">
-            <span className="font-logo text-[72px] font-extrabold leading-none tracking-[-0.03em] text-ink">฿0</span>
-            <span className="pb-2 text-[16px] font-medium text-ink-muted">ไม่มีค่าสมัคร</span>
-          </div>
-          <div className="mt-auto flex flex-col items-start gap-2 pt-2">
-            <LineAddFriendButton label="เพิ่มเพื่อนน้อง Lensy" />
-            <p className="m-0 text-[13px] text-ink-muted">ช่วงเดโมยังไม่เปิดรับชำระเงิน</p>
-          </div>
-        </div>
-
-        {/* right: what is included */}
-        <div className="flex flex-col gap-1 border-t border-cloud/10 px-7 py-7 md:border-l md:border-t-0 md:px-9 md:py-8">
-          <span className="mb-3 text-[13px] font-bold tracking-wide text-ink-muted">สิ่งที่ได้</span>
-          <ul className="m-0 flex list-none flex-col gap-4 p-0">
-            {FREE_FEATURES.map(([title, sub]) => (
-              <li key={title} className="flex gap-3">
-                <Check />
-                <span className="flex flex-col">
-                  <span className="text-[16px] font-semibold text-ink">{title}</span>
-                  <span className="text-[14px] text-ink-muted">{sub}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </article>
-  );
-}
-
 /* ── Option 02: a licensed partner manages the portfolio (FinLens only connects) ── */
 
 const PRO_POINTS = [
@@ -340,15 +279,15 @@ function ProfessionalCard() {
 export function PricingTable() {
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-20 px-5 py-20 md:px-6">
-      <div className="mx-auto flex max-w-[920px] flex-col items-center gap-10">
+      <div className="mx-auto flex max-w-[1100px] flex-col items-center gap-10">
         <SectionHead
           label="ราคา"
           id="pricing-title"
-          title="ใช้ได้ฟรี ทุกฟีเจอร์"
-          sub="เทียบกองทุน ดูทีละกอง คำนวณเป็นบาท และถามน้อง Lensy ไม่มีค่าใช้จ่าย"
+          title="แพ็กเกจและราคา"
+          sub="เครื่องมือหลักใช้ฟรี แพ็กเกจเสียเงินเป็นราคาข้อเสนอ ยังไม่เปิดขาย"
         />
 
-        <FreeReceipt />
+        <HomePricing />
 
         <div className="-my-4 flex w-full max-w-[820px] items-center gap-4" aria-hidden="true">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-cloud/15" />
@@ -357,7 +296,7 @@ export function PricingTable() {
         </div>
 
         <ProfessionalCard />
-        <Link href="/pricing" className="-mt-4 text-[15px] font-bold text-brand underline-offset-4 hover:underline">
+        <Link href="/pricing" className="-mt-4 text-[15px] font-bold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
           ดูแพ็กเกจทั้งหมดและเปรียบเทียบสิทธิ →
         </Link>
       </div>
@@ -484,7 +423,7 @@ export function LandingFooter() {
             {g.pages
               .filter((p) => p.menu !== false)
               .map((p) => (
-                <Link key={p.href} href={p.href} className="text-ink-body no-underline hover:text-brand">
+                <Link key={p.href} href={p.href} className="text-ink-body no-underline hover:text-ink">
                   {p.label}
                 </Link>
               ))}
@@ -493,7 +432,7 @@ export function LandingFooter() {
       </nav>
       <p className="mx-auto max-w-[1200px] px-5 pb-5 text-[13px] text-ink-muted md:px-6">
         บางหน้ายังเป็นต้นแบบ ดูสถานะของทุกหน้าได้ที่{" "}
-        <Link href="/menu" className="font-semibold text-brand">
+        <Link href="/menu" className="font-semibold text-ink">
           เมนูทั้งหมด
         </Link>
       </p>

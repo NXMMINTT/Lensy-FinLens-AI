@@ -508,6 +508,27 @@ export function answerCard(res: AskResponse, fundCodes: string[], topicIds: stri
   };
 }
 
+/**
+ * The way from the private chat to the Community Hub (brief V3 §6): a question and one button. The
+ * button opens the room's card on the site, where the rules come first; never straight to OpenChat.
+ * Without a site URL there is nothing to open, so the reply points to the rich menu instead.
+ */
+export function communityInvite(question: string, path: string): Message {
+  const note = "ห้องชุมชนอยู่ใน LINE OpenChat แยกจากแชตส่วนตัวนี้ อ่านกติกาก่อนเข้าร่วมนะคะ";
+  const button = uriButton("ค้นหาห้อง Community", path, true);
+  if (!button.length) return textMessage(`${question}\n${note} กดปุ่ม Community ในเมนูด้านล่างได้เลยค่ะ`);
+  return {
+    type: "flex",
+    altText: question,
+    contents: {
+      type: "bubble",
+      size: "kilo",
+      body: { type: "box", layout: "vertical", spacing: "sm", paddingAll: "16px", contents: [text(question, { size: "md", weight: "bold", color: C.ink }), text(note, { size: "xs", color: C.muted })] },
+      footer: { type: "box", layout: "vertical", contents: button },
+    },
+  };
+}
+
 /** Quick-reply chips (max 13, labels max 20 characters). */
 export function quickReplies(items: { label: string; text: string }[]): messagingApi.QuickReply {
   return {

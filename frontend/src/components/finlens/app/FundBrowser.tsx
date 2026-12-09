@@ -22,10 +22,10 @@ export type BrowserCategory = { num: number; title: string };
 function FundCard({ f }: { f: FundSummary }) {
   const hiddenCost = f.masterCostElsewhere || f.hiddenInProspectus;
   return (
-    <li className="group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface transition hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_14px_30px_-18px_rgb(var(--shadow)/.45)]">
+    <li className="group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface transition hover:-translate-y-0.5 hover:border-ink/40 hover:shadow-[0_14px_30px_-18px_rgb(var(--shadow)/.45)]">
       <div className="flex flex-col gap-2 px-5 pb-4 pt-5">
         <span className="flex items-center justify-between gap-2">
-          <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-[13px] font-bold tracking-wide text-brand">
+          <span className="rounded-full border border-line px-2.5 py-0.5 text-[13px] font-bold tracking-wide text-ink">
             {f.code}
           </span>
           <span className="flex items-center gap-1.5">
@@ -60,7 +60,7 @@ function FundCard({ f }: { f: FundSummary }) {
             {f.annualCostRate === null ? (
               <span className="text-[14px] text-ink-muted">ไม่พบในเอกสาร</span>
             ) : (
-              <b className="text-[26px] leading-tight text-brand">
+              <b className="text-[26px] leading-tight text-ink">
                 {pct(f.annualCostRate)}
               </b>
             )}
@@ -87,11 +87,11 @@ function FundCard({ f }: { f: FundSummary }) {
         )}
       </div>
 
-      <div className="flex items-center justify-between border-t border-line-subtle bg-brand-tint/60 px-5 py-3 text-[14px] font-bold text-brand">
+      <div className="flex items-center justify-between border-t border-line px-5 py-3 text-[14px] font-semibold text-ink">
         ดูรายละเอียด
         <span
           aria-hidden="true"
-          className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-white transition-transform group-hover:translate-x-0.5"
+          className="flex h-7 w-7 items-center justify-center rounded-full border border-line text-ink transition duration-base group-hover:translate-x-0.5 group-hover:border-ink group-hover:bg-ink group-hover:text-surface"
         >
           →
         </span>
@@ -189,7 +189,7 @@ export function FundBrowser({
                   ? "ค้นหาชื่อกอง รหัสกอง หรือ บลจ."
                   : `ค้นหาใน${heading}`
               }
-              className="min-h-[48px] w-full rounded-xl border border-line bg-surface pl-11 pr-4 text-[16px] text-ink placeholder:text-ink-faint focus:border-brand"
+              className="min-h-[48px] w-full rounded-xl border border-line bg-surface pl-11 pr-4 text-[16px] text-ink placeholder:text-ink-faint focus:border-ink"
             />
           </label>
         </div>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const STATUS_CHIP: Record<PageStatus, string> = {
-  working: "bg-brand-soft text-brand",
+  working: "border border-line text-ink",
   prototype: "bg-gold-soft text-gold-ink",
   roadmap: "bg-line text-ink-muted",
 };
@@ -37,7 +37,7 @@ export default function TrustPage() {
         <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
           {TRUST_SECTIONS.map((s) => (
             <li key={s.id}>
-              <Link href={trustHref(s.id)} className="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface p-5 text-ink no-underline transition hover:border-brand">
+              <Link href={trustHref(s.id)} className="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface p-5 text-ink no-underline transition hover:border-ink/40">
                 <span className="text-[12.5px] font-semibold uppercase tracking-wide text-ink-muted">{s.en}</span>
                 <b className="text-[18px]">{s.title}</b>
                 <span className="text-[14.5px] text-ink-body">{s.summary}</span>
@@ -71,7 +71,7 @@ export default function TrustPage() {
                   .filter((p) => p.menu !== false)
                   .map((p) => (
                     <li key={p.href} className="flex flex-wrap items-center justify-between gap-2 border-b border-line-subtle py-2 last:border-0">
-                      <Link href={p.href} className="font-semibold text-ink no-underline hover:text-brand">
+                      <Link href={p.href} className="font-semibold text-ink no-underline hover:text-ink">
                         {p.label}
                       </Link>
                       <span className={`rounded-full px-2.5 py-0.5 text-[12.5px] font-bold ${STATUS_CHIP[p.status]}`}>{STATUS_LABEL[p.status].en}</span>
