@@ -58,7 +58,6 @@ export default function ChecklistPage() {
         title="ก่อนซื้อกองไหน"
         mark={`เปิดดู ${ITEMS.length} เรื่องนี้`}
         text="น้อง Lensy ไม่บอกว่าควรซื้อหรือไม่ แต่บอกได้ว่าต้องดูอะไรในเอกสาร และหาได้ตรงไหน ติ๊กไปทีละข้อได้เลยค่ะ"
-        pose="shield"
       />
 
       <div className="mx-auto flex w-full max-w-[760px] flex-col gap-8">
@@ -82,7 +81,7 @@ export default function ChecklistPage() {
                   {it.q}
                 </label>
                 <p className="m-0 text-[16px] leading-[1.75] text-ink-body">{it.why}</p>
-                <p className="m-0 mt-1 flex gap-2.5 rounded-xl bg-brand-tint px-3.5 py-2.5 text-[14.5px] leading-relaxed text-ink-body">
+                <p className="m-0 mt-1 flex gap-2.5 rounded-xl bg-brand-tint px-3.5 py-2.5 text-[14px] leading-relaxed text-ink-body">
                   <FileText aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-brand" />
                   <span>
                     <b className="text-ink">ดูตรงไหนในเอกสาร</b> · {it.where}
@@ -94,7 +93,7 @@ export default function ChecklistPage() {
         </ol>
 
         <div className="flex flex-col gap-3 border-t border-line pt-6">
-          <p className="m-0 text-[13.5px] text-ink-muted">ตำแหน่งในเอกสารเป็นรูปแบบที่พบบ่อยของ Fund Fact Sheet แต่ละกองอาจวางต่างกันเล็กน้อย</p>
+          <p className="m-0 text-[14px] text-ink-muted">ตำแหน่งในเอกสารเป็นรูปแบบที่พบบ่อยของ Fund Fact Sheet แต่ละกองอาจวางต่างกันเล็กน้อย</p>
         </div>
       </div>
     </AppShell>

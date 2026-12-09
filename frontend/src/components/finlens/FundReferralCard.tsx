@@ -42,13 +42,13 @@ export function FundReferralCard({ code, nameTh, factsheetUrl }: { code: string;
   }
 
   return (
-    <section aria-labelledby="referral-title" className="flex flex-col gap-4 rounded-[24px] border border-line bg-surface px-6 py-6 md:px-8">
+    <section aria-labelledby="referral-title" className="flex flex-col gap-4 rounded-card border border-line bg-surface px-6 py-6 md:px-8">
       <div className="flex flex-col gap-1">
         <span className="text-[13px] font-bold uppercase tracking-wider text-brand">สมัครเพื่อลงทุน</span>
         <h2 id="referral-title" className="m-0 text-[20px] font-bold leading-snug text-ink">
           สนใจ {code}?
         </h2>
-        <p className="m-0 text-[15px] text-ink-body">อ่านข้อมูลกองจากบริษัทจัดการก่อน แล้วใช้รหัสแนะนำของคุณตอนสมัคร</p>
+        <p className="m-0 text-[16px] text-ink-body">อ่านข้อมูลกองจากบริษัทจัดการก่อน แล้วใช้รหัสแนะนำของคุณตอนสมัคร</p>
       </div>
 
       <div className="grid gap-3 md:grid-cols-2">
@@ -78,7 +78,7 @@ export function FundReferralCard({ code, nameTh, factsheetUrl }: { code: string;
             type="button"
             onClick={copy}
             disabled={!ref}
-            className="shrink-0 rounded-full bg-brand px-4 py-2 text-[14px] font-bold text-white hover:bg-brand-dark disabled:opacity-50"
+            className="min-h-[44px] shrink-0 rounded-btn bg-brand px-4 py-2 text-[14px] font-bold text-white hover:bg-brand-dark disabled:opacity-50"
           >
             {copied ? "คัดลอกแล้ว" : "คัดลอก"}
           </button>

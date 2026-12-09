@@ -4,7 +4,6 @@ import Link from "next/link";
 import { LandingHeader } from "@/components/finlens/LandingHeader";
 import { LandingFooter } from "@/components/finlens/LandingSections";
 import { LearnHashRedirect } from "@/components/finlens/learn/LearnHashRedirect";
-import { Lensy } from "@/components/finlens/Lensy";
 import { GENERAL_NOTE } from "@/lib/ask";
 import { chapterTitle, LEARN } from "@/lib/learn";
 
@@ -25,16 +24,15 @@ export default function LearnPage() {
           <header className="flex items-center justify-between gap-6">
             <div className="flex flex-col gap-3">
               <span className="text-[14px] font-bold tracking-wide text-brand">ความรู้ก่อนลงทุน</span>
-              <h1 className="m-0 text-[32px] font-bold leading-tight md:text-[42px]">คำถามที่ควรรู้ก่อนลงทุน</h1>
-              <p className="m-0 text-[17px] leading-relaxed text-ink-body">
+              <h1 className="m-0 text-[32px] font-bold leading-tight">คำถามที่ควรรู้ก่อนลงทุน</h1>
+              <p className="m-0 text-[16px] leading-relaxed text-ink-body">
                 อ่านเรียงตามบท หรือเลือกเฉพาะบทที่สงสัย แต่ละบทตอบคำถามที่คนมักถามก่อนตัดสินใจลงทุน ด้วยภาษาง่าย ๆ
               </p>
             </div>
-            <Lensy pose="idea" size={120} className="max-sm:hidden" />
           </header>
 
           <nav aria-labelledby="toc-title">
-            <h2 id="toc-title" className="m-0 border-b border-line pb-3 text-[15px] font-bold tracking-wide text-ink-muted">
+            <h2 id="toc-title" className="m-0 border-b border-line pb-3 text-[16px] font-bold tracking-wide text-ink-muted">
               สารบัญ
             </h2>
             <ol className="m-0 list-none p-0">
@@ -44,7 +42,7 @@ export default function LearnPage() {
                     <span className="w-16 shrink-0 pt-1 text-[13px] font-semibold text-ink-faint">บทที่ {i + 1}</span>
                     <span className="flex min-w-0 flex-1 flex-col gap-1.5">
                       <span className="text-[20px] font-bold leading-snug text-ink group-hover:text-brand md:text-[22px]">{chapterTitle(g)}</span>
-                      <span className="line-clamp-2 text-[15px] leading-relaxed text-ink-muted">
+                      <span className="line-clamp-2 text-[16px] leading-relaxed text-ink-muted">
                         {g.items
                           .slice(0, 3)
                           .map((it) => it.q)

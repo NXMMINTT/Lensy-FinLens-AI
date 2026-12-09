@@ -20,20 +20,20 @@ export type BrowserCategory = { num: number; title: string };
 function FundCard({ f }: { f: FundSummary }) {
   const hiddenCost = f.masterCostElsewhere || f.hiddenInProspectus;
   return (
-    <li className="group relative flex flex-col overflow-hidden rounded-[22px] border border-line bg-surface transition hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_14px_30px_-18px_rgba(20,46,34,.45)]">
+    <li className="group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface transition hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_14px_30px_-18px_rgb(var(--shadow)/.45)]">
       <div className="flex flex-col gap-2 px-5 pb-4 pt-5">
         <span className="flex items-center justify-between gap-2">
-          <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-[12px] font-bold tracking-wide text-brand">
+          <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-[13px] font-bold tracking-wide text-brand">
             {f.code}
           </span>
           <span className="flex items-center gap-1.5">
             {f.isSample && <SampleBadge />}
             {f.isFeeder && (
-              <span className="text-[12px] text-ink-muted">Feeder Fund</span>
+              <span className="text-[13px] text-ink-muted">Feeder Fund</span>
             )}
           </span>
         </span>
-        <h3 className="m-0 line-clamp-2 min-h-[2.75em] text-[16.5px] font-bold leading-snug">
+        <h3 className="m-0 line-clamp-2 min-h-[2.75em] text-[16px] font-bold leading-snug">
           {/* the link covers the whole card */}
           <Link
             href={`/funds/${encodeURIComponent(f.code)}`}
@@ -53,7 +53,7 @@ function FundCard({ f }: { f: FundSummary }) {
       <div className="mt-auto flex flex-col gap-2 border-t border-line-subtle px-5 py-4">
         <div className="flex items-end justify-between gap-3">
           <span className="flex flex-col">
-            <span className="text-[12px] text-ink-muted">{totalCostLabel(f.costIsEstimate)}</span>
+            <span className="text-[13px] text-ink-muted">{totalCostLabel(f.costIsEstimate)}</span>
             {f.annualCostRate === null ? (
               <span className="text-[14px] text-ink-muted">ไม่พบในเอกสาร</span>
             ) : (
@@ -63,7 +63,7 @@ function FundCard({ f }: { f: FundSummary }) {
             )}
           </span>
           <span className="flex flex-col items-end">
-            <span className="text-[12px] text-ink-muted">ความเสี่ยง</span>
+            <span className="text-[13px] text-ink-muted">ความเสี่ยง</span>
             {f.riskLevel ? (
               <b className="text-[20px] leading-tight text-ink">
                 {f.riskLevel.value}
@@ -77,7 +77,7 @@ function FundCard({ f }: { f: FundSummary }) {
           </span>
         </div>
         {hiddenCost && (
-          <span className="text-[12.5px] text-sun-ink">
+          <span className="text-[13px] text-sun-ink">
             <Icon name="warn" size={14} className="mr-1" />
             รวมค่าใช้จ่ายกองหลักที่ Factsheet ไม่ได้แสดงแล้ว
           </span>
@@ -216,7 +216,7 @@ export function FundBrowser({
                 <li
                   key={it.id}
                   id={refAnchor(it.id)}
-                  className="scroll-mt-48 rounded-full bg-brand-tint px-2.5 py-0.5 text-[13.5px] text-ink-body"
+                  className="scroll-mt-48 rounded-full bg-brand-tint px-2.5 py-0.5 text-[14px] text-ink-body"
                 >
                   <span className="text-ink-muted tabular-nums">{it.id}</span>{" "}
                   {it.title}

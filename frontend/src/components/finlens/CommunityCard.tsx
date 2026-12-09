@@ -1,4 +1,3 @@
-import { Lensy } from "./Lensy";
 
 /** LINE OpenChat of FinLens Community; the card stays hidden on the live site until it is set. */
 const COMMUNITY_URL = process.env.NEXT_PUBLIC_LINE_COMMUNITY_URL?.trim() || "";
@@ -15,11 +14,11 @@ export function CommunityCard() {
   return (
     <section
       aria-labelledby="community-title"
-      className="relative overflow-hidden rounded-[24px] border border-brand/15 bg-gradient-to-br from-brand-soft via-brand-tint to-surface px-6 py-7 md:px-9 md:py-8"
+      className="relative overflow-hidden rounded-card border border-brand/15 bg-gradient-to-br from-brand-soft via-brand-tint to-surface px-6 py-7 md:px-9 md:py-8"
     >
       <div className="relative flex max-w-[600px] flex-col gap-3">
         <span className="text-[13px] font-bold uppercase tracking-wider text-brand">FinLens Community</span>
-        <h2 id="community-title" className="m-0 text-[24px] font-bold leading-snug text-ink md:text-[30px]">
+        <h2 id="community-title" className="m-0 text-[28px] font-bold leading-snug text-ink md:text-[32px]">
           <span className="whitespace-nowrap">ลงทุนแนวเดียวกัน</span> <span className="whitespace-nowrap">เรียนรู้ไปด้วยกัน</span>
         </h2>
         <p className="m-0 text-[16px] leading-relaxed text-ink-body">
@@ -30,24 +29,21 @@ export function CommunityCard() {
             href={COMMUNITY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-1 inline-flex min-h-[52px] items-center justify-center gap-2.5 self-stretch rounded-full bg-linegreen px-7 font-bold text-white no-underline shadow-[0_10px_24px_rgba(6,199,85,.3)] hover:bg-[#05B34C] sm:self-start"
+            className="mt-1 inline-flex min-h-[52px] items-center justify-center gap-2.5 self-stretch rounded-btn bg-linegreen px-7 font-bold text-obsidian no-underline hover:bg-linegreen-hover sm:self-start"
           >
             <LineBubble />
             เข้าร่วมชุมชนฟรีผ่าน LINE
           </a>
         ) : (
-          <span className="mt-1 inline-flex min-h-[52px] items-center justify-center gap-2.5 self-stretch rounded-full bg-linegreen/50 px-7 font-bold text-white sm:self-start">
+          <span className="mt-1 inline-flex min-h-[52px] items-center justify-center gap-2.5 self-stretch rounded-btn bg-linegreen/50 px-7 font-bold text-obsidian sm:self-start">
             <LineBubble />
             เข้าร่วมชุมชนฟรีผ่าน LINE
           </span>
         )}
-        <p className="m-0 text-[13.5px] leading-relaxed text-ink-muted">
+        <p className="m-0 text-[14px] leading-relaxed text-ink-muted">
           ชุมชนนี้มีไว้เพื่อการศึกษาและแลกเปลี่ยนความคิดเห็น ไม่ให้คำแนะนำการลงทุนเฉพาะบุคคล ไม่รับบริหารเงินลงทุน และไม่รับประกันผลตอบแทน
         </p>
       </div>
-      <span aria-hidden="true" className="absolute bottom-0 right-6 hidden md:block">
-        <Lensy pose="heart" size={170} />
-      </span>
     </section>
   );
 }

@@ -54,7 +54,6 @@ export default async function CalculatorPage({ searchParams }: { searchParams: P
             ? "ใส่เงิน จำนวนปี และอัตราที่ได้รับจริง แล้วดูว่าได้ดอกเบี้ยหรือผลตอบแทนประมาณกี่บาท คำนวณด้วยสูตร ไม่ได้ให้ AI คิดตัวเลข"
             : "ปรับเงินลงทุน จำนวนปี และผลตอบแทนสมมติ แล้วดูว่าค่าใช้จ่ายทุกชั้นรวมกันเป็นเงินเท่าไหร่ คำนวณด้วยสูตร ไม่ได้ให้ AI คิดตัวเลข"
         }
-        pose="coins"
       />
 
       <IconRail label="คำนวณอะไร" items={items} active={cat ? String(cat.num) : "funds"} />

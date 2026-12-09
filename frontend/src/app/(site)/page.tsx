@@ -4,6 +4,7 @@ import { LineDemo } from "@/components/finlens/home/LineDemo";
 import { TypingChat } from "@/components/finlens/home/TypingChat";
 import { LandingHeader } from "@/components/finlens/LandingHeader";
 import {
+  AboutSection,
   FaqAccordion,
   Hero,
   HowItWorks,
@@ -17,12 +18,13 @@ import {
 // Every page shows the "not investment advice" line (footer and sections) and sample data is labelled.
 export default function HomePage() {
   return (
-    <div className="overflow-x-clip text-ink">
-      <LandingHeader />
+    <div className="theme-dark overflow-x-clip text-ink">
+      <LandingHeader overlay />
       <main>
         <Hero />
+        <AboutSection />
         <FeatureBento />
-        <TypingChat className="bg-brand-tint" bot="รู้ไหมคะว่ากองที่ถืออยู่ เสียค่าใช้จ่ายกี่ชั้น?" user="ไม่รู้เลย ช่วยส่องให้หน่อย" />
+        <TypingChat bot="รู้ไหมคะว่ากองที่ถืออยู่ เสียค่าใช้จ่ายกี่ชั้น?" user="ไม่รู้เลย ช่วยส่องให้หน่อย" />
         <LineDemo />
         <TypingChat bot="ค่าธรรมเนียมต่างกันแค่ 1% ดูน้อยใช่ไหมคะ?" user="ก็น้อยนะ… หรือไม่?" />
         <FeeSlider />

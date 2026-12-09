@@ -32,7 +32,6 @@ export default async function ChatPage({ searchParams }: { searchParams: Promise
         title="ถามเรื่องกองทุน การลงทุน"
         mark="หรือศัพท์การเงินได้เลย"
         text="ตัวเลขของกองและหัวข้อการลงทุนตอบจากข้อมูลในระบบเท่านั้น และบอกที่มาทุกครั้ง ตัวเลขที่มีเลขหน้ากดดูข้อความในเอกสารได้ ศัพท์ทั่วไปน้องอธิบายให้พร้อมป้ายความรู้ทั่วไป ตัวเลขเงินคำนวณด้วยสูตร"
-        pose="idea"
       />
       {funds.length === 0 ? (
         <p className="m-0 rounded-2xl border border-line bg-surface p-6">ยังไม่มีข้อมูลกองทุนที่ตรวจแล้วค่ะ</p>

@@ -16,7 +16,7 @@ function inline(text: string): ReactNode[] {
 const cells = (row: string) => row.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
 
 /** The small Markdown subset used in lib/learn-data.json (see lib/learn.ts). */
-export function MiniMarkdown({ text, className = "gap-3 text-[15.5px]" }: { text: string; className?: string }) {
+export function MiniMarkdown({ text, className = "gap-3 text-[16px]" }: { text: string; className?: string }) {
   const lines = text.split("\n");
   const out: ReactNode[] = [];
   let i = 0;
@@ -31,7 +31,7 @@ export function MiniMarkdown({ text, className = "gap-3 text-[15.5px]" }: { text
       const [head, , ...body] = rows;
       out.push(
         <div key={key} className="overflow-x-auto rounded-xl border border-line">
-          <table className="w-full border-collapse text-[14.5px]">
+          <table className="w-full border-collapse text-[14px]">
             <thead className="bg-brand-tint">
               <tr>
                 {cells(head).map((c) => (

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { LensyFace } from "../Lensy";
+import { FinLensMark } from "../Logo";
 
 /**
  * A small chat between sections: น้อง Lensy asks, the visitor answers. Typed out when it scrolls
@@ -36,20 +36,20 @@ export function TypingChat({ bot, user, className = "" }: { bot: string; user: s
   }, []);
 
   return (
-    <div ref={ref} className={`flex min-h-[132px] flex-col items-center gap-2.5 px-5 py-10 text-[16px] md:text-[17px] ${className}`}>
+    <div ref={ref} className={`flex min-h-[132px] flex-col items-center gap-2.5 px-5 py-10 text-[16px] md:text-[16px] ${className}`}>
       <div className={`flex max-w-full items-end gap-2.5 ${step === 0 ? "invisible" : ""}`}>
-        <LensyFace size={44} />
+        <FinLensMark size={44} />
         {step === 1 ? (
-          <span className="flex gap-1.5 rounded-[20px] rounded-bl-md bg-surface px-5 py-4 shadow-[0_4px_14px_rgba(20,46,34,.08)]" aria-label="น้อง Lensy กำลังพิมพ์">
+          <span className="flex gap-1.5 rounded-card rounded-bl-md bg-surface px-5 py-4 shadow-[0_4px_14px_rgb(var(--shadow)/.08)]" aria-label="น้อง Lensy กำลังพิมพ์">
             {[0, 150, 300].map((d) => (
               <span key={d} className="h-2 w-2 animate-typing rounded-full bg-brand-light" style={{ animationDelay: `${d}ms` }} />
             ))}
           </span>
         ) : (
-          <span className={`rounded-[20px] rounded-bl-md bg-surface px-[18px] py-2.5 shadow-[0_4px_14px_rgba(20,46,34,.08)] ${step === 2 ? "animate-pop" : ""}`}>{bot}</span>
+          <span className={`rounded-card rounded-bl-md bg-surface px-[18px] py-2.5 shadow-[0_4px_14px_rgb(var(--shadow)/.08)] ${step === 2 ? "animate-pop" : ""}`}>{bot}</span>
         )}
       </div>
-      <span className={`ml-20 rounded-[20px] rounded-br-md bg-chat px-[18px] py-2.5 text-[#0F2A12] md:ml-28 ${step < 3 ? "invisible" : "animate-pop"}`}>{user}</span>
+      <span className={`ml-20 rounded-card rounded-br-md bg-chat px-[18px] py-2.5 text-chat-fg md:ml-28 ${step < 3 ? "invisible" : "animate-pop"}`}>{user}</span>
     </div>
   );
 }

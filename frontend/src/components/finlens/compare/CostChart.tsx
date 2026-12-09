@@ -3,18 +3,11 @@
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from "recharts";
 
 import { baht } from "@/lib/money";
-import { useTheme } from "@/lib/theme";
 
-/** Categorical slots, validated for CVD separation and contrast in both modes (dataviz validator). */
-export const SERIES_COLORS = {
-  light: ["#1A7637", "#2a78d6", "#c04f9a", "#d9822b"],
-  dark: ["#3c9a4b", "#3987e5", "#d0589f", "#e8953a"],
-} as const;
+/** Series colour for a slot (0–3): --chart-1…4 in docs/theme-v5.css, which change with the theme. */
+export const seriesColor = (slot: number) => `rgb(var(--chart-${slot + 1}))`;
 
-const CHROME = {
-  light: { grid: "#E2F0E7", axis: "#82968A", ref: "#82968A", surface: "#FFFFFF" },
-  dark: { grid: "#2D4237", axis: "#96AC9F", ref: "#96AC9F", surface: "#1A2620" },
-} as const;
+const CHROME = { grid: "rgb(var(--line))", axis: "rgb(var(--ink-muted))", ref: "rgb(var(--ink-muted))", surface: "rgb(var(--surface))" };
 
 export type ChartSeries = { key: string; name: string; slot: number };
 export type ChartRow = { year: number; gross: number } & Record<string, number>;
@@ -30,7 +23,7 @@ function ChartTooltip({ active, payload, label, series }: TooltipProps<number, s
       {series.map((s) => (
         <div key={s.key} className="flex items-center justify-between gap-3 text-ink-body">
           <span className="flex items-center gap-1.5">
-            <i className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: `var(--series-${s.slot + 1})` }} />
+            <i className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: seriesColor(s.slot) }} />
             {s.name}
           </span>
           <b className="text-ink">{baht(row[s.key])}</b>
@@ -46,16 +39,11 @@ function ChartTooltip({ active, payload, label, series }: TooltipProps<number, s
 
 /** Money over the years for the selected funds, plus a dashed no-fee reference line. One y-axis (baht). */
 export function CostChart({ rows, series }: { rows: ChartRow[]; series: ChartSeries[] }) {
-  const { resolved } = useTheme();
-  const colors = SERIES_COLORS[resolved];
-  const chrome = CHROME[resolved];
+  const chrome = CHROME;
   const last = rows.length - 1;
 
   return (
-    <div
-      className="h-[320px] w-full md:h-[380px]"
-      style={Object.fromEntries(series.map((s) => [`--series-${s.slot + 1}`, colors[s.slot]])) as React.CSSProperties}
-    >
+    <div className="h-[320px] w-full md:h-[380px]">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={rows} margin={{ top: 12, right: 24, bottom: 8, left: 4 }}>
           <CartesianGrid stroke={chrome.grid} vertical={false} />
@@ -92,10 +80,10 @@ export function CostChart({ rows, series }: { rows: ChartRow[]; series: ChartSer
               key={s.key}
               dataKey={s.key}
               name={s.name}
-              stroke={colors[s.slot]}
+              stroke={seriesColor(s.slot)}
               strokeWidth={2}
               dot={(p: { index: number; cx: number; cy: number }) =>
-                p.index === last ? <circle key={`end-${s.key}`} cx={p.cx} cy={p.cy} r={4.5} fill={colors[s.slot]} stroke={chrome.surface} strokeWidth={2} /> : <g key={`d-${s.key}-${p.index}`} />
+                p.index === last ? <circle key={`end-${s.key}`} cx={p.cx} cy={p.cy} r={4.5} fill={seriesColor(s.slot)} stroke={chrome.surface} strokeWidth={2} /> : <g key={`d-${s.key}-${p.index}`} />
               }
               activeDot={{ r: 5, strokeWidth: 2 }}
               isAnimationActive={false}

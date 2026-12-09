@@ -42,8 +42,8 @@ export default async function LearnChapterPage({ params }: Props) {
             <span className="text-[14px] font-bold tracking-wide text-brand">
               บทที่ {i + 1} จาก {LEARN.length}
             </span>
-            <h1 className="m-0 text-[32px] font-bold leading-tight md:text-[42px]">{chapterTitle(g)}</h1>
-            {g.intro && <MiniMarkdown text={g.intro} className="gap-3 text-[17px] leading-relaxed" />}
+            <h1 className="m-0 text-[32px] font-bold leading-tight">{chapterTitle(g)}</h1>
+            {g.intro && <MiniMarkdown text={g.intro} className="gap-3 text-[16px] leading-relaxed" />}
           </header>
 
           <div className="flex flex-col">
@@ -54,7 +54,7 @@ export default async function LearnChapterPage({ params }: Props) {
                   <span>{it.q}</span>
                 </h2>
                 <div className="mt-4">
-                  <MiniMarkdown text={it.body} className="gap-4 text-[17px] leading-[1.85]" />
+                  <MiniMarkdown text={it.body} className="gap-4 text-[16px] leading-[1.85]" />
                 </div>
               </section>
             ))}

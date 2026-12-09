@@ -26,7 +26,6 @@ export default async function ExplainPage({ searchParams }: { searchParams: Prom
         title="กองนี้มีค่าใช้จ่ายอะไร"
         mark="เสี่ยงเรื่องไหน"
         text="เลือกกองเพื่อดูค่าใช้จ่ายทุกชั้น ต้นทุนต่อปีรวม และความเสี่ยงที่อาจมองข้าม หรือเลือกหัวข้อการลงทุนเพื่อดูตัวเลขล่าสุด วิธีตรวจเอง และแหล่งที่มา"
-        pose="checklist"
       />
       <FundBrowser funds={funds} refs={refs} categories={categories} initial={categories.some((c) => String(c.num) === cat) ? cat : "funds"} />
       <p className="m-0 rounded-xl bg-brand-tint px-4 py-3 text-[14px] text-ink-body">

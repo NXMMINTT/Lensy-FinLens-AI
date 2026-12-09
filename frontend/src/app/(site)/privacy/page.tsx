@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { LandingHeader } from "@/components/finlens/LandingHeader";
 import { LandingFooter } from "@/components/finlens/LandingSections";
-import { Lensy } from "@/components/finlens/Lensy";
 
 export const metadata: Metadata = {
   title: "ความเป็นส่วนตัว | FinLens AI",
@@ -50,12 +49,11 @@ export default function PrivacyPage() {
           <header className="flex flex-wrap items-center justify-between gap-6">
             <div className="flex max-w-[600px] flex-col gap-3">
               <span className="self-start rounded-md bg-brand-soft px-2.5 py-1 text-[14px] font-bold text-brand">ความเป็นส่วนตัว</span>
-              <h1 className="m-0 text-[30px] font-bold leading-tight md:text-[38px]">
-                เก็บเท่าที่จำเป็น <span className="marker-green">และบอกตรง ๆ</span>
+              <h1 className="m-0 text-[28px] font-bold leading-tight md:text-[32px]">
+                เก็บเท่าที่จำเป็น <span className="marker-brand">และบอกตรง ๆ</span>
               </h1>
               <p className="m-0 text-ink-body">หน้านี้บอกว่า FinLens AI เก็บอะไร ไม่เก็บอะไร และส่งอะไรไปประมวลผลที่ไหนบ้างค่ะ</p>
             </div>
-            <Lensy pose="shield" size={130} className="max-sm:hidden" />
           </header>
 
           <section aria-labelledby="keep-title" className="flex flex-col gap-3">
@@ -64,7 +62,7 @@ export default function PrivacyPage() {
               {KEEP.map((k) => (
                 <li key={k.title} className="rounded-2xl border border-line bg-surface p-4">
                   <b className="text-[16px]">{k.title}</b>
-                  <p className="m-0 mt-1 text-[15px] text-ink-body">{k.text}</p>
+                  <p className="m-0 mt-1 text-[16px] text-ink-body">{k.text}</p>
                 </li>
               ))}
             </ul>
@@ -72,7 +70,7 @@ export default function PrivacyPage() {
 
           <section aria-labelledby="not-keep-title" className="flex flex-col gap-3">
             <h2 id="not-keep-title" className="m-0 text-[22px] font-bold">สิ่งที่ไม่เก็บ</h2>
-            <ul className="m-0 flex flex-col gap-1.5 pl-5 text-[15px] text-ink-body">
+            <ul className="m-0 flex flex-col gap-1.5 pl-5 text-[16px] text-ink-body">
               {NOT_KEEP.map((t) => (
                 <li key={t}>{t}</li>
               ))}
@@ -81,7 +79,7 @@ export default function PrivacyPage() {
 
           <section aria-labelledby="ai-title" className="flex flex-col gap-3">
             <h2 id="ai-title" className="m-0 text-[22px] font-bold">คำถามที่ส่งไปให้ AI</h2>
-            <ul className="m-0 flex flex-col gap-1.5 pl-5 text-[15px] text-ink-body">
+            <ul className="m-0 flex flex-col gap-1.5 pl-5 text-[16px] text-ink-body">
               {AI.map((t) => (
                 <li key={t}>{t}</li>
               ))}
@@ -94,7 +92,7 @@ export default function PrivacyPage() {
               {OTHERS.map((o) => (
                 <li key={o.title} className="rounded-2xl border border-line bg-surface p-4">
                   <b className="text-[16px]">{o.title}</b>
-                  <p className="m-0 mt-1 text-[15px] text-ink-body">{o.text}</p>
+                  <p className="m-0 mt-1 text-[16px] text-ink-body">{o.text}</p>
                 </li>
               ))}
             </ul>
@@ -102,7 +100,7 @@ export default function PrivacyPage() {
 
           <section aria-labelledby="delete-title" className="flex flex-col gap-2">
             <h2 id="delete-title" className="m-0 text-[22px] font-bold">ลบข้อมูลของคุณ</h2>
-            <p className="m-0 text-[15px] text-ink-body">
+            <p className="m-0 text-[16px] text-ink-body">
               กด &ldquo;ออกจากระบบ&rdquo; เพื่อลบคุกกี้เข้าสู่ระบบและออกจาก LINE ในเบราว์เซอร์นั้น หรือล้างข้อมูลเว็บไซต์ในการตั้งค่าเบราว์เซอร์ เพราะระบบไม่มีข้อมูลของคุณเก็บไว้ที่อื่น
             </p>
           </section>

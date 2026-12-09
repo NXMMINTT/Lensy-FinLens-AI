@@ -37,7 +37,7 @@ export function IconRail({ items, active, onSelect, label }: { items: RailItem[]
           {items.map((it) => {
             const on = it.key === active;
             const Icon = ICONS[it.key] ?? PiggyBank;
-            const cls = `group flex h-full w-full items-center gap-3.5 rounded-[20px] border p-4 text-left no-underline transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+            const cls = `group flex h-full w-full items-center gap-3.5 rounded-card border p-4 text-left no-underline transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
               on ? "border-brand bg-brand-soft" : "border-line bg-surface hover:border-brand/50 hover:bg-brand-tint"
             }`;
             const body = (
@@ -92,7 +92,7 @@ export function IconRail({ items, active, onSelect, label }: { items: RailItem[]
               >
                 <Icon size={22} strokeWidth={1.9} />
               </span>
-              <span className={`whitespace-nowrap text-[12.5px] leading-none sm:text-[13.5px] ${on ? "font-bold text-brand" : "font-medium text-ink-body group-hover:text-ink"}`}>{name}</span>
+              <span className={`whitespace-nowrap text-[13px] leading-none sm:text-[14px] ${on ? "font-bold text-brand" : "font-medium text-ink-body group-hover:text-ink"}`}>{name}</span>
             </>
           );
           return (

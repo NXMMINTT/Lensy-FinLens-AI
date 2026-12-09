@@ -9,17 +9,17 @@ export { SOURCE_LABEL } from "@/lib/sources";
 /** Page tag that opens to show the quoted text from the document (works without JS). */
 export function SourceChip({ page, source, quote, className = "" }: { page: number; source: DocSource; quote?: string | null; className?: string }) {
   const label = `หน้า ${page} · ${SOURCE_LABEL[source]}`;
-  if (!quote) return <span className={`inline-flex rounded-md bg-line-subtle px-1.5 py-0.5 text-[12px] text-ink-muted ${className}`}>{label}</span>;
+  if (!quote) return <span className={`inline-flex rounded-md bg-line-subtle px-1.5 py-0.5 text-[13px] text-ink-muted ${className}`}>{label}</span>;
   return (
     <details className={`group relative inline-block align-middle ${className}`}>
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-md bg-line-subtle px-1.5 py-0.5 text-[12px] text-ink-muted hover:bg-brand-soft hover:text-brand [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-md bg-line-subtle px-1.5 py-0.5 text-[13px] text-ink-muted hover:bg-brand-soft hover:text-brand [&::-webkit-details-marker]:hidden">
         {label}
         <span aria-hidden="true" className="text-[10px] transition-transform group-open:rotate-180">
           ▾
         </span>
       </summary>
       <span className="absolute left-0 z-20 mt-1 block w-[min(320px,80vw)] rounded-xl border border-line bg-surface p-3 text-[13px] leading-relaxed text-ink-body shadow-lg">
-        <span className="mb-1 block text-[11px] font-semibold text-ink-muted">ข้อความในเอกสาร</span>“{quote}”
+        <span className="mb-1 block text-[13px] font-semibold text-ink-muted">ข้อความในเอกสาร</span>“{quote}”
       </span>
     </details>
   );
@@ -33,7 +33,7 @@ const LEVEL_CLASS: Record<RiskLevel, string> = {
 
 export function RiskBadge({ level, className = "" }: { level: RiskLevel; className?: string }) {
   return (
-    <span className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[12px] font-bold ${LEVEL_CLASS[level]} ${className}`}>
+    <span className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[13px] font-bold ${LEVEL_CLASS[level]} ${className}`}>
       <span aria-hidden="true">{level === "high" ? "▲" : level === "medium" ? "●" : "i"}</span>
       {RISK_LEVEL_LABEL[level]}
     </span>
@@ -56,7 +56,7 @@ export function RiskMeter({ level }: { level: number }) {
 
 export function Card({ children, className = "", id }: { children: React.ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={`scroll-mt-24 rounded-[24px] border border-line bg-surface p-5 md:p-6 ${className}`}>
+    <section id={id} className={`scroll-mt-24 rounded-card border border-line bg-surface p-5 md:p-6 ${className}`}>
       {children}
     </section>
   );

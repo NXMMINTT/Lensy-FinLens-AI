@@ -7,7 +7,6 @@ import { FundReferralCard } from "@/components/finlens/FundReferralCard";
 import { AppShell } from "@/components/finlens/app/AppShell";
 import { Card, RiskBadge, RiskMeter } from "@/components/finlens/app/ui";
 import { Icon } from "@/components/finlens/Icon";
-import { Lensy } from "@/components/finlens/Lensy";
 import { RefCardGrid } from "@/components/finlens/reference/RefCard";
 import { SampleBadge } from "@/components/finlens/SampleBadge";
 import { toCompareFund } from "@/lib/compare";
@@ -84,17 +83,17 @@ export default async function FundPage({ params }: Props) {
       </nav>
 
       {/* header */}
-      <header className="flex flex-wrap items-start justify-between gap-5 rounded-[28px] border border-line bg-surface p-5 md:p-7">
+      <header className="flex flex-wrap items-start justify-between gap-5 rounded-card border border-line bg-surface p-5 md:p-7">
         <div className="flex min-w-0 max-w-[700px] flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2 text-[13px] text-ink-muted">
             <span className="font-semibold">{f.code}</span>
-            {f.isFeeder.value && <span className="rounded-md bg-sky px-1.5 py-0.5 text-[11px] font-semibold text-ink-body">Feeder Fund</span>}
+            {f.isFeeder.value && <span className="rounded-md bg-sky px-1.5 py-0.5 text-[13px] font-semibold text-ink-body">Feeder Fund</span>}
             {f.meta.isSample && <SampleBadge />}
           </div>
-          <h1 className="m-0 text-[28px] font-bold leading-tight md:text-[36px]">{name}</h1>
+          <h1 className="m-0 text-[28px] font-bold leading-tight md:text-[32px]">{name}</h1>
           <p className="m-0 text-ink-body">{[f.amc.value, f.type.value].filter(Boolean).join(" · ")}</p>
           {f.masterFundName.value && (
-            <div className="m-0 flex flex-wrap items-center gap-2 text-[15px] text-ink-body">
+            <div className="m-0 flex flex-wrap items-center gap-2 text-[16px] text-ink-body">
               กองทุนหลัก: <b>{f.masterFundName.value}</b>
             </div>
           )}
@@ -109,13 +108,13 @@ export default async function FundPage({ params }: Props) {
         <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:items-end">
           <Link
             href={`/chat?fund=${encodeURIComponent(f.code)}`}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand px-5 font-bold text-white no-underline hover:bg-brand-dark"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-btn bg-brand px-5 font-bold text-white no-underline hover:bg-brand-dark"
           >
             ถามน้อง Lensy เรื่องกองนี้
           </Link>
           <Link
             href={`/compare?funds=${encodeURIComponent([f.code, otherCode].filter(Boolean).join(","))}`}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-brand px-5 font-bold text-brand no-underline hover:bg-brand-soft"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-btn border-2 border-brand px-5 font-bold text-brand no-underline hover:bg-brand-soft"
           >
             เทียบค่าธรรมเนียมกับกองอื่น
           </Link>
@@ -130,7 +129,6 @@ export default async function FundPage({ params }: Props) {
               <span className="text-[13px] font-bold uppercase tracking-wider text-brand">Hidden Fee Detector</span>
               <h2 className="m-0 text-[22px] font-bold">ค่าใช้จ่ายทุกชั้น</h2>
             </div>
-            <Lensy pose="magnifier" size={64} />
           </div>
 
           <div className="mt-4 rounded-2xl bg-brand-tint p-4">
@@ -145,7 +143,7 @@ export default async function FundPage({ params }: Props) {
                     <span key={y.label} className={`${SEGMENT_COLORS[i]} first:rounded-l-full last:rounded-r-full`} style={{ width: `${(pctToRate(y.s.value!) / gross) * 100}%` }} />
                   ))}
                 </div>
-                <ul className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0 text-[14.5px]">
+                <ul className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0 text-[14px]">
                   {yearly.map((y, i) => (
                     <li key={y.label} className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <i className={`inline-block h-2.5 w-2.5 rounded-full ${SEGMENT_COLORS[i]}`} aria-hidden="true" />
@@ -177,14 +175,14 @@ export default async function FundPage({ params }: Props) {
               <b><Icon name="warn" className="mr-1" />{MASTER_COST_NOTE}</b> ถ้าดูแค่ Factsheet จะเห็นค่าใช้จ่ายไม่ครบ
             </p>
           )}
-          {c.costIsEstimate && <p className="m-0 mt-2 text-[13.5px] text-ink-muted">{ESTIMATE_NOTE}</p>}
+          {c.costIsEstimate && <p className="m-0 mt-2 text-[14px] text-ink-muted">{ESTIMATE_NOTE}</p>}
 
           <h3 className="m-0 mt-5 text-[16px] font-bold">ค่าธรรมเนียมทุกรายการ</h3>
           <ul className="m-0 mt-2 flex list-none flex-col p-0">
             {c.layers.map((l) => (
               <li key={l.key} className="flex flex-wrap items-center justify-between gap-2 border-b border-line-subtle py-2.5 last:border-0">
-                <span className="text-[14.5px] text-ink-body">
-                  {l.label} <span className="text-[12px] text-ink-faint">({l.unit})</span>
+                <span className="text-[14px] text-ink-body">
+                  {l.label} <span className="text-[13px] text-ink-faint">({l.unit})</span>
                 </span>
                 <Value s={l.item} render={(v) => `${l.sign === -1 ? "-" : ""}${docPct(v)}`} empty={l.emptyText} />
               </li>
@@ -203,7 +201,6 @@ export default async function FundPage({ params }: Props) {
                 <span className="text-[13px] font-bold uppercase tracking-wider text-brand">Risk Alert</span>
                 <h2 className="m-0 text-[22px] font-bold">ความเสี่ยงที่อาจถูกมองข้าม</h2>
               </div>
-              <Lensy pose="checklist" size={64} />
             </div>
             {alerts.length === 0 ? (
               <p className="m-0 mt-3 text-ink-body">ไม่พบข้อมูลที่เข้าเกณฑ์แจ้งเตือนในเอกสาร</p>
@@ -216,7 +213,7 @@ export default async function FundPage({ params }: Props) {
                       <span className="text-[13px] font-semibold text-ink-muted">{RISK_TOPIC_LABEL[a.topic]}</span>
                     </div>
                     <b className="text-[16px] text-ink">{a.title}</b>
-                    <span className="text-[14.5px] text-ink-body">{a.detail}</span>
+                    <span className="text-[14px] text-ink-body">{a.detail}</span>
                   </li>
                 ))}
               </ul>
@@ -234,7 +231,7 @@ export default async function FundPage({ params }: Props) {
                 { k: "เงื่อนไข / ระยะห้ามขาย", v: <Value s={f.redemption.lockUp} render={(v) => v} /> },
               ].map((row) => (
                 <div key={row.k} className="flex flex-wrap items-center justify-between gap-2 border-b border-line-subtle py-2.5 last:border-0">
-                  <dt className="text-[14.5px] text-ink-body">{row.k}</dt>
+                  <dt className="text-[14px] text-ink-body">{row.k}</dt>
                   <dd className="m-0">{row.v}</dd>
                 </div>
               ))}
@@ -251,7 +248,7 @@ export default async function FundPage({ params }: Props) {
           <p className="m-0 mt-3 text-ink-body">{NOT_FOUND}</p>
         ) : (
           <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[460px] border-collapse text-left text-[14.5px]">
+            <table className="w-full min-w-[460px] border-collapse text-left text-[14px]">
               <thead>
                 <tr className="border-b border-line text-ink-muted">
                   <th className="p-2.5 font-semibold">ช่วงเวลา</th>
@@ -300,8 +297,8 @@ export default async function FundPage({ params }: Props) {
 
       {/* sources */}
       <Card>
-        <h2 className="m-0 text-[17px] font-bold">ที่มาของข้อมูล</h2>
-        <ul className="m-0 mt-2 flex flex-col gap-1 pl-5 text-[14.5px] text-ink-body">
+        <h2 className="m-0 text-[16px] font-bold">ที่มาของข้อมูล</h2>
+        <ul className="m-0 mt-2 flex flex-col gap-1 pl-5 text-[14px] text-ink-body">
           {f.meta.isSample && <li>กองนี้เป็นข้อมูลตัวอย่าง สร้างขึ้นเพื่อสาธิตระบบ ไม่ใช่กองทุนจริง</li>}
           {f.meta.dataSource && <li>ที่มาของข้อมูล: {f.meta.dataSource}</li>}
           {f.meta.sourceFiles.map((s) => (

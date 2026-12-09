@@ -70,7 +70,7 @@ export function TopicCompare({ catNum, catTitle, items, initialIds }: { catNum: 
 
   return (
     <div className="flex flex-col gap-6">
-      <section aria-labelledby="pick-topic-title" className="rounded-[24px] border border-line bg-surface p-4 sm:p-5 md:p-6">
+      <section aria-labelledby="pick-topic-title" className="rounded-card border border-line bg-surface p-4 sm:p-5 md:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="pick-topic-title" className="m-0 text-[18px] font-bold leading-snug sm:text-[20px]">
             เลือกหัวข้อในหมวด {catTitle} ที่จะเทียบ
@@ -94,13 +94,13 @@ export function TopicCompare({ catNum, catTitle, items, initialIds }: { catNum: 
                 >
                   <span
                     aria-hidden="true"
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 text-[11px] font-bold ${sel ? "border-brand bg-brand text-white" : "border-line"}`}
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 text-[13px] font-bold ${sel ? "border-brand bg-brand text-white" : "border-line"}`}
                   >
                     {sel ? n + 1 : ""}
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="line-clamp-2 break-words text-[14.5px] font-semibold leading-snug text-ink">{t.title}</span>
-                    <span className="line-clamp-2 break-words text-[12.5px] text-ink-muted">
+                    <span className="line-clamp-2 break-words text-[14px] font-semibold leading-snug text-ink">{t.title}</span>
+                    <span className="line-clamp-2 break-words text-[13px] text-ink-muted">
                       {t.id}
                       {t.headline ? ` · ${t.headline.value} ${t.headline.label}` : ""}
                     </span>
@@ -116,7 +116,7 @@ export function TopicCompare({ catNum, catTitle, items, initialIds }: { catNum: 
               type="button"
               onClick={() => setStarted(true)}
               disabled={chosen.length < 2}
-              className="inline-flex min-h-[50px] items-center rounded-full bg-brand px-8 text-[16px] font-bold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[50px] items-center rounded-btn bg-brand px-8 text-[16px] font-bold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-40"
             >
               เทียบเลย
             </button>
@@ -126,31 +126,31 @@ export function TopicCompare({ catNum, catTitle, items, initialIds }: { catNum: 
       </section>
 
       {show && (
-        <section aria-labelledby="topic-table-title" className="rounded-[24px] border border-line bg-surface">
+        <section aria-labelledby="topic-table-title" className="rounded-card border border-line bg-surface">
           <div className="flex flex-col gap-1 px-5 pt-5 md:px-6">
             <h2 id="topic-table-title" className="m-0 text-[18px] font-bold">
               เทียบหัวข้อ: {catTitle}
             </h2>
-            <p className="m-0 text-[13.5px] text-ink-muted">ตัวเลขมาจากผลค้นหา (ตารางอ้างอิงรอบที่ 1) ดูป้ายสถานะและวันที่ของแต่ละหัวข้อก่อนเทียบ ตัวเลขต่างวันกันอาจเทียบกันตรง ๆ ไม่ได้</p>
+            <p className="m-0 text-[14px] text-ink-muted">ตัวเลขมาจากผลค้นหา (ตารางอ้างอิงรอบที่ 1) ดูป้ายสถานะและวันที่ของแต่ละหัวข้อก่อนเทียบ ตัวเลขต่างวันกันอาจเทียบกันตรง ๆ ไม่ได้</p>
           </div>
           {/* phones: one card per topic stacked down the page (the same for 2, 3 or 4); sm and up: the table */}
           <ul className="m-0 flex list-none flex-col gap-3 p-3 sm:hidden">
             {chosen.map((t, n) => (
               <li key={t.id} className="overflow-hidden rounded-2xl border border-line">
-                <div className="flex flex-col gap-1 bg-brand-dark px-4 py-3 text-white">
-                  <span className="flex items-center gap-1.5 text-[15px] font-bold">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-[11px]">{n + 1}</span>
+                <div className="flex flex-col gap-1 bg-navy px-4 py-3 text-white">
+                  <span className="flex items-center gap-1.5 text-[16px] font-bold">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-[13px]">{n + 1}</span>
                     {t.id}
                   </span>
-                  <span className="text-[13.5px] leading-snug text-white/85">{t.title}</span>
+                  <span className="text-[14px] leading-snug text-white/85">{t.title}</span>
                 </div>
                 <div className="flex flex-col gap-0.5 border-b-2 border-brand/20 bg-brand-soft px-4 py-3">
                   <span className="text-[13px] font-bold text-ink">ตัวเลขล่าสุด</span>
                   {t.headline ? (
                     <>
                       <b className="text-[22px] leading-tight text-brand">{t.headline.value}</b>
-                      <span className="text-[12.5px] text-ink-body">{t.headline.label}</span>
-                      {t.asOf && <span className="text-[12px] text-ink-muted">ณ {shortAsOf(t.asOf)}</span>}
+                      <span className="text-[13px] text-ink-body">{t.headline.label}</span>
+                      {t.asOf && <span className="text-[13px] text-ink-muted">ณ {shortAsOf(t.asOf)}</span>}
                     </>
                   ) : (
                     <span className="text-[13px] text-ink-muted">ไม่มีตัวเลขเด่น ดูรายการด้านล่าง</span>
@@ -159,7 +159,7 @@ export function TopicCompare({ catNum, catTitle, items, initialIds }: { catNum: 
                 {rows.map((r) => (
                   <div key={r.label} className="flex flex-col gap-1 border-b border-line-subtle px-4 py-3 last:border-0">
                     <span className="text-[13px] font-semibold text-ink-muted">{r.label}</span>
-                    <div className="break-words text-[14.5px] text-ink-body">{r.render(t)}</div>
+                    <div className="break-words text-[14px] text-ink-body">{r.render(t)}</div>
                   </div>
                 ))}
               </li>
@@ -167,7 +167,7 @@ export function TopicCompare({ catNum, catTitle, items, initialIds }: { catNum: 
           </ul>
 
           <div className="hidden overflow-x-auto px-3 pb-3 pt-3 sm:block md:px-4">
-            <table className="w-full min-w-[620px] table-fixed border-collapse overflow-hidden rounded-2xl text-left text-[14.5px]">
+            <table className="w-full min-w-[620px] table-fixed border-collapse overflow-hidden rounded-2xl text-left text-[14px]">
               <colgroup>
                 <col className="w-[22%]" />
                 {chosen.map((t) => (
@@ -175,13 +175,13 @@ export function TopicCompare({ catNum, catTitle, items, initialIds }: { catNum: 
                 ))}
               </colgroup>
               <thead>
-                <tr className="bg-brand-dark text-white">
+                <tr className="bg-navy text-white">
                   <th className="p-3" aria-label="รายการ" />
                   {chosen.map((t, n) => (
                     <th key={t.id} className="p-3 align-top font-normal">
                       <span className="flex flex-col gap-1">
-                        <span className="flex items-center gap-1.5 text-[15px] font-bold">
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-[11px]">{n + 1}</span>
+                        <span className="flex items-center gap-1.5 text-[16px] font-bold">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-[13px]">{n + 1}</span>
                           {t.id}
                         </span>
                         <span className="line-clamp-2 text-[13px] leading-snug text-white/85">{t.title}</span>
@@ -199,8 +199,8 @@ export function TopicCompare({ catNum, catTitle, items, initialIds }: { catNum: 
                       {t.headline ? (
                         <span className="flex flex-col gap-0.5">
                           <b className="text-[22px] leading-tight text-brand">{t.headline.value}</b>
-                          <span className="text-[12.5px] text-ink-body">{t.headline.label}</span>
-                          {t.asOf && <span className="text-[12px] text-ink-muted">ณ {shortAsOf(t.asOf)}</span>}
+                          <span className="text-[13px] text-ink-body">{t.headline.label}</span>
+                          {t.asOf && <span className="text-[13px] text-ink-muted">ณ {shortAsOf(t.asOf)}</span>}
                         </span>
                       ) : (
                         <span className="text-[13px] text-ink-muted">ไม่มีตัวเลขเด่น ดูรายการด้านล่าง</span>

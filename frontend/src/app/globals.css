@@ -1,71 +1,9 @@
+/* Colours, fonts, radii and motion: docs/theme-v5.css (the only place colours are defined) */
+@import "../../docs/theme-v5.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Theme colors as "R G B" so Tailwind can add opacity (see `themed` in tailwind.config.ts).
-   .force-light keeps a block in light colors even in dark mode (e.g. the phone mockups on the landing page). */
-:root,
-html.dark .force-light {
-  --page: 255 255 255;
-  --page-fg: 22 44 33;
-  --surface: 255 255 255;
-  --brand-fg: 26 118 55;
-  --brand-soft: 228 243 233;
-  --brand-tint: 246 250 247;
-  --sky: 238 247 244;
-  --sky-deep: 201 230 223;
-  --sky-line: 170 214 203;
-  --ink: 22 44 33;
-  --ink-body: 60 84 70;
-  --ink-muted: 80 104 90;
-  --ink-faint: 130 150 138;
-  --line: 226 240 231;
-  --line-subtle: 241 247 243;
-  --sun-soft: 255 244 209;
-  --sun-ink: 122 82 0;
-  --income: 18 128 79;
-  --expense: 180 35 24;
-  --success-soft: 230 247 238;
-  --success-line: 200 230 201;
-  --success-ink: 15 107 66;
-  --danger-soft: 254 242 242;
-  --danger-line: 254 202 202;
-  --danger-ink: 153 27 27;
-}
-
-html.dark {
-  color-scheme: dark;
-  --page: 15 23 19;
-  --page-fg: 230 240 234;
-  --surface: 26 38 32;
-  --brand-fg: 120 220 70;
-  --brand-soft: 20 60 38;
-  --brand-tint: 15 23 19;
-  --sky: 21 32 26;
-  --sky-deep: 20 60 38;
-  --sky-line: 45 66 55;
-  --ink: 230 240 234;
-  --ink-body: 205 220 211;
-  --ink-muted: 150 172 160;
-  --ink-faint: 110 130 119;
-  --line: 45 66 55;
-  --line-subtle: 45 66 55;
-  --sun-soft: 66 32 6;
-  --sun-ink: 251 191 36;
-  --income: 74 222 128;
-  --expense: 248 113 113;
-  --success-soft: 21 54 45;
-  --success-line: 22 101 52;
-  --success-ink: 134 239 172;
-  --danger-soft: 63 25 33;
-  --danger-line: 127 29 29;
-  --danger-ink: 252 165 165;
-}
-
-.force-light {
-  color-scheme: light;
-  color: rgb(var(--page-fg));
-}
 
 h1, h2, h3, h4 {
   font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
@@ -74,12 +12,12 @@ h1, h2, h3, h4 {
 body {
   background-color: rgb(var(--page));
   color: rgb(var(--page-fg));
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color var(--motion-base), color var(--motion-base);
 }
 
-html.dark [class*="shadow-[0_2px"] { box-shadow: 0 2px 14px rgba(0,0,0,0.3) !important; }
+html.dark [class*="shadow-[0_2px"] { box-shadow: 0 2px 14px rgb(var(--shadow) / 0.3) !important; }
 
-/* Keyboard focus only (not on mouse click): brand green ring that follows rounded corners */
+/* Keyboard focus only (not on mouse click): brand red ring that follows rounded corners */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -111,13 +49,80 @@ button:focus:not(:focus-visible) {
   animation: ubot-blink 4.5s infinite;
 }
 
-/* FinLens sparkles: slow twinkle */
-@keyframes sparkle {
-  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
-  50% { transform: scale(0.72) rotate(12deg); opacity: 0.55; }
+/* Banner glow (home page hero only): navy into deep slate with a faint red light at the lower left
+   and a soft light behind the lens on display (Hero in LandingSections.tsx). */
+.hero-glow {
+  background:
+    radial-gradient(30% 40% at 50% 62%, rgb(var(--v5-cloud) / 0.07), transparent 70%),
+    radial-gradient(40% 50% at 0% 100%, rgb(var(--v5-scarlet) / 0.12), transparent 70%),
+    linear-gradient(180deg, rgb(var(--v5-navy)), rgb(var(--v5-obsidian)));
 }
-.animate-sparkle {
-  animation: sparkle 3.2s ease-in-out infinite;
+/* Glossary showcase: the term lenses.
+   .lens-ring is the brushed metal rim, .lens-glass the dark glass with a soft highlight. */
+.lens-ring {
+  background: conic-gradient(from 210deg, rgb(var(--v5-cloud) / 0.9), rgb(var(--v5-cloud) / 0.25), rgb(var(--v5-cloud) / 0.7),
+    rgb(var(--v5-cloud) / 0.15), rgb(var(--v5-cloud) / 0.9));
+  box-shadow: 0 40px 80px rgb(var(--shadow) / 0.55), inset 0 0 0 1px rgb(var(--v5-cloud) / 0.2);
+}
+.lens-glass {
+  background:
+    radial-gradient(60% 45% at 32% 22%, rgb(var(--v5-cloud) / 0.16), transparent 70%),
+    radial-gradient(circle at 50% 65%, rgb(var(--v5-navy)), rgb(var(--v5-obsidian)) 75%);
+  box-shadow: inset 0 0 40px rgb(var(--shadow) / 0.6);
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up {
+  animation: fade-up var(--motion-slow) ease-out;
+}
+/* Dark glass panel for illustrations on the dark home page (document sheets, notes):
+   a lifted navy with a faint top sheen and a hairline edge, so nothing reads as white paper */
+.glass-card {
+  background:
+    linear-gradient(180deg, rgb(var(--v5-cloud) / 0.07), rgb(var(--v5-cloud) / 0.02)),
+    rgb(var(--brand-soft));
+  border: 1px solid rgb(var(--v5-cloud) / 0.12);
+  box-shadow: 0 24px 48px rgb(var(--shadow) / 0.45);
+}
+/* Quiet panel for cards on the dark home page: a faint lift and a hairline edge */
+.panel {
+  background: linear-gradient(180deg, rgb(var(--v5-cloud) / 0.045), rgb(var(--v5-cloud) / 0.015));
+  border: 1px solid rgb(var(--v5-cloud) / 0.09);
+}
+/* Range slider on the dark home page: thin track filled to the thumb (--fill), white thumb */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  cursor: pointer;
+  background: linear-gradient(90deg, rgb(var(--v5-cloud) / 0.85) var(--fill, 0%), rgb(var(--v5-cloud) / 0.12) var(--fill, 0%));
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgb(var(--v5-cloud));
+  box-shadow: 0 0 0 5px rgb(var(--v5-cloud) / 0.12), 0 4px 10px rgb(var(--shadow) / 0.5);
+}
+.range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(var(--v5-cloud));
+  box-shadow: 0 0 0 5px rgb(var(--v5-cloud) / 0.12), 0 4px 10px rgb(var(--shadow) / 0.5);
+}
+.range:focus-visible {
+  outline: 2px solid rgb(var(--v5-gold));
+  outline-offset: 6px;
+}
+/* Thin gold rule, e.g. before an eyebrow label or along the header's bottom edge */
+.gold-rule {
+  background: linear-gradient(90deg, transparent, rgb(var(--v5-gold) / 0.55), transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -134,15 +139,10 @@ button:focus:not(:focus-visible) {
   background-size: 20px 20px;
 }
 .marker {
-  background: linear-gradient(transparent 55%, rgba(255, 200, 61, 0.6) 55%);
+  background: linear-gradient(transparent 55%, rgb(var(--sun) / 0.6) 55%);
   border-radius: 2px;
 }
-/* Torn-receipt bottom edge for the pricing cards (same colour as the card, so it follows the theme) */
-.receipt-edge {
-  height: 10px;
-  background: conic-gradient(from -45deg at bottom, rgb(var(--surface)) 90deg, transparent 0) 50% / 20px 100%;
-}
-.marker-green {
-  background: linear-gradient(transparent 58%, rgba(26, 118, 55, 0.16) 58%);
+.marker-brand {
+  background: linear-gradient(transparent 90%, rgb(var(--v5-gold) / 0.85) 90%);
   border-radius: 2px;
 }

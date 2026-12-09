@@ -1,0 +1,162 @@
+/*
+ * FinLens AI theme v5: Modern Financial Luxury, in the Trinity Signature palette
+ * (Trinity Navy, Trinity Red, Premium Gold, Cloud White, Deep Slate).
+ * The one source of the site's colours, fonts, radii and motion. Components read these variables
+ * (through tailwind.config.ts), never a hex value of their own.
+ *
+ * Colours are "R G B" so Tailwind can add opacity (bg-brand/20).
+ *
+ * Rules from the v5 brief:
+ * - Trinity Red is the logo mark and the main button (white text); red text uses --brand-fg.
+ * - Premium Gold: Professional and partner areas, plus thin accents (hairlines, eyebrows) on dark areas.
+ * - Profit and loss always come with ↑ / ↓, and loss never uses the brand reds.
+ * - No purple or acid lime; green only for profit and LINE.
+ * - Glow only on banners (the home page hero). Text contrast at least 4.5:1 (WCAG 2.2).
+ */
+
+/* ── Fixed palette (same in every mode) ── */
+:root {
+  --v5-obsidian: 11 15 30;        /* #0B0F1E Deep Slate */
+  --v5-navy: 11 15 43;            /* #0B0F2B Trinity Navy */
+  --v5-scarlet: 225 6 0;          /* #E10600 Trinity Red: logo mark and brand marks */
+  --v5-action: 225 6 0;           /* #E10600 Trinity Red: main buttons, white text 5.0:1 */
+  --v5-action-hover: 184 5 0;     /* #B80500 */
+  --v5-cloud: 247 250 255;        /* #F7FAFF Cloud White */
+  --v5-gold: 212 175 55;          /* #D4AF37 Premium Gold: dark text on it; 8.9:1 as text on navy */
+  --v5-profit: 8 118 83;          /* #087653 profit, with ↑ */
+  --v5-loss: 180 35 24;           /* #B42318 loss, with ↓ */
+  --v5-line-green: 6 199 85;      /* #06C755 LINE brand: dark text on it (white is 2.3:1) */
+  --v5-line-green-hover: 5 179 76; /* #05B34C */
+
+  /* Fonts: Montserrat for the logo, Inter for English and numbers, Noto Sans Thai for Thai.
+     The --font-* names on the right are set by next/font (src/app/fonts.ts). */
+  --font-logo: var(--font-montserrat), var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-noto-thai), system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  /* Shape and motion */
+  --radius-card: 16px;
+  --radius-btn: 10px;
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-slow: 250ms;
+}
+
+/* ── Light: data pages (funds, compare, calculator, …) on white ──
+   .force-light keeps a block light inside a dark one (document and phone mock-ups). */
+:root,
+.force-light {
+  --page: 255 255 255;
+  --page-fg: 11 15 43;
+  --surface: 255 255 255;
+
+  --brand: var(--v5-action);
+  --brand-hover: var(--v5-action-hover);
+  --brand-fg: 200 5 0;            /* red text: 6.0:1 on white, 5.1:1 on brand-soft */
+  --brand-light: var(--v5-scarlet);
+  --brand-soft: 232 237 246;      /* navy tint, not pink, so it never reads as a loss */
+  --brand-tint: var(--v5-cloud);
+
+  --sky: 238 242 249;
+  --sky-deep: 214 224 240;
+  --sky-line: 190 205 228;
+
+  --ink: 11 15 43;                /* 18.8:1 */
+  --ink-body: 43 55 80;           /* 11.9:1 */
+  --ink-muted: 74 85 110;         /* 7.5:1 */
+  --ink-faint: 102 112 133;       /* 5.0:1 on white, 4.8:1 on Cloud White */
+  --line: 220 227 238;
+  --line-subtle: 238 242 248;
+
+  --sun: 255 200 61;              /* warnings and highlights */
+  --sun-soft: 255 244 209;
+  --sun-ink: 122 82 0;
+  --gold-soft: 250 243 220;
+  --gold-ink: 107 84 18;
+
+  --income: var(--v5-profit);
+  --expense: var(--v5-loss);
+  /* "checked against the document" tiles: navy, since green is only for profit */
+  --success-soft: 232 238 250;
+  --success-line: 190 205 235;
+  --success-ink: 23 62 140;
+  --danger-soft: 254 242 242;
+  --danger-line: 254 202 202;
+  --danger-ink: 153 27 27;
+
+  --chat: var(--v5-navy);         /* the user's chat bubble */
+  --chat-fg: 255 255 255;
+  --shadow: 11 15 43;
+
+  /* chart series: navy, red, blue, amber */
+  --chart-1: 11 15 43;
+  --chart-2: 225 6 0;
+  --chart-3: 42 120 214;
+  --chart-4: 168 106 0;
+}
+
+/* ── Dark: the visitor's dark mode, and the always-dark parts (.theme-dark: home page, header, footer) ── */
+html.dark,
+.theme-dark {
+  --page: var(--v5-obsidian);
+  --page-fg: 244 247 251;
+  --surface: var(--v5-navy);
+
+  --brand: var(--v5-action);
+  --brand-hover: var(--v5-action-hover);
+  --brand-fg: 255 106 92;         /* lighter red for text: 6.7:1 on navy, 5.5:1 on brand-soft */
+  --brand-light: var(--v5-scarlet);
+  --brand-soft: 27 33 71;
+  --brand-tint: 14 19 40;
+
+  --sky: 18 24 56;
+  --sky-deep: 30 38 82;
+  --sky-line: 46 56 104;
+
+  --ink: 244 247 251;             /* 16.4:1 on navy */
+  --ink-body: 205 213 228;        /* 12.0:1 */
+  --ink-muted: 160 172 194;       /* 8.2:1 */
+  --ink-faint: 130 142 165;       /* 5.7:1 */
+  --line: 36 43 86;
+  --line-subtle: 27 33 71;
+
+  --sun: 255 200 61;
+  --sun-soft: 66 46 6;
+  --sun-ink: 251 191 36;
+  --gold-soft: 48 40 14;
+  --gold-ink: 230 200 100;
+
+  /* the brief's profit / loss colours are too dark on navy, so lighter ones of the same hue */
+  --income: 52 195 140;
+  --expense: 249 112 102;
+  --success-soft: 22 38 74;
+  --success-line: 45 70 120;
+  --success-ink: 170 196 245;
+  --danger-soft: 63 20 26;
+  --danger-line: 127 29 29;
+  --danger-ink: 252 165 165;
+
+  --chat: 37 45 96;
+  --chat-fg: 244 247 251;
+  --shadow: 0 0 0;
+
+  --chart-1: 201 214 242;
+  --chart-2: 255 106 92;
+  --chart-3: 76 155 240;
+  --chart-4: 240 160 75;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+.theme-dark {
+  color-scheme: dark;
+  background-color: rgb(var(--page));
+  color: rgb(var(--page-fg));
+}
+
+.force-light {
+  color-scheme: light;
+  color: rgb(var(--page-fg));
+}
