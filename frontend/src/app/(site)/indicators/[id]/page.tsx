@@ -72,7 +72,7 @@ export default async function IndicatorPage({ params }: Props) {
             <h2 className="m-0 text-[18px] font-bold">รายละเอียดผลิตภัณฑ์</h2>
             {pending > 0 && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 px-3 py-0.5 text-[13px] font-semibold text-gold-ink">
-                {PENDING} {pending} จาก {DETAIL_ROWS.length} รายการ
+                {pending === DETAIL_ROWS.length ? `ทุกรายการ${PENDING}` : `${PENDING} ${pending} จาก ${DETAIL_ROWS.length} รายการ`}
               </span>
             )}
           </div>

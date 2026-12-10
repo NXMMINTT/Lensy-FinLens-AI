@@ -18,17 +18,17 @@ type FlexComponent = messagingApi.FlexComponent;
 type QuickReplyItem = messagingApi.QuickReplyItem;
 
 const C = {
-  brand: "#1A7637",
-  ink: "#16301F",
-  body: "#3C5446",
-  muted: "#6B7F73",
-  line: "#E2F0E7",
-  mint: "#E4F3E9",
+  brand: "#0B0F2B",
+  ink: "#0B0F2B",
+  body: "#2B3750",
+  muted: "#4A556E",
+  line: "#DCE3EE",
+  mint: "#E8EDF6",
   sunSoft: "#FFF4D1",
   sunInk: "#7A5200",
   dangerSoft: "#FEF2F2",
   dangerInk: "#991B1B",
-  skySoft: "#EEF7F4",
+  skySoft: "#F7FAFF",
 } as const;
 
 const LEVEL_STYLE: Record<RiskLevel, { bg: string; fg: string }> = {
@@ -129,7 +129,7 @@ export function fundCard(f: Fund): messagingApi.FlexMessage {
     type: "box",
     layout: "horizontal",
     paddingAll: "16px",
-    background: { type: "linearGradient", angle: "135deg", startColor: C.brand, endColor: "#0F4D24" },
+    background: { type: "linearGradient", angle: "135deg", startColor: C.brand, endColor: "#1B2147" },
     contents: [
       {
         type: "box",
@@ -145,7 +145,7 @@ export function fundCard(f: Fund): messagingApi.FlexMessage {
               {
                 type: "box",
                 layout: "vertical",
-                backgroundColor: "#FFC83D",
+                backgroundColor: "#D4AF37",
                 cornerRadius: "xl",
                 paddingAll: "3px",
                 paddingStart: "10px",
@@ -157,8 +157,8 @@ export function fundCard(f: Fund): messagingApi.FlexMessage {
             ],
           },
           text(f.code, { size: "xxl", color: "#FFFFFF", weight: "bold", wrap: false, margin: "sm" }),
-          text(name, { size: "sm", color: "#DFF7E6" }),
-          ...(sub ? [text(sub, { size: "xxs", color: "#BDF08A" })] : []),
+          text(name, { size: "sm", color: "#F4F7FB" }),
+          ...(sub ? [text(sub, { size: "xxs", color: "#D4AF37" })] : []),
         ],
       },
       ...(mascot ? [{ type: "image" as const, url: mascot, size: "80px", aspectMode: "fit" as const, aspectRatio: "1:1", flex: 0, gravity: "bottom" as const }] : []),
@@ -182,7 +182,7 @@ export function fundCard(f: Fund): messagingApi.FlexMessage {
     const layers: { label: string; value: number; ref: string; color: string; note?: string }[] = [];
     if (ter.value !== null) layers.push({ label: "TER ของกองไทย", value: ter.value, ref: pageRef(ter), color: C.brand });
     if (addMaster && master.value !== null) {
-      layers.push({ label: "ค่าใช้จ่ายกองหลัก", value: master.value, ref: pageRef(master), color: "#FFC83D" });
+      layers.push({ label: "ค่าใช้จ่ายกองหลัก", value: master.value, ref: pageRef(master), color: "#D4AF37" });
     }
     if (layers.length) {
       body.push({
@@ -251,7 +251,7 @@ export function fundCard(f: Fund): messagingApi.FlexMessage {
         margin: "sm",
         paddingAll: "8px",
         cornerRadius: "md",
-        backgroundColor: "#F3FAF5",
+        backgroundColor: "#F7FAFF",
         contents: [
           tick(),
           {
@@ -287,7 +287,7 @@ export function fundCard(f: Fund): messagingApi.FlexMessage {
 }
 
 /** The colour of each fund in a comparison (same order as the web's chart). */
-const FUND_COLORS = [C.brand, "#FFC83D", "#2E8BC0", "#B5651D"];
+const FUND_COLORS = [C.brand, "#D4AF37", "#2A78D6", "#A86A00"];
 
 /** A coloured header with a badge, a title, a line under it and Lensy in a pose (shared by the cards). */
 function cardHeader(o: { badge: string; title: string; sub?: string; pose: string; tone?: "green" | "sun" | "calm" }): messagingApi.FlexBox {
@@ -299,7 +299,7 @@ function cardHeader(o: { badge: string; title: string; sub?: string; pose: strin
     layout: "horizontal",
     paddingAll: "16px",
     ...(dark
-      ? { background: { type: "linearGradient" as const, angle: "135deg", startColor: C.brand, endColor: "#0F4D24" } }
+      ? { background: { type: "linearGradient" as const, angle: "135deg", startColor: C.brand, endColor: "#1B2147" } }
       : { backgroundColor: tone === "sun" ? C.sunSoft : C.skySoft }),
     contents: [
       {
@@ -312,7 +312,7 @@ function cardHeader(o: { badge: string; title: string; sub?: string; pose: strin
           {
             type: "box",
             layout: "vertical",
-            backgroundColor: dark ? "#FFC83D" : "#FFFFFF",
+            backgroundColor: dark ? "#D4AF37" : "#FFFFFF",
             cornerRadius: "xl",
             paddingAll: "3px",
             paddingStart: "10px",
@@ -321,7 +321,7 @@ function cardHeader(o: { badge: string; title: string; sub?: string; pose: strin
             contents: [text(o.badge, { size: "xxs", color: C.ink, weight: "bold", wrap: false })],
           },
           text(o.title, { size: "lg", color: dark ? "#FFFFFF" : C.ink, weight: "bold", margin: "sm" }),
-          ...(o.sub ? [text(o.sub, { size: "xxs", color: dark ? "#BDF08A" : C.muted })] : []),
+          ...(o.sub ? [text(o.sub, { size: "xxs", color: dark ? "#D4AF37" : C.muted })] : []),
         ],
       },
       ...(mascot ? [{ type: "image" as const, url: mascot, size: "72px", aspectMode: "fit" as const, aspectRatio: "1:1", flex: 0, gravity: "bottom" as const }] : []),

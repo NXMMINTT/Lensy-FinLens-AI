@@ -20,7 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { LineBotClient, type messagingApi } from "@line/bot-sdk";
-import sharp, { type OverlayOptions } from "sharp";
+import sharp from "sharp";
 
 import { MENU } from "../src/lib/line/bot";
 import { appUrl } from "../src/lib/line/flex";
@@ -33,18 +33,19 @@ const OUT = path.join("assets", "line-richmenu.jpg");
 const FONT = "Leelawadee UI, Tahoma, sans-serif";
 
 const C = {
-  bg: "#E6F4EA",
-  grid: "#D3EBDB",
+  bg: "#F7FAFF",
+  grid: "#E8EDF6",
   card: "#FFFFFF",
-  line: "#C9E4D1",
-  shadow: "#BFDCC8",
-  brand: "#1A7637",
-  dark: "#0F4D24",
-  ink: "#16301F",
-  body: "#4F6A5A",
-  mint: "#DFF2E5",
-  sun: "#FFC83D",
-  band: "#F3FAF5",
+  line: "#DCE3EE",
+  shadow: "#D6E0F0",
+  brand: "#0B0F2B",
+  dark: "#1B2147",
+  ink: "#0B0F2B",
+  body: "#4A556E",
+  mint: "#E8EDF6",
+  sun: "#D4AF37",
+  red: "#E10600",
+  band: "#EEF2F9",
 };
 
 type Box = { x: number; y: number; w: number; h: number };
@@ -64,11 +65,11 @@ const ROW_GAP = (W - 80 - ROW_W * 5) / 4;
 const row = (i: number): Box => ({ x: Math.round(40 + i * (ROW_W + ROW_GAP)), y: ROW_Y, w: ROW_W, h: ROW_H });
 
 const BOTTOM = [
-  { label: MENU.ask, pose: "lensy-headset.png", action: { kind: "message", text: MENU.ask } as Action },
-  { label: "ดูทีละกอง", pose: "lensy-laptop.png", action: { kind: "web", path: "/explain", fallback: MENU.fees, label: "ดูทีละกอง" } as Action },
-  { label: "คลังศัพท์", pose: "lensy-book.png", action: { kind: "web", path: "/glossary", fallback: MENU.ask, label: "คลังศัพท์" } as Action },
-  { label: "กลโกงต้องระวัง", pose: "lensy-shocked.png", action: { kind: "web", path: "/red-flags", fallback: MENU.risks, label: "กลโกงต้องระวัง" } as Action },
-  { label: "Community", pose: "lensy-heart.png", action: { kind: "web", path: "/community", fallback: MENU.ask, label: "Community" } as Action },
+  { label: MENU.ask, action: { kind: "message", text: MENU.ask } as Action },
+  { label: "ดูทีละกอง", action: { kind: "web", path: "/explain", fallback: MENU.fees, label: "ดูทีละกอง" } as Action },
+  { label: "คลังศัพท์", action: { kind: "web", path: "/glossary", fallback: MENU.ask, label: "คลังศัพท์" } as Action },
+  { label: "กลโกงต้องระวัง", action: { kind: "web", path: "/red-flags", fallback: MENU.risks, label: "กลโกงต้องระวัง" } as Action },
+  { label: "Community", action: { kind: "web", path: "/community", fallback: MENU.ask, label: "Community" } as Action },
 ];
 
 const AREAS: Area[] = [
@@ -110,20 +111,25 @@ function background(): string {
     `<rect x="${BANNER.x + 60}" y="${BANNER.y + 56}" width="190" height="72" rx="36" fill="${C.sun}"/>`,
     t(BANNER.x + 155, BANNER.y + 106, "ใช้ฟรี", 42, C.ink, { bold: true, anchor: "middle" }),
     t(BANNER.x + 60, BANNER.y + 270, "เทียบกองทุน", 112, "#FFFFFF", { bold: true }),
-    t(BANNER.x + 64, BANNER.y + 360, "เคียงกัน ต่างกันกี่บาท", 58, "#DFF7E6"),
-    t(BANNER.x + 64, BANNER.y + 460, "เปิดหน้าเทียบ ›", 46, "#BDF08A", { bold: true }),
+    t(BANNER.x + 64, BANNER.y + 360, "เคียงกัน ต่างกันกี่บาท", 58, "#F4F7FB"),
+    t(BANNER.x + 64, BANNER.y + 460, "เปิดหน้าเทียบ ›", 46, "#D4AF37", { bold: true }),
   ];
   const small = (b: Box, title: string, sub: string) => [
     card(b),
-    t(b.x + b.w / 2, b.y + b.h - 110, title, 80, C.ink, { bold: true, anchor: "middle" }),
-    t(b.x + b.w / 2, b.y + b.h - 45, sub, 42, C.body, { anchor: "middle" }),
+    `<rect x="${b.x + b.w / 2 - 40}" y="${b.y + b.h / 2 - 130}" width="80" height="10" rx="5" fill="${C.red}"/>`,
+    t(b.x + b.w / 2, b.y + b.h / 2 + 20, title, 96, C.ink, { bold: true, anchor: "middle" }),
+    t(b.x + b.w / 2, b.y + b.h / 2 + 100, sub, 46, C.body, { anchor: "middle" }),
   ];
   const bottom = [
     `<rect x="0" y="${ROW_Y - 40}" width="${W}" height="${H - ROW_Y + 40}" fill="${C.band}"/>`,
     `<rect x="0" y="${ROW_Y - 40}" width="${W}" height="6" fill="${C.line}"/>`,
     ...BOTTOM.flatMap((b, i) => {
       const r = row(i);
-      return [card(r, C.card, 48), t(r.x + r.w / 2, r.y + r.h - 50, b.label, b.label.length > 10 ? 50 : 58, C.ink, { bold: true, anchor: "middle" })];
+      return [
+        card(r, C.card, 48),
+        `<rect x="${r.x + r.w / 2 - 32}" y="${r.y + r.h / 2 - 70}" width="64" height="8" rx="4" fill="${C.red}"/>`,
+        t(r.x + r.w / 2, r.y + r.h / 2 + 25, b.label, b.label.length > 10 ? 54 : 64, C.ink, { bold: true, anchor: "middle" }),
+      ];
     }),
   ];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
@@ -137,24 +143,9 @@ function background(): string {
   </svg>`;
 }
 
-async function pose(file: string, size: number, left: number, top: number): Promise<OverlayOptions> {
-  const input = await sharp(path.join("public", "mascot", file)).resize(size, size, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).toBuffer();
-  return { input, left: Math.round(left), top: Math.round(top) };
-}
-
 async function buildImage(): Promise<Buffer> {
-  const layers = await Promise.all([
-    pose("lensy-coins.png", 470, BIG.x + BIG.w - 500, BIG.y + BIG.h - 495),
-    pose("lensy-magnifier.png", 430, BANNER.x + BANNER.w - 470, BANNER.y + 60),
-    pose("lensy-checklist.png", 320, RISK.x + (RISK.w - 320) / 2, RISK.y + 30),
-    pose("lensy-chart.png", 320, CALC.x + (CALC.w - 320) / 2, CALC.y + 30),
-    ...BOTTOM.map((b, i) => {
-      const r = row(i);
-      return pose(b.pose, 240, r.x + (r.w - 240) / 2, r.y + 26);
-    }),
-  ]);
   // JPEG keeps the file well under the 1 MB limit for rich menu images
-  return sharp(Buffer.from(background())).composite(layers).jpeg({ quality: 88, mozjpeg: true }).toBuffer();
+  return sharp(Buffer.from(background())).jpeg({ quality: 88, mozjpeg: true }).toBuffer();
 }
 
 function lineAction(a: Action): messagingApi.Action {
